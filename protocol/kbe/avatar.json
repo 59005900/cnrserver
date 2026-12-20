@@ -1,0 +1,4921 @@
+{
+ "entity": "Avatar",
+ "client_class": "KBEngine.Avatar : EntityCommon : Entity (TypeDefIndex 7715)",
+ "game_version": "8.2.0",
+ "conventions": "Client-to-base calls go through Entity.baseCall, so the server's def must use these argument types in this order. Base-to-client values must decode to the exact cs_type, and proto names the protobuf message inside each BLOB.",
+ "types": {
+  "UINT32_ARRAY": {
+   "type": "ARRAY",
+   "of": "UINT32",
+   "cs_type": "List<object> of uint"
+  },
+  "INT32_ARRAY": {
+   "type": "ARRAY",
+   "of": "INT32",
+   "cs_type": "List<object> of int"
+  },
+  "BLOB_ARRAY": {
+   "type": "ARRAY",
+   "of": "BLOB",
+   "cs_type": "List<object> of byte[]"
+  },
+  "GUILD_INFO": {
+   "type": "FIXED_DICT",
+   "cs_type": "Dictionary<string, object>",
+   "keys": [
+    [
+     "dbid",
+     "UINT64"
+    ],
+    [
+     "name",
+     "UNICODE"
+    ],
+    [
+     "lv",
+     "INT32"
+    ],
+    [
+     "avatarNum",
+     "INT32"
+    ],
+    [
+     "iconId",
+     "INT32"
+    ],
+    [
+     "icon",
+     "UNICODE"
+    ],
+    [
+     "declaration",
+     "UNICODE"
+    ],
+    [
+     "bulletin",
+     "UNICODE"
+    ],
+    [
+     "regtime",
+     "UINT64"
+    ],
+    [
+     "atp",
+     "INT32"
+    ],
+    [
+     "coins",
+     "INT32"
+    ],
+    [
+     "captain",
+     "UNICODE"
+    ],
+    [
+     "state",
+     "INT32"
+    ],
+    [
+     "last",
+     "UINT64"
+    ],
+    [
+     "extraId",
+     "UINT64"
+    ],
+    [
+     "extraId2",
+     "UINT64"
+    ]
+   ],
+   "notes": "Keys read by SocialServiceKit.TryParseGuildInfo into common.client.GuildData. Missing keys are skipped, so key order is free."
+  },
+  "GUILD_MEMBER": {
+   "type": "FIXED_DICT",
+   "cs_type": "Dictionary<string, object>",
+   "keys": [
+    [
+     "dbid",
+     "UINT64"
+    ],
+    [
+     "type",
+     "INT32"
+    ],
+    [
+     "atp",
+     "INT32"
+    ]
+   ],
+   "notes": "type = common.enum.GuildMemberType (0 captain, 1 vice captain, 9 member); atp = activity points"
+  },
+  "GUILD_MEMBER_LIST": {
+   "type": "FIXED_DICT",
+   "cs_type": "Dictionary<string, object>",
+   "keys": [
+    [
+     "values",
+     {
+      "type": "ARRAY",
+      "of": "GUILD_MEMBER"
+     }
+    ]
+   ],
+   "notes": "KBEngine's usual wrapper for an array of dicts"
+  }
+ },
+ "properties": [
+  {
+   "name": "secret",
+   "kbe_type": "UNICODE",
+   "cs_type": "string",
+   "used_by": "Avatar.onConnectInitSuccessNew -> clientapp.Secret; NewUserDataPrefs.GetSecret",
+   "notes": "must be set before onConnectInitSuccessNew"
+  },
+  {
+   "name": "name",
+   "kbe_type": "UNICODE",
+   "cs_type": "string",
+   "used_by": "NewUserDataPrefs.GetNickName"
+  },
+  {
+   "name": "level",
+   "kbe_type": "INT32",
+   "cs_type": "int",
+   "used_by": "set_level, NewUserDataPrefs.GetCharacterLevel"
+  },
+  {
+   "name": "exp",
+   "kbe_type": "INT32",
+   "cs_type": "int",
+   "used_by": "set_exp, NewUserDataPrefs.GetCharacterExp"
+  },
+  {
+   "name": "coins",
+   "kbe_type": "INT32",
+   "cs_type": "int",
+   "used_by": "set_coins, NewUserDataPrefs.GetCoins"
+  },
+  {
+   "name": "gems",
+   "kbe_type": "INT32",
+   "cs_type": "int",
+   "used_by": "set_gems, NewUserDataPrefs.GetGems"
+  },
+  {
+   "name": "giftBoxes",
+   "kbe_type": "INT32",
+   "cs_type": "int",
+   "used_by": "set_giftBoxes, NewUserDataPrefs.GetGiftBoxex"
+  },
+  {
+   "name": "guildCoin",
+   "kbe_type": "INT32",
+   "cs_type": "int",
+   "used_by": "set_guildCoin, NewUserDataPrefs.GetGuildCoin"
+  },
+  {
+   "name": "iconId",
+   "kbe_type": "INT32",
+   "cs_type": "int",
+   "used_by": "set_iconId (fires set_icon), NewUserDataPrefs.GetIconId"
+  },
+  {
+   "name": "icon",
+   "kbe_type": "UNICODE",
+   "cs_type": "string",
+   "used_by": "set_icon, NewUserDataPrefs.GetIcon",
+   "notes": "custom avatar icon (md5 / UGC id); empty for none"
+  },
+  {
+   "name": "introduction",
+   "kbe_type": "UNICODE",
+   "cs_type": "string",
+   "used_by": "set_introduction, NewUserDataPrefs.GetIntroduction"
+  },
+  {
+   "name": "subscriptionExpiryTime",
+   "kbe_type": "INT32",
+   "cs_type": "int",
+   "used_by": "set_subscriptionExpiryTime, NewUserDataPrefs.GetSubscriptionExpiryTime",
+   "notes": "VIP expiry (unix seconds, stored as int)"
+  },
+  {
+   "name": "subscriptionLevel",
+   "kbe_type": "INT32",
+   "cs_type": "int",
+   "used_by": "NewUserDataPrefs.GetSubscriptionLevel",
+   "notes": "no set_ callback"
+  },
+  {
+   "name": "modelID",
+   "kbe_type": "UINT32",
+   "cs_type": "object (never unboxed)",
+   "used_by": "EntityCommon.set_modelID (only fires set_modelID)",
+   "optional": true,
+   "notes": "type not constrained by the client; can be left out"
+  }
+ ],
+ "property_notes": "Int properties must be INT32 because the client unboxes them exactly. Send every property before onConnectInitSuccessNew, since a missing one makes the client throw.",
+ "methods": [
+  {
+   "name": "onConnectInitSuccessNew",
+   "cs_name": "onConnectInitSuccessNew",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "avatarId",
+     "kbe_type": "UINT64",
+     "cs_type": "ulong",
+     "proto": null,
+     "notes": "stored with clientapp.set_MineAvatarId"
+    },
+    {
+     "name": "now",
+     "kbe_type": "UINT64",
+     "cs_type": "ulong",
+     "proto": null,
+     "notes": "server time in seconds; passed on to clientapp.onLoginSuccessfully -> clientapp.SetTime"
+    },
+    {
+     "name": "datas",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.AvatarData",
+     "notes": "stored as Avatar.avatarData and NewUserDataPrefs.SetAvatarData"
+    },
+    {
+     "name": "extra",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.LoginExtraData",
+     "notes": "token (copied to AccountServiceKit.Token by clientapp.onLoginSuccessfully), matchRegion/matchGameId, slotItems"
+    }
+   ],
+   "fires": [
+    "onLoginSuccessfully"
+   ],
+   "notes": "The login gate. It parses AvatarData/LoginExtraData, stores the `secret` property and fires onLoginSuccessfully.",
+   "evidence": [
+    "KBEngine.Avatar$$onConnectInitSuccessNew @0x16a2728"
+   ]
+  },
+  {
+   "name": "onSyncXmas2018Specials",
+   "cs_name": "onSyncXmas2018Specials",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "startTime",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "endTime",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.Xmas2018Specials"
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onSyncXmas2018Specials @0x16a2c28"
+   ]
+  },
+  {
+   "name": "onSyncSpringFestival2019",
+   "cs_name": "onSyncSpringFestival2019",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "iOSStartTime",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "iOSEndTime",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "androidStartTime",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "androidEndTime",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.SpringFestival2019"
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onSyncSpringFestival2019 @0x16a2d14"
+   ]
+  },
+  {
+   "name": "onSyncEaster2019Specials",
+   "cs_name": "onSyncEaster2019Specials",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "iOSStartTime",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "iOSEndTime",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "androidStartTime",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "androidEndTime",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.Easter2019Specials"
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onSyncEaster2019Specials @0x16a2e00"
+   ]
+  },
+  {
+   "name": "onSyncSakuraFestival2019",
+   "cs_name": "onSyncSakuraFestival2019",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "iOSStartTime",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "iOSEndTime",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "androidStartTime",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "androidEndTime",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "notes": "No payload; stored with NewUserDataPrefs.SetSakuraFestival2019. Send with a window that contains \"now\" to enable the Sakura event.",
+   "evidence": [
+    "KBEngine.Avatar$$onSyncSakuraFestival2019 @0x16a2eec"
+   ]
+  },
+  {
+   "name": "reqModifyAvatarNickName",
+   "cs_name": "reqModifyAvatarNickName",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "newName",
+     "kbe_type": "UNICODE",
+     "cs_type": "string",
+     "proto": null
+    },
+    {
+     "name": "useCard",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null,
+     "notes": "1 = spend a NickNameCard"
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqModifyAvatarNickName @0x16a2f68"
+   ]
+  },
+  {
+   "name": "onModifyAvatarNickNameResult",
+   "cs_name": "onModifyAvatarNickNameResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "name",
+     "kbe_type": "UNICODE",
+     "cs_type": "string",
+     "proto": null
+    },
+    {
+     "name": "useCard",
+     "kbe_type": "UINT8",
+     "cs_type": "byte",
+     "proto": null,
+     "notes": "1 = spend a NickNameCard"
+    }
+   ],
+   "fires": [
+    "onModifyAvatarNickNameResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onModifyAvatarNickNameResult @0x16a30a8"
+   ]
+  },
+  {
+   "name": "reqModifyIntroduction",
+   "cs_name": "ReqModifyIntroduction",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "introduction",
+     "kbe_type": "UNICODE",
+     "cs_type": "string",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$ReqModifyIntroduction @0x16a334c"
+   ]
+  },
+  {
+   "name": "reqBuySystemWeapon",
+   "cs_name": "reqBuySystemWeapon",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "weaponId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "lv",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "useCutCard",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null,
+     "notes": "1 = spend a WeaponCutCard discount"
+    },
+    {
+     "name": "isPromotion",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqBuySystemWeapon @0x16a3418"
+   ]
+  },
+  {
+   "name": "onBuySystemWeaponResult",
+   "cs_name": "onBuySystemWeaponResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "weaponId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "lv",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onBuySystemWeaponResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onBuySystemWeaponResult @0x16a3648"
+   ]
+  },
+  {
+   "name": "reqBuySystemSkin",
+   "cs_name": "reqBuySystemSkin",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "skinId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqBuySystemSkin @0x16a3bc4"
+   ]
+  },
+  {
+   "name": "onBuySystemSkinResult",
+   "cs_name": "onBuySystemSkinResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "skinId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onBuySystemSkinResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onBuySystemSkinResult @0x16a3cbc"
+   ]
+  },
+  {
+   "name": "reqBuySystemArmor",
+   "cs_name": "reqBuySystemArmor",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "armorId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqBuySystemArmor @0x16a3ed4"
+   ]
+  },
+  {
+   "name": "onBuySystemArmorResult",
+   "cs_name": "onBuySystemArmorResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "armorId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.SystemArmorExtraData"
+    }
+   ],
+   "fires": [
+    "onBuySystemArmorResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onBuySystemArmorResult @0x16a3fcc"
+   ]
+  },
+  {
+   "name": "reqBuySystemItemGroup",
+   "cs_name": "reqBuySystemItemGroup",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "weaponIds",
+     "kbe_type": "UINT32_ARRAY",
+     "cs_type": "List<uint>",
+     "proto": null
+    },
+    {
+     "name": "skinIds",
+     "kbe_type": "UINT32_ARRAY",
+     "cs_type": "List<uint>",
+     "proto": null
+    },
+    {
+     "name": "armorIds",
+     "kbe_type": "UINT32_ARRAY",
+     "cs_type": "List<uint>",
+     "proto": null
+    },
+    {
+     "name": "systemWeaponSkinIds",
+     "kbe_type": "UINT32_ARRAY",
+     "cs_type": "List<uint>",
+     "proto": null
+    }
+   ],
+   "notes": "Each List<uint> is converted with Select(x => (object)x).ToList().",
+   "evidence": [
+    "KBEngine.Avatar$$reqBuySystemItemGroup @0x16a4238"
+   ]
+  },
+  {
+   "name": "onBuySystemItemGroupResult",
+   "cs_name": "onBuySystemItemGroupResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "weaponIdObjs",
+     "kbe_type": "UINT32_ARRAY",
+     "cs_type": "List<object>",
+     "proto": null
+    },
+    {
+     "name": "skinIdObjs",
+     "kbe_type": "UINT32_ARRAY",
+     "cs_type": "List<object>",
+     "proto": null
+    },
+    {
+     "name": "armorIdObjs",
+     "kbe_type": "UINT32_ARRAY",
+     "cs_type": "List<object>",
+     "proto": null
+    },
+    {
+     "name": "systemWeaponSkinIdObjs",
+     "kbe_type": "UINT32_ARRAY",
+     "cs_type": "List<object>",
+     "proto": null
+    },
+    {
+     "name": "armorDataObjs",
+     "kbe_type": "BLOB_ARRAY",
+     "cs_type": "List<object>",
+     "proto": "riovox.protocol.common.client.SystemArmorExtraData",
+     "notes": "each element is one SystemArmorExtraData"
+    }
+   ],
+   "fires": [
+    "onBuySystemItemGroupResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onBuySystemItemGroupResult @0x16a4710"
+   ]
+  },
+  {
+   "name": "reqReforgeArmor",
+   "cs_name": "reqReforgeArmor",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "armorId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "isSystem",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null,
+     "notes": "1 = official (system_*.data) item, 0 = player-made custom item"
+    },
+    {
+     "name": "isFree",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null,
+     "notes": "1 = use the free daily attempt, 0 = pay"
+    },
+    {
+     "name": "lockedItems",
+     "kbe_type": "INT32_ARRAY",
+     "cs_type": "List<int>",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqReforgeArmor @0x16a5664"
+   ]
+  },
+  {
+   "name": "onReforgeArmorResult",
+   "cs_name": "onReforgeArmorResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "armorId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "isSystem",
+     "kbe_type": "UINT8",
+     "cs_type": "byte",
+     "proto": null,
+     "notes": "1 = official (system_*.data) item, 0 = player-made custom item"
+    },
+    {
+     "name": "isFree",
+     "kbe_type": "UINT8",
+     "cs_type": "byte",
+     "proto": null,
+     "notes": "1 = use the free daily attempt, 0 = pay"
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.SystemArmorExtraData",
+     "proto_alt": "riovox.protocol.common.client.ArmorProperty",
+     "notes": "isSystem != 0: SystemArmorExtraData (NewUserDataPrefs.UpdateSystemArmorCache); isSystem == 0: ArmorProperty (UpdateCustomArmorCache). Parsed only when success == 200."
+    }
+   ],
+   "fires": [
+    "onReforgeArmorResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReforgeArmorResult @0x16a59a8"
+   ]
+  },
+  {
+   "name": "reqReplaceArmorReforge",
+   "cs_name": "reqReplaceArmorReforge",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "armorId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "isSystem",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null,
+     "notes": "1 = official (system_*.data) item, 0 = player-made custom item"
+    },
+    {
+     "name": "isReplace",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqReplaceArmorReforge @0x16a5d80"
+   ]
+  },
+  {
+   "name": "onReplaceArmorReforgeResult",
+   "cs_name": "onReplaceArmorReforgeResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "armorId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "isSystem",
+     "kbe_type": "UINT8",
+     "cs_type": "byte",
+     "proto": null,
+     "notes": "1 = official (system_*.data) item, 0 = player-made custom item"
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.SystemArmorExtraData",
+     "proto_alt": "riovox.protocol.common.client.ArmorProperty",
+     "notes": "isSystem != 0: SystemArmorExtraData; isSystem == 0: ArmorProperty. Parsed only when success == 200."
+    }
+   ],
+   "fires": [
+    "onReplaceArmorReforgeResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReplaceArmorReforgeResult @0x16a5f48"
+   ]
+  },
+  {
+   "name": "reqArmorInlay",
+   "cs_name": "reqArmorInlay",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "armorId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "isSystem",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null,
+     "notes": "1 = official (system_*.data) item, 0 = player-made custom item"
+    },
+    {
+     "name": "cardId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "buy",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null,
+     "notes": "1 = buy the item with currency as part of the request"
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqArmorInlay @0x16a627c"
+   ]
+  },
+  {
+   "name": "onArmorInlayResult",
+   "cs_name": "onArmorInlayResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "armorId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "isSystem",
+     "kbe_type": "UINT8",
+     "cs_type": "byte",
+     "proto": null,
+     "notes": "1 = official (system_*.data) item, 0 = player-made custom item"
+    },
+    {
+     "name": "cardId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "buy",
+     "kbe_type": "UINT8",
+     "cs_type": "byte",
+     "proto": null,
+     "notes": "1 = buy the item with currency as part of the request"
+    }
+   ],
+   "fires": [
+    "onArmorInlayResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onArmorInlayResult @0x16a64ac"
+   ]
+  },
+  {
+   "name": "reqBuyWeaponEffect",
+   "cs_name": "reqBuyWeaponEffect",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "effectId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "num",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqBuyWeaponEffect @0x16a6f2c"
+   ]
+  },
+  {
+   "name": "onBuyWeaponEffectResult",
+   "cs_name": "onBuyWeaponEffectResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "effectId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "num",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onBuyWeaponEffectResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onBuyWeaponEffectResult @0x16a708c"
+   ]
+  },
+  {
+   "name": "reqUseWeaponEffect",
+   "cs_name": "reqUseWeaponEffect",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "weaponId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "isSystem",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null,
+     "notes": "1 = official (system_*.data) item, 0 = player-made custom item"
+    },
+    {
+     "name": "effectId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "buy",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null,
+     "notes": "1 = buy the item with currency as part of the request"
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqUseWeaponEffect @0x16a73a0"
+   ]
+  },
+  {
+   "name": "onUseWeaponEffectResult",
+   "cs_name": "onUseWeaponEffectResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "weaponId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "isSystem",
+     "kbe_type": "UINT8",
+     "cs_type": "byte",
+     "proto": null,
+     "notes": "1 = official (system_*.data) item, 0 = player-made custom item"
+    },
+    {
+     "name": "effectId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "buy",
+     "kbe_type": "UINT8",
+     "cs_type": "byte",
+     "proto": null,
+     "notes": "1 = buy the item with currency as part of the request"
+    }
+   ],
+   "fires": [
+    "onUseWeaponEffectResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onUseWeaponEffectResult @0x16a75d0"
+   ]
+  },
+  {
+   "name": "reqActiveCustomMapBlock",
+   "cs_name": "reqActiveCustomMapBlock",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "blockId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqActiveCustomMapBlock @0x16a7b04"
+   ]
+  },
+  {
+   "name": "onActiveCustomMapBlockResult",
+   "cs_name": "onActiveCustomMapBlockResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "blockId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onActiveCustomMapBlockResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onActiveCustomMapBlockResult @0x16a7bfc"
+   ]
+  },
+  {
+   "name": "reqNewSlots",
+   "cs_name": "reqSlots",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "isFree",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null,
+     "notes": "1 = use the free daily attempt, 0 = pay"
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqSlots @0x16a7e08"
+   ]
+  },
+  {
+   "name": "onNewSlotsResult",
+   "cs_name": "onNewSlotsResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "isFree",
+     "kbe_type": "UINT8",
+     "cs_type": "byte",
+     "proto": null,
+     "notes": "1 = use the free daily attempt, 0 = pay"
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList",
+     "notes": "rewards added with NewUserDataPrefs.AddRewardsToUserData"
+    },
+    {
+     "name": "index",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "nextData",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.SlotShowItem",
+     "notes": "parsed only when non-empty; NewUserDataPrefs.SetSlotShowItems"
+    }
+   ],
+   "fires": [
+    "onSlotsResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onNewSlotsResult @0x16a7f00"
+   ]
+  },
+  {
+   "name": "notifyPropsExpired",
+   "cs_name": "notifyPropsExpired",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "type",
+     "kbe_type": "INT32",
+     "cs_type": "PropsType",
+     "proto": null
+    },
+    {
+     "name": "itemId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$notifyPropsExpired @0x16a835c"
+   ]
+  },
+  {
+   "name": "onWeaponTryCardExpired",
+   "cs_name": "onWeaponTryCardExpired",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "weaponId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "level",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "cut",
+     "kbe_type": "FLOAT",
+     "cs_type": "float",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onWeaponTryCardExpired"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onWeaponTryCardExpired @0x16a84bc"
+   ]
+  },
+  {
+   "name": "notifyCustomActionNew",
+   "cs_name": "notifyCustomAction",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "action",
+     "kbe_type": "INT32",
+     "cs_type": "CustomAction",
+     "proto": null
+    },
+    {
+     "name": "extra",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "reason",
+     "kbe_type": "UNICODE",
+     "cs_type": "string",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$notifyCustomAction @0x16a86a0"
+   ]
+  },
+  {
+   "name": "onCustomActionResultNew",
+   "cs_name": "onCustomActionResultNew",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "action",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "extra",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "datas",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "fires": [
+    "onCustomActionResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onCustomActionResultNew @0x16a8898"
+   ]
+  },
+  {
+   "name": "reqEquippedWeapon",
+   "cs_name": "reqEquippedWeapon",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "weaponId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "isEquipped",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null
+    },
+    {
+     "name": "isSystem",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null,
+     "notes": "1 = official (system_*.data) item, 0 = player-made custom item"
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqEquippedWeapon @0x16a8c98"
+   ]
+  },
+  {
+   "name": "reqEquippedSkin",
+   "cs_name": "reqEquippedSkin",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "skinId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "isSystem",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null,
+     "notes": "1 = official (system_*.data) item, 0 = player-made custom item"
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqEquippedSkin @0x16a8e60"
+   ]
+  },
+  {
+   "name": "reqEquippedArmor",
+   "cs_name": "reqEquippedArmor",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "armorId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "isEquipped",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null
+    },
+    {
+     "name": "isSystem",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null,
+     "notes": "1 = official (system_*.data) item, 0 = player-made custom item"
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqEquippedArmor @0x16a8fc0"
+   ]
+  },
+  {
+   "name": "onEquippedListChanged",
+   "cs_name": "onEquippedListChanged",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "itemType",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "riovox.protocol.common.enum.PropsType: 4 Weapon, 5 Skin, 16 Armor"
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.EquippedList",
+     "proto_alt": "riovox.protocol.common.client.EquippedMap",
+     "notes": "itemType 4 (Weapon): EquippedList -> avatarData.equippeds.weapons; 5 (Skin): EquippedList -> equippeds.skins; 16 (Armor): EquippedMap -> equippeds.armors"
+    }
+   ],
+   "fires": [
+    "onEquippedListChanged"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onEquippedListChanged @0x16a9188"
+   ]
+  },
+  {
+   "name": "reqBuyTexturePkg",
+   "cs_name": "reqBuyTexturePkg",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "pkgId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqBuyTexturePkg @0x16a948c"
+   ]
+  },
+  {
+   "name": "onBuyTexturePkgResult",
+   "cs_name": "onBuyTexturePkgResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "pkgId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onBuyTexturePkgResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onBuyTexturePkgResult @0x16a9584"
+   ]
+  },
+  {
+   "name": "reqEquippedTexturePkg",
+   "cs_name": "reqEquippedTexturePkg",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "pkgId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqEquippedTexturePkg @0x16a979c"
+   ]
+  },
+  {
+   "name": "onEquippedTexturePkgResult",
+   "cs_name": "onEquippedTexturePkgResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "pkgId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onEquippedTexturePkgResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onEquippedTexturePkgResult @0x16a9894"
+   ]
+  },
+  {
+   "name": "reqUnlockWeaponSlots",
+   "cs_name": "reqUnlockWeaponSlots",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqUnlockWeaponSlots @0x16a9a58"
+   ]
+  },
+  {
+   "name": "onUnlockWeaponSlotsResult",
+   "cs_name": "onUnlockWeaponSlotsResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "count",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onUnlockWeaponSlotsResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onUnlockWeaponSlotsResult @0x16a9ac4"
+   ]
+  },
+  {
+   "name": "onWeaponEquippedSlotLimitChanged",
+   "cs_name": "onWeaponEquippedSlotLimitChanged",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "count",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onWeaponEquippedSlotLimitChanged"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onWeaponEquippedSlotLimitChanged @0x16a9c88"
+   ]
+  },
+  {
+   "name": "onDailyContent",
+   "cs_name": "onDailyContent",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "datas",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.DailyContent"
+    }
+   ],
+   "fires": [
+    "onTaskUpdate",
+    "onDailyLimit"
+   ],
+   "notes": "Parses DailyContent, then fires onTaskUpdate and onDailyLimit.",
+   "evidence": [
+    "KBEngine.Avatar$$onDailyContent @0x16a9ddc"
+   ]
+  },
+  {
+   "name": "onTaskUpdate",
+   "cs_name": "onTaskUpdate",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "datas",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.TaskList"
+    }
+   ],
+   "fires": [
+    "onTaskUpdate"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onTaskUpdate @0x16aa090"
+   ]
+  },
+  {
+   "name": "reqReceiveTaskReward",
+   "cs_name": "reqReceiveTaskReward",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "taskId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqReceiveTaskReward @0x16aa274"
+   ]
+  },
+  {
+   "name": "onReceiveTaskRewardResult",
+   "cs_name": "onReceiveTaskRewardResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "taskId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "datas",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "fires": [
+    "onReceiveTaskRewardResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReceiveTaskRewardResult @0x16aa36c"
+   ]
+  },
+  {
+   "name": "reqReceiveAchievementReward",
+   "cs_name": "reqReceiveAchievementReward",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "achievementId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqReceiveAchievementReward @0x16aa5ec"
+   ]
+  },
+  {
+   "name": "onReceiveAchievementRewardResult",
+   "cs_name": "onReceiveAchievementRewardResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "achievementId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "lv",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "datas",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "fires": [
+    "onReceiveAchievementRewardResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReceiveAchievementRewardResult @0x16aa6e4"
+   ]
+  },
+  {
+   "name": "onAchievementUpdate",
+   "cs_name": "onAchievementUpdate",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "achievementId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "value",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onAchievementUpdate"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onAchievementUpdate @0x16aaa98"
+   ]
+  },
+  {
+   "name": "onModeAchievementUpdate",
+   "cs_name": "onModeAchievementUpdate",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "mode",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "datas",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.ModeAchievementData"
+    }
+   ],
+   "fires": [
+    "onModeAchievementUpdate"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onModeAchievementUpdate @0x16aacd8"
+   ]
+  },
+  {
+   "name": "reqCompetitionResult",
+   "cs_name": "reqCompetitionResult",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "rst",
+     "kbe_type": "BLOB",
+     "cs_type": "CompetitionResult",
+     "proto": "riovox.protocol.common.client.CompetitionResult"
+    }
+   ],
+   "notes": "Also stores rst in Avatar.curCompetitionRst.",
+   "evidence": [
+    "KBEngine.Avatar$$reqCompetitionResult @0x16aaf5c"
+   ]
+  },
+  {
+   "name": "onCompetitionResult",
+   "cs_name": "onCompetitionResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "rating",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "coins",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "exp",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "useDoubleRewardCard",
+     "kbe_type": "UINT8",
+     "cs_type": "byte",
+     "proto": null
+    },
+    {
+     "name": "canShare",
+     "kbe_type": "UINT8",
+     "cs_type": "byte",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onCompetitionResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onCompetitionResult @0x16ab040"
+   ]
+  },
+  {
+   "name": "reqShareCompetitionResult",
+   "cs_name": "reqShareCompetitionResult",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqShareCompetitionResult @0x16ab444"
+   ]
+  },
+  {
+   "name": "onShareCompetitionResult",
+   "cs_name": "onShareCompetitionResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "datas",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "fires": [
+    "onShareCompetitionResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onShareCompetitionResult @0x16ab4b0"
+   ]
+  },
+  {
+   "name": "onPromotionPkgGetted",
+   "cs_name": "onPromotionPkgGetted",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "promotionId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "datas",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.PromotionPkg"
+    }
+   ],
+   "fires": [
+    "onPromotionPkgGetted"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onPromotionPkgGetted @0x16ab6c8"
+   ]
+  },
+  {
+   "name": "reqSendMessage",
+   "cs_name": "sendMessage",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "type",
+     "kbe_type": "INT32",
+     "cs_type": "KBEMessageType",
+     "proto": null
+    },
+    {
+     "name": "avatarId",
+     "kbe_type": "UINT64",
+     "cs_type": "ulong",
+     "proto": null
+    },
+    {
+     "name": "message",
+     "kbe_type": "UNICODE",
+     "cs_type": "string",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$sendMessage @0x16ab8cc"
+   ]
+  },
+  {
+   "name": "onSendMessageResult",
+   "cs_name": "onSendMessageResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "type",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "avatarId",
+     "kbe_type": "UINT64",
+     "cs_type": "ulong",
+     "proto": null
+    },
+    {
+     "name": "message",
+     "kbe_type": "UNICODE",
+     "cs_type": "string",
+     "proto": null
+    },
+    {
+     "name": "msgId",
+     "kbe_type": "UINT64",
+     "cs_type": "ulong",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onSendMessageResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onSendMessageResult @0x16abab0"
+   ]
+  },
+  {
+   "name": "updateAvatarStateNew",
+   "cs_name": "updateAvatarState",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "state",
+     "kbe_type": "BLOB",
+     "cs_type": "AvatarState",
+     "proto": "riovox.protocol.common.client.AvatarState"
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$updateAvatarState @0x16abd48"
+   ]
+  },
+  {
+   "name": "onAvatarInfoUpdate",
+   "cs_name": "onAvatarInfoUpdate",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "avatarId",
+     "kbe_type": "UINT64",
+     "cs_type": "ulong",
+     "proto": null
+    },
+    {
+     "name": "name",
+     "kbe_type": "UNICODE",
+     "cs_type": "string",
+     "proto": null
+    },
+    {
+     "name": "lv",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "avatarInfoUpdate"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onAvatarInfoUpdate @0x16abe28"
+   ]
+  },
+  {
+   "name": "onAvatarIconUpdate",
+   "cs_name": "onAvatarIconUpdate",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "avatarId",
+     "kbe_type": "UINT64",
+     "cs_type": "ulong",
+     "proto": null
+    },
+    {
+     "name": "iconId",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "icon",
+     "kbe_type": "UNICODE",
+     "cs_type": "string",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "avatarIconUpdate"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onAvatarIconUpdate @0x16abf34"
+   ]
+  },
+  {
+   "name": "notifyReceiveReward",
+   "cs_name": "notifyReceiveReward",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$notifyReceiveReward @0x16ac040"
+   ]
+  },
+  {
+   "name": "notifyAvatarRecord",
+   "cs_name": "notifyAvatarRecord",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "key",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "num",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "notes": "Sets avatarData.records[key] = num (map<uint32,uint32>).",
+   "evidence": [
+    "KBEngine.Avatar$$notifyAvatarRecord @0x16ac198"
+   ]
+  },
+  {
+   "name": "reqUpgradeWeaponGrade",
+   "cs_name": "reqUpgradeWeaponGrade",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "isSystem",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null,
+     "notes": "1 = official (system_*.data) item, 0 = player-made custom item"
+    },
+    {
+     "name": "weaponId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqUpgradeWeaponGrade @0x16ac22c"
+   ]
+  },
+  {
+   "name": "onReqUpgradeWeaponGrade",
+   "cs_name": "onReqUpgradeWeaponGrade",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "isSystem",
+     "kbe_type": "UINT8",
+     "cs_type": "byte",
+     "proto": null,
+     "notes": "1 = official (system_*.data) item, 0 = player-made custom item"
+    },
+    {
+     "name": "weaponId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "grade",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onReqUpgradeWeaponGrade"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReqUpgradeWeaponGrade @0x16ac38c"
+   ]
+  },
+  {
+   "name": "reqExchangeWeaponInlayDebrisForCards",
+   "cs_name": "reqExchangeWeaponInlayDebrisForCards",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqExchangeWeaponInlayDebrisForCards @0x16accf4"
+   ]
+  },
+  {
+   "name": "onReqExchangeWeaponInlayDebrisForCards",
+   "cs_name": "onReqExchangeWeaponInlayDebrisForCards",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "cardId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "costDebris",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onReqExchangeWeaponInlayDebrisForCards"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReqExchangeWeaponInlayDebrisForCards @0x16acd60"
+   ]
+  },
+  {
+   "name": "reqDestroyWeaponInlayCardsForDebris",
+   "cs_name": "reqDestroyWeaponInlayCardsForDebris",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "cardId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqDestroyWeaponInlayCardsForDebris @0x16ad108"
+   ]
+  },
+  {
+   "name": "onReqDestroyWeaponInlayCardsForDebris",
+   "cs_name": "onReqDestroyWeaponInlayCardsForDebris",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "debrisCount",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "cardId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onReqDestroyWeaponInlayCardsForDebris"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReqDestroyWeaponInlayCardsForDebris @0x16ad200"
+   ]
+  },
+  {
+   "name": "reqSlotWeaponInlayCardOrDebris",
+   "cs_name": "reqSlotWeaponInlayCardOrDebris",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "type",
+     "kbe_type": "INT32",
+     "cs_type": "PropsType",
+     "proto": null
+    },
+    {
+     "name": "count",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqSlotWeaponInlayCardOrDebris @0x16ad53c"
+   ]
+  },
+  {
+   "name": "onReqSlotWeaponInlayCardOrDebris",
+   "cs_name": "onReqSlotWeaponInlayCardOrDebris",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "type",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "count",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "fires": [
+    "onReqSlotWeaponInlayCardOrDebris"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReqSlotWeaponInlayCardOrDebris @0x16ad69c"
+   ]
+  },
+  {
+   "name": "reqSlotSystemWeaponSkinOrDebris",
+   "cs_name": "reqSlotSystemWeaponSkinOrDebris",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "chestNum",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqSlotSystemWeaponSkinOrDebris @0x16ada10"
+   ]
+  },
+  {
+   "name": "onReqSlotSystemWeaponSkinOrDebris",
+   "cs_name": "onReqSlotSystemWeaponSkinOrDebris",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "chestNum",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "skinId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "fires": [
+    "onReqSlotSystemWeaponSkinOrDebris"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReqSlotSystemWeaponSkinOrDebris @0x16adb08"
+   ]
+  },
+  {
+   "name": "reqSlot2018XmasChest",
+   "cs_name": "reqSlot2018XmasChest",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqSlot2018XmasChest @0x16ade74"
+   ]
+  },
+  {
+   "name": "onReqSlot2018XmasChest",
+   "cs_name": "onReqSlot2018XmasChest",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "candy",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "slotedItem",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "fires": [
+    "onReqSlot2018XmasChest"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReqSlot2018XmasChest @0x16adee0"
+   ]
+  },
+  {
+   "name": "reqExchange2018XmasCandyForWeaponSkin",
+   "cs_name": "reqExchange2018XmasCandyForWeaponSkin",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "index",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqExchange2018XmasCandyForWeaponSkin @0x16ae2f4"
+   ]
+  },
+  {
+   "name": "onReqExchange2018XmasCandyForWeaponSkin",
+   "cs_name": "onReqExchange2018XmasCandyForWeaponSkin",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "index",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "candy",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "skinId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onReqExchange2018XmasCandyForWeaponSkin"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReqExchange2018XmasCandyForWeaponSkin @0x16ae3ec"
+   ]
+  },
+  {
+   "name": "reqSlotSF2019Chest",
+   "cs_name": "reqSlotSF2019Chest",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "useFree",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqSlotSF2019Chest @0x16ae6e0"
+   ]
+  },
+  {
+   "name": "onReqSlotSF2019Chest",
+   "cs_name": "onReqSlotSF2019Chest",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "lastFreeSlotDay",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "shouldAddIntoSlotedItems",
+     "kbe_type": "UINT8",
+     "cs_type": "byte",
+     "proto": null
+    },
+    {
+     "name": "slotedItem",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "fires": [
+    "onReqSlotSF2019Chest"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReqSlotSF2019Chest @0x16ae7d8"
+   ]
+  },
+  {
+   "name": "reqSlot2019EasterChest",
+   "cs_name": "reqSlot2019EasterChest",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqSlot2019EasterChest @0x16aeb20"
+   ]
+  },
+  {
+   "name": "onReqSlot2019EasterChest",
+   "cs_name": "onReqSlot2019EasterChest",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "eggs",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "slotedItem",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "fires": [
+    "onReqSlot2019EasterChest"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReqSlot2019EasterChest @0x16aeb8c"
+   ]
+  },
+  {
+   "name": "reqExchange2019EasterEggs",
+   "cs_name": "reqExchange2019EasterEggs",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "index",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqExchange2019EasterEggs @0x16aefa0"
+   ]
+  },
+  {
+   "name": "onReqExchange2019EasterEggs",
+   "cs_name": "onReqExchange2019EasterEggs",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "index",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "eggs",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "fires": [
+    "onReqExchange2019EasterEggs"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReqExchange2019EasterEggs @0x16af098"
+   ]
+  },
+  {
+   "name": "reqBuySakuraFestival2019Items",
+   "cs_name": "reqBuySakuraFestival2019Items",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "index",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqBuySakuraFestival2019Items @0x16af398"
+   ]
+  },
+  {
+   "name": "onReqBuySakuraFestival2019Items",
+   "cs_name": "onReqBuySakuraFestival2019Items",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "index",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "fires": [
+    "onReqBuySakuraFestival2019Items"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReqBuySakuraFestival2019Items @0x16af490"
+   ]
+  },
+  {
+   "name": "reqReceiveFirstRechargeRewards",
+   "cs_name": "reqReceiveFirstRechargeRewards",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqReceiveFirstRechargeRewards @0x16af710"
+   ]
+  },
+  {
+   "name": "onReqReceiveFirstRechargeRewards",
+   "cs_name": "onReqReceiveFirstRechargeRewards",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "fires": [
+    "onReqReceiveFirstRechargeRewards"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReqReceiveFirstRechargeRewards @0x16af77c"
+   ]
+  },
+  {
+   "name": "reqEquippedWeaponInlayCard",
+   "cs_name": "reqEquippedWeaponInlayCard",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "isSystem",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null,
+     "notes": "1 = official (system_*.data) item, 0 = player-made custom item"
+    },
+    {
+     "name": "weaponId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "cardId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "cardIndex",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqEquippedWeaponInlayCard @0x16af9e0"
+   ]
+  },
+  {
+   "name": "onReqEquippedWeaponInlayCard",
+   "cs_name": "onReqEquippedWeaponInlayCard",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "isSystem",
+     "kbe_type": "UINT8",
+     "cs_type": "byte",
+     "proto": null,
+     "notes": "1 = official (system_*.data) item, 0 = player-made custom item"
+    },
+    {
+     "name": "weaponId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "cardId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "cardIndex",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onReqEquippedWeaponInlayCard"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReqEquippedWeaponInlayCard @0x16afc10"
+   ]
+  },
+  {
+   "name": "reqActiveSystemWeaponSkin",
+   "cs_name": "reqActiveSystemWeaponSkin",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "skinId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "isDebrisExchange",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqActiveSystemWeaponSkin @0x16b02b8"
+   ]
+  },
+  {
+   "name": "onReqActiveSystemWeaponSkin",
+   "cs_name": "onReqActiveSystemWeaponSkin",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "skinId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "isDebrisExchange",
+     "kbe_type": "UINT8",
+     "cs_type": "byte",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onReqActiveSystemWeaponSkin"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReqActiveSystemWeaponSkin @0x16b0418"
+   ]
+  },
+  {
+   "name": "reqEquippedSystemWeaponSkin",
+   "cs_name": "reqEquippedSystemWeaponSkin",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "skinId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqEquippedSystemWeaponSkin @0x16b0804"
+   ]
+  },
+  {
+   "name": "onReqEquippedSystemWeaponSkin",
+   "cs_name": "onReqEquippedSystemWeaponSkin",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "skinId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onReqEquippedSystemWeaponSkin"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReqEquippedSystemWeaponSkin @0x16b08fc"
+   ]
+  },
+  {
+   "name": "reqExchangeSystemWeapon",
+   "cs_name": "reqExchangeSystemWeapon",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "weaponId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqExchangeSystemWeapon @0x16b0b24"
+   ]
+  },
+  {
+   "name": "onReqExchangeSystemWeapon",
+   "cs_name": "onReqExchangeSystemWeapon",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "weaponId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onReqExchangeSystemWeapon"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReqExchangeSystemWeapon @0x16b0c1c"
+   ]
+  },
+  {
+   "name": "reqExchangeSystemWeaponComponent",
+   "cs_name": "reqExchangeSystemWeaponComponent",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "componentGrade",
+     "kbe_type": "UINT32",
+     "cs_type": "GradeType",
+     "proto": null
+    },
+    {
+     "name": "componentNum",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "targetType",
+     "kbe_type": "UINT32",
+     "cs_type": "PropsType",
+     "proto": null
+    },
+    {
+     "name": "targetGradeType",
+     "kbe_type": "UINT32",
+     "cs_type": "GradeType",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqExchangeSystemWeaponComponent @0x16b1190"
+   ]
+  },
+  {
+   "name": "onReqExchangeSystemWeaponComponent",
+   "cs_name": "onReqExchangeSystemWeaponComponent",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "componentGradeN",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "componentNum",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "targetTypeN",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "targetGradeTypeN",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "targetNum",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onReqExchangeSystemWeaponComponent"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReqExchangeSystemWeaponComponent @0x16b13c0"
+   ]
+  },
+  {
+   "name": "onEnterGuildResult",
+   "cs_name": "onEnterGuildResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "guildInfo",
+     "kbe_type": "GUILD_INFO",
+     "cs_type": "Dictionary<string, object>",
+     "proto": null,
+     "notes": "converted to riovox.protocol.common.client.GuildData by SocialServiceKit.TryParseGuildInfo"
+    },
+    {
+     "name": "lastLeftGuildTime",
+     "kbe_type": "UINT64",
+     "cs_type": "ulong",
+     "proto": null,
+     "notes": "NewUserDataPrefs.SetLastLeftGuildTime"
+    }
+   ],
+   "fires": [
+    "onEnterGuildResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onEnterGuildResult @0x16b19a0",
+    "Riovox.SocialService.Client.SocialServiceKit$$TryParseGuildInfo @0x19642b4"
+   ]
+  },
+  {
+   "name": "onGuildAvatarList",
+   "cs_name": "onGuildAvatarList",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "guildAvatarInfo",
+     "kbe_type": "GUILD_MEMBER_LIST",
+     "cs_type": "Dictionary<string, object>",
+     "proto": null,
+     "notes": "Avatar reads ['values'] and passes the list to SocialServiceKit.OnGuildAvatarList (builds social.client.GuildMemberInfo per entry)"
+    }
+   ],
+   "fires": [
+    "onGuildAvatarList"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onGuildAvatarList @0x16b1b34",
+    "Riovox.SocialService.Client.SocialServiceKit$$OnGuildAvatarList @0x1964eac"
+   ]
+  },
+  {
+   "name": "reqCreateGuild",
+   "cs_name": "createGuild",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "guildName",
+     "kbe_type": "UNICODE",
+     "cs_type": "string",
+     "proto": null
+    },
+    {
+     "name": "declaration",
+     "kbe_type": "UNICODE",
+     "cs_type": "string",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$createGuild @0x16b1cc8"
+   ]
+  },
+  {
+   "name": "onCreateGuildResult",
+   "cs_name": "onCreateGuildResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    }
+   ],
+   "fires": [
+    "onCreateGuildResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onCreateGuildResult @0x16b1de0"
+   ]
+  },
+  {
+   "name": "reqQuitGuild",
+   "cs_name": "quitGuild",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$quitGuild @0x16b1eec"
+   ]
+  },
+  {
+   "name": "onQuitGuildResult",
+   "cs_name": "onQuitGuildResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "type",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onQuitGuildResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onQuitGuildResult @0x16b1f58"
+   ]
+  },
+  {
+   "name": "reqKickGuild",
+   "cs_name": "kickGuildMember",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "avatarId",
+     "kbe_type": "UINT64",
+     "cs_type": "ulong",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$kickGuildMember @0x16b215c"
+   ]
+  },
+  {
+   "name": "onKickGuildResult",
+   "cs_name": "onKickGuildResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "avatarId",
+     "kbe_type": "UINT64",
+     "cs_type": "ulong",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onKickGuildResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onKickGuildResult @0x16b2254"
+   ]
+  },
+  {
+   "name": "reqDisbandGuild",
+   "cs_name": "disbandGuild",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "isDisband",
+     "kbe_type": "INT8",
+     "cs_type": "bool",
+     "proto": null
+    }
+   ],
+   "notes": "The C# bool is converted to sbyte (1/0) before boxing.",
+   "evidence": [
+    "KBEngine.Avatar$$disbandGuild @0x16b23d0"
+   ]
+  },
+  {
+   "name": "onDisbandGuildResult",
+   "cs_name": "onDisbandGuildResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "isDisband",
+     "kbe_type": "UINT8",
+     "cs_type": "byte",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onDisbandGuildResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onDisbandGuildResult @0x16b24dc"
+   ]
+  },
+  {
+   "name": "reqAppointGuildAvatar",
+   "cs_name": "appointGuildMember",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "avatarId",
+     "kbe_type": "UINT64",
+     "cs_type": "ulong",
+     "proto": null
+    },
+    {
+     "name": "pos",
+     "kbe_type": "INT32",
+     "cs_type": "GuildMemberType",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$appointGuildMember @0x16b2660"
+   ]
+  },
+  {
+   "name": "onAppointGuildAvatarResult",
+   "cs_name": "onAppointGuildAvatarResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    }
+   ],
+   "fires": [
+    "onAppointGuildAvatarResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onAppointGuildAvatarResult @0x16b27c0"
+   ]
+  },
+  {
+   "name": "reqUpdateGuildBulletin",
+   "cs_name": "updateGuildBulletin",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "value",
+     "kbe_type": "UNICODE",
+     "cs_type": "string",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$updateGuildBulletin @0x16b28cc"
+   ]
+  },
+  {
+   "name": "reqUpdateGuildDeclaration",
+   "cs_name": "updateGuildDeclaration",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "value",
+     "kbe_type": "UNICODE",
+     "cs_type": "string",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$updateGuildDeclaration @0x16b2998"
+   ]
+  },
+  {
+   "name": "reqAddGuildFunds",
+   "cs_name": "addGuildFunds",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "coins",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "gems",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$addGuildFunds @0x16b2a64"
+   ]
+  },
+  {
+   "name": "onAddGuildFundsResult",
+   "cs_name": "onAddGuildFundsResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "coins",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "gems",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onAddGuildFundsResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onAddGuildFundsResult @0x16b2bc4"
+   ]
+  },
+  {
+   "name": "reqUpgradeGuild",
+   "cs_name": "upgradeGuild",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$upgradeGuild @0x16b2da0"
+   ]
+  },
+  {
+   "name": "onUpgradeGuildResult",
+   "cs_name": "onUpgradeGuildResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "level",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onUpgradeGuildResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onUpgradeGuildResult @0x16b2e0c"
+   ]
+  },
+  {
+   "name": "reqGuildDonate",
+   "cs_name": "guildDonate",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "coinTimes",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "gemTimes",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$guildDonate @0x16b2f80"
+   ]
+  },
+  {
+   "name": "onGuildDonateResult",
+   "cs_name": "onGuildDonateResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "coinTimes",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "gemTimes",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onGuildDonateResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onGuildDonateResult @0x16b30e0"
+   ]
+  },
+  {
+   "name": "reqGuildSignIn",
+   "cs_name": "guildSignIn",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$guildSignIn @0x16b3398"
+   ]
+  },
+  {
+   "name": "onGuildSignInResult",
+   "cs_name": "onGuildSignInResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    }
+   ],
+   "fires": [
+    "onGuildSignInResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onGuildSignInResult @0x16b3404"
+   ]
+  },
+  {
+   "name": "reqBuyGuildItem",
+   "cs_name": "reqBuyGuildItem",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "itemId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqBuyGuildItem @0x16b35d8"
+   ]
+  },
+  {
+   "name": "onBuyGuildItemResult",
+   "cs_name": "onBuyGuildItemResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "itemId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "fires": [
+    "onBuyGuildItemResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onBuyGuildItemResult @0x16b36d0"
+   ]
+  },
+  {
+   "name": "onPropsChanged",
+   "cs_name": "onPropsChanged",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "propsType",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "num",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onPropsChanged"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onPropsChanged @0x16b398c"
+   ]
+  },
+  {
+   "name": "reqExtendUgcItemLimit",
+   "cs_name": "reqExtendUgcItemLimit",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "type",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqExtendUgcItemLimit @0x16b3bc0"
+   ]
+  },
+  {
+   "name": "onExtendUgcItemLimit",
+   "cs_name": "onExtendUgcItemLimit",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "type",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "limit",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onExtendUgcItemLimitResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onExtendUgcItemLimit @0x16b3cb8"
+   ]
+  },
+  {
+   "name": "reqResetCustomWeaponAttribute",
+   "cs_name": "reqResetCustomWeaponAttribute",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "weaponId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "isAdd",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null
+    },
+    {
+     "name": "datas",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.WeaponProperty",
+     "notes": "Game.Ctrl.CommonCtrl.ReqResetCustomWeaponAttribute(uint, bool, WeaponProperty) serializes it with ToByteArray"
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqResetCustomWeaponAttribute @0x16b3f14",
+    "Game.Ctrl.CommonCtrl$$ReqResetCustomWeaponAttribute @0x3562978"
+   ]
+  },
+  {
+   "name": "onResetCustomWeaponAttributeResult",
+   "cs_name": "onResetCustomWeaponAttributeResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "weaponId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "datas",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.WeaponProperty"
+    }
+   ],
+   "fires": [
+    "onResetCustomWeaponAttributeResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onResetCustomWeaponAttributeResult @0x16b40c8"
+   ]
+  },
+  {
+   "name": "reqUpgradeCustomWeaponNew",
+   "cs_name": "reqUpgradeCustomWeapon",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "weaponId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "lv",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "type",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqUpgradeCustomWeapon @0x16b4334"
+   ]
+  },
+  {
+   "name": "onUpgradeCustomWeaponNewResult",
+   "cs_name": "onUpgradeCustomWeaponNewResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "weaponId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "lv",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onUpgradeCustomWeaponResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onUpgradeCustomWeaponNewResult @0x16b44fc"
+   ]
+  },
+  {
+   "name": "reqActiveCustomSkinNew",
+   "cs_name": "reqActiveCustomSkin",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "skinId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "type",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqActiveCustomSkin @0x16b4804"
+   ]
+  },
+  {
+   "name": "onActiveCustomSkinNewResult",
+   "cs_name": "onActiveCustomSkinNewResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "skinId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onActiveCustomSkinResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onActiveCustomSkinNewResult @0x16b4964"
+   ]
+  },
+  {
+   "name": "reqActiveCustomArmorNew",
+   "cs_name": "reqActiveCustomArmor",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "armorId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "type",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqActiveCustomArmor @0x16b4bb0"
+   ]
+  },
+  {
+   "name": "onActiveCustomArmorNewResult",
+   "cs_name": "onActiveCustomArmorNewResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "armorId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "datas",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.ArmorProperty"
+    }
+   ],
+   "fires": [
+    "onActiveCustomArmorResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onActiveCustomArmorNewResult @0x16b4d10"
+   ]
+  },
+  {
+   "name": "reqActiveSystemMould",
+   "cs_name": "reqActiveSystemMould",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "mouldId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqActiveSystemMould @0x16b4f7c"
+   ]
+  },
+  {
+   "name": "onActiveSystemMouldResult",
+   "cs_name": "onActiveSystemMouldResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "mouldId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onActiveSystemMouldResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onActiveSystemMouldResult @0x16b5074"
+   ]
+  },
+  {
+   "name": "onServerNotifyList",
+   "cs_name": "onServerNotifyList",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.ServerNotifyList"
+    }
+   ],
+   "fires": [
+    "onServerNotifyList"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onServerNotifyList @0x16b528c"
+   ]
+  },
+  {
+   "name": "reqBuyLimitedPurchase",
+   "cs_name": "reqBuyLimitedPurchase",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "itemIndex",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqBuyLimitedPurchase @0x16b5474"
+   ]
+  },
+  {
+   "name": "onBuyLimitedPurchase",
+   "cs_name": "onBuyLimitedPurchase",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "errorCode",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "same codes as success (200 = ok)"
+    },
+    {
+     "name": "itemIndex",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "fires": [
+    "onBuyLimitedPurchase"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onBuyLimitedPurchase @0x16b556c"
+   ]
+  },
+  {
+   "name": "reqTakeRechargeEncourageRewards",
+   "cs_name": "reqTakeRechargeEncourageRewards",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "marketId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "index",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqTakeRechargeEncourageRewards @0x16b57ec"
+   ]
+  },
+  {
+   "name": "onTakeRechargeEncourageRewards",
+   "cs_name": "onTakeRechargeEncourageRewards",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "errorCode",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "same codes as success (200 = ok)"
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "fires": [
+    "onTakeRechargeEncourageRewards"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onTakeRechargeEncourageRewards @0x16b594c"
+   ]
+  },
+  {
+   "name": "reqTakeShareEncourageRewards",
+   "cs_name": "reqTakeShareEncourageRewards",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "marketId",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "index",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqTakeShareEncourageRewards @0x16b5b64"
+   ]
+  },
+  {
+   "name": "onTakeShareEncourageRewards",
+   "cs_name": "onTakeShareEncourageRewards",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "errorCode",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "same codes as success (200 = ok)"
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "fires": [
+    "onTakeShareEncourageRewards"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onTakeShareEncourageRewards @0x16b5cc4"
+   ]
+  },
+  {
+   "name": "onSyncNewbieGiftPacks",
+   "cs_name": "onSyncNewbieGiftPacks",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.NewbieGiftPacks"
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onSyncNewbieGiftPacks @0x16b5edc"
+   ]
+  },
+  {
+   "name": "reqReceiveNewbitRewards",
+   "cs_name": "reqReceiveNewbitRewards",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "level",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "listOfRewardIndices",
+     "kbe_type": "INT32_ARRAY",
+     "cs_type": "List<int>",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqReceiveNewbitRewards @0x16b6004"
+   ]
+  },
+  {
+   "name": "onReqReceiveNewbitRewards",
+   "cs_name": "onReqReceiveNewbitRewards",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "level",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "listOfRewardIndices",
+     "kbe_type": "INT32_ARRAY",
+     "cs_type": "List<object>",
+     "proto": null
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "fires": [
+    "onReqReceiveNewbitRewards"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReqReceiveNewbitRewards @0x16b6238"
+   ]
+  },
+  {
+   "name": "reqBuyNewbitPurchase",
+   "cs_name": "reqBuyNewbitPurchase",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "level",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "index",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqBuyNewbitPurchase @0x16b67d4"
+   ]
+  },
+  {
+   "name": "onReqBuyNewbitPurchase",
+   "cs_name": "onReqBuyNewbitPurchase",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "level",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "index",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "fires": [
+    "onReqBuyNewbitPurchase"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReqBuyNewbitPurchase @0x16b6934"
+   ]
+  },
+  {
+   "name": "reqMatch",
+   "cs_name": "reqMatch",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "region",
+     "kbe_type": "INT32",
+     "cs_type": "CloudRegionCode",
+     "proto": null
+    },
+    {
+     "name": "rank",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqMatch @0x16b6fa0"
+   ]
+  },
+  {
+   "name": "onReqMatchResult",
+   "cs_name": "onReqMatchResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "nextMatchTime",
+     "kbe_type": "UINT64",
+     "cs_type": "ulong",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onReqMatchResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReqMatchResult @0x16b716c"
+   ]
+  },
+  {
+   "name": "reqCancelMatch",
+   "cs_name": "reqCancelMatch",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqCancelMatch @0x16b7318"
+   ]
+  },
+  {
+   "name": "onCancelMatchResult",
+   "cs_name": "onCancelMatchResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    }
+   ],
+   "fires": [
+    "onCancelMatchResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onCancelMatchResult @0x16b7384"
+   ]
+  },
+  {
+   "name": "onMatchResult",
+   "cs_name": "onMatchResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "region",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "gameId",
+     "kbe_type": "UINT64",
+     "cs_type": "ulong",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onMatchResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onMatchResult @0x16b7490"
+   ]
+  },
+  {
+   "name": "onMatchBattleResult",
+   "cs_name": "onMatchBattleResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "gameId",
+     "kbe_type": "UINT64",
+     "cs_type": "ulong",
+     "proto": null
+    },
+    {
+     "name": "coins",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "exp",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "rank",
+     "kbe_type": "UINT32",
+     "cs_type": "uint",
+     "proto": null
+    },
+    {
+     "name": "score",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "doubleRewardState",
+     "kbe_type": "UINT8",
+     "cs_type": "byte",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onMatchBattleResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onMatchBattleResult @0x16b76c8"
+   ]
+  },
+  {
+   "name": "notifyLeaveMatchBattle",
+   "cs_name": "notifyLeaveMatchBattle",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$notifyLeaveMatchBattle @0x16b7b4c"
+   ]
+  },
+  {
+   "name": "reqLoadSingleGame",
+   "cs_name": "reqLoadSingleGame",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "useRecord",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null
+    },
+    {
+     "name": "difficulty",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqLoadSingleGame @0x16b7bec"
+   ]
+  },
+  {
+   "name": "onLoadSingleGameResult",
+   "cs_name": "onLoadSingleGameResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "useRecord",
+     "kbe_type": "UINT8",
+     "cs_type": "byte",
+     "proto": null
+    },
+    {
+     "name": "difficulty",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onLoadSingleGameResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onLoadSingleGameResult @0x16b7d4c"
+   ]
+  },
+  {
+   "name": "notifySingleModeAction",
+   "cs_name": "notifySingleModeAction",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "action",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "extraValue",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$notifySingleModeAction @0x16b810c"
+   ]
+  },
+  {
+   "name": "onSingleModeActionResult",
+   "cs_name": "onSingleModeActionResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "action",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "extraValue",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "fires": [
+    "onSingleModeActionResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onSingleModeActionResult @0x16b826c"
+   ]
+  },
+  {
+   "name": "reqSingleModeCashGiftbox",
+   "cs_name": "reqSingleModeCashGiftbox",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqSingleModeCashGiftbox @0x16b8fd8"
+   ]
+  },
+  {
+   "name": "onSingleModeCashGiftboxResult",
+   "cs_name": "onSingleModeCashGiftboxResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    }
+   ],
+   "fires": [
+    "onSingleModeCashGiftboxResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onSingleModeCashGiftboxResult @0x16b9044"
+   ]
+  },
+  {
+   "name": "reqAbyssSlot",
+   "cs_name": "reqAbyssSlot",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "gameId",
+     "kbe_type": "UNICODE",
+     "cs_type": "string",
+     "proto": null
+    },
+    {
+     "name": "cost",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqAbyssSlot @0x16b91cc"
+   ]
+  },
+  {
+   "name": "onReqAbyssSlot",
+   "cs_name": "onReqAbyssSlot",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "gameId",
+     "kbe_type": "UNICODE",
+     "cs_type": "string",
+     "proto": null
+    },
+    {
+     "name": "cost",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "playerNum",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "fires": [
+    "onReqAbyssSlot"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onReqAbyssSlot @0x16b930c"
+   ]
+  },
+  {
+   "name": "onServerActivityData",
+   "cs_name": "onServerActivityData",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "flag",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "beginTime",
+     "kbe_type": "UINT64",
+     "cs_type": "ulong",
+     "proto": null
+    },
+    {
+     "name": "endTime",
+     "kbe_type": "UINT64",
+     "cs_type": "ulong",
+     "proto": null
+    },
+    {
+     "name": "datas",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.Xmas2017",
+     "notes": "parsed in NewUserDataPrefs.SetServerActivityData (@0x118e154), together with flag/beginTime/endTime"
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onServerActivityData @0x16b967c",
+    "NewUserDataPrefs$$SetServerActivityData @0x118e154"
+   ]
+  },
+  {
+   "name": "reqGetXmasLoginReward",
+   "cs_name": "reqGetXmasLoginReward",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqGetXmasLoginReward @0x16b9710"
+   ]
+  },
+  {
+   "name": "onGetXmasLoginRewardResult",
+   "cs_name": "onGetXmasLoginRewardResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "fires": [
+    "onGetXmasLoginRewardResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onGetXmasLoginRewardResult @0x16b977c"
+   ]
+  },
+  {
+   "name": "reqXmasSlots",
+   "cs_name": "reqXmasSlots",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "lv",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "isFree",
+     "kbe_type": "INT8",
+     "cs_type": "sbyte",
+     "proto": null,
+     "notes": "1 = use the free daily attempt, 0 = pay"
+    }
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$reqXmasSlots @0x16b99e4"
+   ]
+  },
+  {
+   "name": "onXmasSlotsResult",
+   "cs_name": "onXmasSlotsResult",
+   "direction": "base->client",
+   "args": [
+    {
+     "name": "success",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null,
+     "notes": "result code, see ConstCode: 200 SUCCESS, 201 PARAM_ERROR, 202 SERVER_ERROR, negative STATE_*/GUILD_STATE_* errors. Most callbacks only touch local state when it is 200."
+    },
+    {
+     "name": "lv",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "isFree",
+     "kbe_type": "UINT8",
+     "cs_type": "byte",
+     "proto": null,
+     "notes": "1 = use the free daily attempt, 0 = pay"
+    },
+    {
+     "name": "data",
+     "kbe_type": "BLOB",
+     "cs_type": "byte[]",
+     "proto": "riovox.protocol.common.client.RewardList"
+    }
+   ],
+   "fires": [
+    "onXmasSlotsResult"
+   ],
+   "notes": "",
+   "evidence": [
+    "KBEngine.Avatar$$onXmasSlotsResult @0x16b9b44"
+   ]
+  },
+  {
+   "name": "reqAddProps",
+   "cs_name": "reqAddProps",
+   "direction": "client->base",
+   "exposed": true,
+   "args": [
+    {
+     "name": "unused0",
+     "kbe_type": "INT32",
+     "cs_type": null,
+     "proto": null,
+     "notes": "always 0 (constant in the client wrapper)"
+    },
+    {
+     "name": "unused1",
+     "kbe_type": "INT32",
+     "cs_type": null,
+     "proto": null,
+     "notes": "always 0 (constant in the client wrapper)"
+    },
+    {
+     "name": "propsType",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    },
+    {
+     "name": "value",
+     "kbe_type": "INT32",
+     "cs_type": "int",
+     "proto": null
+    }
+   ],
+   "notes": "Debug/cheat request: the wrapper sends four INT32s (0, 0, propsType, value).",
+   "evidence": [
+    "KBEngine.Avatar$$reqAddProps @0x16ba068"
+   ]
+  }
+ ]
+}

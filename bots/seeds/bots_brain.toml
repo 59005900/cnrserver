@@ -1,0 +1,70 @@
+[weights]
+attack = 1.0
+risk = 1.102
+hp_risk = 1.7891
+info = 0.1054
+time = 0.0198
+route = 0.5944
+team = 0.4003
+cross = 0.5394
+hold = 0.0855
+cover = 0.1196
+height = 0.41
+lambda = 5.9039
+aim_cone = 0.7666
+push = 3.7721
+
+[tiers.easy]
+decision_seconds = 1.2
+decision_noise = 0.6
+sight_miss = 0.5
+hearing = 0.3
+risk_scale = 0.3
+exposed = 0.4
+aim_error_degrees = 2.5
+lead_latency = 0.3
+aim_seconds = 0.6
+
+[tiers.normal]
+decision_seconds = 0.8
+decision_noise = 0.35
+sight_miss = 0.3
+hearing = 0.5
+risk_scale = 0.5
+exposed = 0.25
+aim_error_degrees = 1.5
+lead_latency = 0.2
+aim_seconds = 0.45
+
+[tiers.hard]
+decision_seconds = 0.5
+decision_noise = 0.15
+sight_miss = 0.15
+hearing = 0.8
+risk_scale = 0.8
+exposed = 0.12
+aim_error_degrees = 0.8
+lead_latency = 0.12
+aim_seconds = 0.3
+
+[tiers.elite]
+decision_seconds = 0.3
+decision_noise = 0.05
+sight_miss = 0.08
+hearing = 1.0
+risk_scale = 1.0
+exposed = 0.08
+aim_error_degrees = 0.4
+lead_latency = 0.08
+aim_seconds = 0.2
+
+[tiers.pro]
+decision_seconds = 0.2
+decision_noise = 0.0
+sight_miss = 0.05
+hearing = 1.0
+risk_scale = 1.0
+exposed = 0.06
+aim_error_degrees = 0.25
+lead_latency = 0.05
+aim_seconds = 0.15

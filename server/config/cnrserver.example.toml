@@ -1,0 +1,93 @@
+# Copy to cnrserver.toml in this directory before editing local settings.
+
+[server]
+public_host = "127.0.0.1"
+storage = "server/data/cnr.sqlite"
+seeds = "server/seeds"
+require_session = true
+
+[kbe]
+loginapp_port = 20013
+baseapp_port = 20015
+
+[photon.roles.master]
+tcp = 4530
+
+[game]
+home_event = "easter_2019"
+
+[plugins]
+path = ["bots"]
+modules = ["cnrbots.serverplugin"] # add cnrserver.webadmin to enable web admin panel.
+
+[plugins.cnrbots]
+enabled = false
+
+[http]
+bind_host = "0.0.0.0"
+ports = [8080]
+strict_tokens = false
+log_requests = true
+
+[public]
+protocol = "http"
+port = 8080
+
+[servers.ACCOUNT]
+[servers.DATA]
+[servers.MSG]
+[servers.PUSH]
+[servers.SOCIAL]
+[servers.UGC]
+[servers.PAY]
+
+[servers.S3]
+address_includes_port = true
+
+[front]
+code = "Success"
+group_id = "1"
+group_name = "cnrserver"
+required_game_version = ""
+platform_config = { state = 0 }
+
+[front.agreement]
+enabled = false
+version = "v1.0.0"
+title = ""
+content = ""
+privacy_url = ""
+use_agreement_url = ""
+
+[account]
+allow_guest_login = true
+visitor_auto_create = true
+allow_registration = true
+allow_binding = true
+allow_password_change = true
+disabled_code = "Server_Error"
+retrieve_password_code = "Server_Error"
+
+name_min = 6
+name_max = 18
+name_pattern = "^[A-Za-z0-9]+$"
+password_min = 6
+password_max = 18
+password_pattern = "^[A-Za-z0-9]+$"
+
+[data.switches]
+IOSEvaluation = false
+
+[console]
+enabled = true
+stdin = true
+history_file = "server/data/console.history"
+token = ""
+token_file = "server/data/console.token"
+modules = []
+
+[webadmin]
+bind = "127.0.0.1"
+port = 20021
+allowed_hosts = []
+session_hours = 12

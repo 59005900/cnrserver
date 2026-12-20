@@ -1,0 +1,34 @@
+// Reconstructed from the FileDescriptorProto embedded in Cops N Robbers 8.2.0.
+syntax = "proto3";
+
+package riovox.protocol.push.client;
+
+import "common_enum.proto";
+
+enum TokenType {
+  UNKNOWN = 0;
+  FIREBASE = 1;
+  APPLE = 2;
+}
+
+message SubRequest {
+  oneof Request {
+    UploadDeviceTokenRequest uploadDeviceToken = 1;
+  }
+}
+
+message SubResponse {
+  oneof Response {
+    UploadDeviceTokenResponse uploadDeviceToken = 1;
+  }
+}
+
+message UploadDeviceTokenRequest {
+  TokenType type = 1;
+  string deviceToken = 2;
+  .riovox.protocol.common.enum.CountryCode countryCode = 3;
+}
+
+message UploadDeviceTokenResponse {
+  bool isSuccess = 1;
+}

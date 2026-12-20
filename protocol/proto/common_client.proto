@@ -1,0 +1,1769 @@
+// Reconstructed from the FileDescriptorProto embedded in Cops N Robbers 8.2.0.
+syntax = "proto3";
+
+package riovox.protocol.common.client;
+
+import "common_enum.proto";
+
+message ServerGroup {
+  .riovox.protocol.common.enum.ServerGroupState state = 1;
+  string groupId = 2;
+  string name = 3;
+  map<string, ServerUrl> servers = 4;
+  string bulletin = 5;
+}
+
+message ServerUrl {
+  .riovox.protocol.common.enum.Protocol protocol = 1;
+  string address = 2;
+  uint32 port = 3;
+}
+
+message Account {
+  enum Status {
+    Normal = 0;
+    Locked = 1;
+    Deleting = 2;
+  }
+  enum LockReason {
+    Empty = 0;
+    Data_Exception = 1;
+  }
+  uint64 id = 1;
+  .riovox.protocol.common.enum.IdentityProvider idp = 2;
+  string accountName = 3;
+  string password = 4;
+  string email = 5;
+  string phone = 6;
+  uint64 createTime = 7;
+  uint64 lastLoginTime = 8;
+  uint64 statusTime = 9;
+  Account.LockReason lockReason = 10;
+  .riovox.protocol.common.enum.CountryCode countryCode = 11;
+  string name = 12;
+  string identityCode = 13;
+  bool antiAddiction = 14;
+  string lastDeviceId = 15;
+  .riovox.protocol.common.enum.Platform platform = 16;
+  Account.Status status = 17;
+}
+
+message SystemWeaponProps {
+  uint32 id = 1;
+  string name = 2;
+  .riovox.protocol.common.enum.WeaponType weaponType = 3;
+  map<uint32, SystemWeaponLvProps> lvInfos = 4;
+  uint32 unLockLv = 5;
+  bool isLimit = 6;
+  bool isSlots = 8;
+  bool isFree = 9;
+  string nameDisplay = 10;
+  bool isTryCardSlots = 11;
+  bool isCutCardSlots = 12;
+  bool isShowStore = 13;
+  string activityFlag = 14;
+  .riovox.protocol.common.enum.GradeType defaultGrade = 15;
+  .riovox.protocol.common.enum.GradeType maxGrade = 16;
+  .riovox.protocol.common.enum.PropsType exchangeType = 17;
+  uint32 debris = 18;
+}
+
+message SystemWeaponLvProps {
+  float powerPoint = 1;
+  float fireRatePoint = 2;
+  float accuracyPoint = 3;
+  float clipPoint = 4;
+  float explosionRangePoint = 5;
+  float shootRangePoint = 6;
+  float validRangePoint = 7;
+  float reloadTimePoint = 8;
+  float attackRangePoint = 9;
+  float arpPoint = 10;
+  float moveSpeedPoint = 11;
+  bool canAim = 12;
+  float aimToFov = 13;
+  float aimRate = 14;
+  string description = 16;
+  float offRate = 17;
+  .riovox.protocol.common.enum.PropsType purchasedType = 18;
+  uint32 price = 19;
+  float pvePoint = 20;
+}
+
+message SystemWeaponSkin {
+  uint32 id = 1;
+  uint32 weaponId = 2;
+  string name = 3;
+  string nameDisplay = 4;
+  bool isDefault = 5;
+  string bulletType = 6;
+  int32 clipType = 7;
+  int32 crosshairType = 8;
+  int32 springType = 9;
+  int32 fireMethodType = 10;
+  bool isDual = 11;
+  Vector3f weaponLocalPosition = 12;
+  Vector3f weaponLocalEulerAngel = 13;
+  float weaponLocalScale = 14;
+  Vector3f firePointPositionOffset = 15;
+  Vector3f weaponRemotePosition = 16;
+  Vector3f weaponRemoteEulerAngel = 17;
+  Vector3f particleEffectPositionOffset = 18;
+  uint32 takeInClipEffectId = 19;
+  uint32 reloadClipEffectId = 20;
+  uint32 shootClipEffectId = 21;
+  uint32 takeInAnimationEffectId = 22;
+  uint32 shootAnimationEffectId = 23;
+  uint32 reloadAnimationEffectId = 24;
+  int32 muzzleFlashEffectId = 25;
+  int32 bulletHoleEffectId = 26;
+  int32 gunbodyEffectId = 27;
+  string description = 28;
+  .riovox.protocol.common.enum.PropertyType propertyType = 29;
+  int32 propertyValue = 30;
+  .riovox.protocol.common.enum.PropsType purchasedType = 31;
+  uint32 price = 32;
+  float offRate = 33;
+  .riovox.protocol.common.enum.UnLockType unLockType = 34;
+  int32 unLockValue = 35;
+  bool isSlots = 36;
+  bool isShowStore = 37;
+  bool isLimit = 38;
+  string activityFlag = 39;
+  .riovox.protocol.common.enum.GradeType grade = 40;
+  uint32 debris = 41;
+  uint32 rayEffectId = 42;
+}
+
+message InlayCardWeapon {
+  uint32 id = 1;
+  string name = 2;
+  string nameDisplay = 3;
+  .riovox.protocol.common.enum.GradeType grade = 4;
+  uint32 propertyLevel = 5;
+  int32 weaponTypeLimit = 6;
+  .riovox.protocol.common.enum.PropertyType propertyType = 7;
+  int32 propertyValue = 8;
+  .riovox.protocol.common.enum.PropsType purchaseType = 9;
+  uint32 price = 10;
+  bool isLimit = 11;
+  bool isSlots = 12;
+  bool isShowStore = 13;
+  string detail = 14;
+  string activityFlag = 15;
+}
+
+message Vector3f {
+  float x = 1;
+  float y = 2;
+  float z = 3;
+}
+
+message SystemWeapons {
+  map<uint32, SystemWeaponProps> weapons = 1;
+}
+
+message SystemWeaponSkins {
+  map<uint32, SystemWeaponSkin> skins = 1;
+}
+
+message WeaponInlayCards {
+  map<uint32, InlayCardWeapon> cards = 1;
+}
+
+message SystemSkinProps {
+  uint32 id = 1;
+  string name = 2;
+  .riovox.protocol.common.enum.Sex sex = 3;
+  uint32 unLockLv = 4;
+  .riovox.protocol.common.enum.PropsType purchasedType = 5;
+  uint32 price = 6;
+  bool isLimit = 7;
+  bool isExpire = 8;
+  bool isSlots = 9;
+  bool isFree = 10;
+  string nameDisplay = 11;
+  float offRate = 12;
+  bool isShowStore = 13;
+  string activityFlag = 14;
+}
+
+message SystemSkins {
+  map<uint32, SystemSkinProps> skins = 1;
+}
+
+message ArmorPropertyItem {
+  .riovox.protocol.common.enum.PropertyType itemType = 1;
+  .riovox.protocol.common.enum.WeaponType weaponType = 2;
+  int32 value = 3;
+}
+
+message SystemArmors {
+  map<uint32, SystemArmorProps> armors = 1;
+}
+
+message SystemArmorProps {
+  uint32 id = 1;
+  string name = 2;
+  .riovox.protocol.common.enum.ArmorType armorType = 3;
+  .riovox.protocol.common.enum.PropsType purchaseType = 4;
+  uint32 purchasePrice = 5;
+  .riovox.protocol.common.enum.PropsType rinseType = 6;
+  uint32 rinsePrice = 7;
+  bool isLimit = 8;
+  bool isExpire = 9;
+  bool isFree = 10;
+  bool isSlots = 11;
+  bool canRinse = 12;
+  repeated ArmorPropertyItem fixedAttr = 13;
+  bool isShowStore = 14;
+  int32 effectId = 15;
+  uint32 setId = 16;
+  string nameDisplay = 17;
+  string detail = 18;
+  string activityFlag = 19;
+}
+
+message AllTexturePkgs {
+  map<uint32, TexturePkgProps> pkgs = 1;
+}
+
+message TexturePkgProps {
+  uint32 id = 1;
+  string name = 2;
+  .riovox.protocol.common.enum.PropsType purchasedType = 3;
+  uint32 price = 4;
+  bool isLimit = 5;
+  bool isExpire = 6;
+  bool isFree = 7;
+  string detail = 8;
+  bool isShowStore = 9;
+  string activityFlag = 10;
+}
+
+message AllAchievements {
+  map<uint32, AchievementProps> achievements = 1;
+}
+
+message AchievementProps {
+  uint32 id = 1;
+  string name = 2;
+  repeated AchievementLevel levels = 3;
+  string detail = 4;
+}
+
+message AchievementLevel {
+  uint32 goal = 1;
+  RewardList rewardList = 2;
+}
+
+message RewardList {
+  repeated Reward rewards = 1;
+}
+
+message Reward {
+  .riovox.protocol.common.enum.PropsType type = 1;
+  uint32 num = 2;
+  uint32 itemId = 3;
+  uint32 limit = 4;
+  uint32 level = 5;
+  float cut = 6;
+  bytes extraData = 7;
+}
+
+message CompetitionResult {
+  .riovox.protocol.common.enum.GameMode mode = 1;
+  bool isCustomMap = 2;
+  string mapName = 3;
+  bool isWin = 4;
+  uint32 killedNum = 5;
+  uint32 headShotNum = 6;
+  uint32 assistNum = 7;
+  uint32 maxKillNum = 8;
+  uint32 killNumNoDie = 9;
+  uint32 deathNum = 10;
+  uint32 damageOutput = 11;
+  uint32 hurt = 12;
+  uint32 strongholdNum = 13;
+  map<int32, uint32> weaponKillNum = 14;
+  map<uint32, uint32> multiKillNum = 15;
+  map<int32, uint32> specialKillNum = 16;
+  map<uint32, uint32> customWeaponKillNum = 17;
+  uint32 hideTime = 18;
+  uint64 createTime = 19;
+  int32 rank = 20;
+  uint32 lastTime = 21;
+}
+
+message CompetitionRecord {
+  .riovox.protocol.common.enum.GameMode mode = 1;
+  string mapName = 2;
+  bool isWin = 3;
+  int32 kill = 4;
+  int32 assist = 5;
+  int32 death = 6;
+  int32 headShot = 7;
+  int32 damage = 8;
+  int32 hurt = 9;
+  int32 comboKill = 10;
+  int32 extra = 11;
+  int32 lastTime = 12;
+  uint64 createTime = 13;
+}
+
+message ConstDataDefine {
+  uint32 maxLevel = 1;
+  repeated uint32 levelExperience = 2;
+  uint32 maxWeaponSlotNum = 3;
+  repeated uint32 weaponSlotsUnLockLv = 4;
+  repeated uint32 weaponSlotsUnLockCoinCost = 5;
+  uint32 maxFriendNumLimit = 6;
+  uint32 extendFriendCoinCost = 7;
+  uint32 friendExtendOnceNum = 8;
+  uint32 modifyNameGemCost = 9;
+  uint32 dailyWatchAdsForGemTimesLimit = 10;
+  uint32 dailyWatchAdsForGemNum = 11;
+  uint32 dailyWatchAdsForDoubleCardTimesLimit = 12;
+  uint32 dailyWatchAdsForSlotsTimesLimit = 13;
+  uint32 followFBOrTWCoins = 14;
+  uint32 guildDailySignLimitNum = 15;
+  uint32 guildDailyCoinDonateLimitNum = 16;
+  uint32 guildDailyGemDonateLimitNum = 17;
+  uint32 singlePointDailyLimitNum = 18;
+  uint32 dailyFreeDoubleRewardTimes = 19;
+}
+
+message AllSystemMoulds {
+  map<uint32, SystemMouldProps> moulds = 1;
+}
+
+message SystemMouldProps {
+  enum SystemMouldType {
+    Weapon2D = 0;
+    Weapon3D = 1;
+    MapPrefab = 2;
+  }
+  uint32 id = 1;
+  string name = 2;
+  string nameDisplay = 3;
+  .riovox.protocol.common.enum.PropsType purchasedType = 4;
+  uint32 price = 5;
+  float offRate = 6;
+  SystemMouldProps.SystemMouldType type = 7;
+  bool isVip = 8;
+  bool isFree = 9;
+}
+
+message AllGuildStoreItems {
+  map<uint32, GuildStoreItem> items = 1;
+}
+
+message GuildStoreItem {
+  uint32 id = 1;
+  string name = 2;
+  .riovox.protocol.common.enum.PropsType purchasedType = 3;
+  uint32 price = 4;
+  uint32 guildLv = 5;
+  uint32 guildAtp = 6;
+  string detail = 7;
+  RewardList props = 8;
+}
+
+message EffectWeapon {
+  enum WeaponEffectType {
+    Empty = 0;
+    Spark = 1;
+    BulletHole = 2;
+    Gunbody = 3;
+    TakeInAnimation = 4;
+    ShootAnimation = 5;
+    ReloadAnimation = 6;
+    TakeInClip = 7;
+    ShootClip = 8;
+    ReloadClip = 9;
+    Ray = 10;
+  }
+  uint32 id = 1;
+  string name = 2;
+  uint32 level = 3;
+  EffectWeapon.WeaponEffectType type = 4;
+  string subType = 5;
+  int32 weaponTypeLimit = 6;
+  .riovox.protocol.common.enum.PropsType purchaseType = 7;
+  uint32 price = 8;
+  bool isLimit = 9;
+  bool isExpire = 10;
+  bool isSlots = 12;
+  bool isShowStore = 13;
+  string detail = 14;
+  string nameDisplay = 15;
+  string activityFlag = 16;
+  string subNameDisplay = 17;
+  string name2 = 18;
+}
+
+message EffectArmor {
+  uint32 id = 1;
+  string name = 2;
+  uint32 level = 3;
+  string type = 4;
+  int32 armorTypeLimit = 5;
+  .riovox.protocol.common.enum.PropsType purchaseType = 6;
+  uint32 price = 7;
+  bool isLimit = 8;
+  bool isExpire = 9;
+  bool isSlots = 11;
+  bool isShowStore = 12;
+  string detail = 13;
+  string nameDisplay = 14;
+  string activityFlag = 15;
+}
+
+message AllWeaponEffect {
+  map<uint32, EffectWeapon> allEffects = 1;
+}
+
+message AllArmorEffect {
+  map<uint32, EffectArmor> allEffects = 1;
+}
+
+message EquipmentSet {
+  uint32 id = 1;
+  string name = 2;
+  string detail = 3;
+  string nameDisplay = 4;
+  int32 effectId = 5;
+}
+
+message EquipmentSetMap {
+  map<uint32, EquipmentSet> sets = 1;
+}
+
+message InlayCardArmor {
+  uint32 id = 1;
+  string name = 2;
+  string nameDisplay = 3;
+  uint32 level = 4;
+  .riovox.protocol.common.enum.PropsType purchaseType = 5;
+  uint32 price = 6;
+  bool isLimit = 7;
+  bool isExpire = 8;
+  bool isSlots = 9;
+  bool isShowStore = 10;
+  string detail = 11;
+  string activityFlag = 12;
+}
+
+message InlayCardArmorMap {
+  map<uint32, InlayCardArmor> cards = 1;
+}
+
+message AvatarData_Old {
+  map<uint32, uint32> systemWeapons = 1;
+  repeated uint32 systemSkins = 2;
+  AvatarPropsData props = 3;
+  map<uint32, uint32> records = 4;
+  AchievementData achievements = 5;
+  EquippedData equippeds = 6;
+  repeated uint32 texturePkgs = 7;
+  map<uint32, UgcItemData_Old> ugcItems = 8;
+  map<uint32, PromotionPkg> promotionPkgs = 9;
+  map<uint32, SystemArmorExtraData> systemArmors = 11;
+  repeated uint32 activedSystemMoulds = 12;
+  SingleModeData singleData = 13;
+  repeated uint32 customMapBlocks = 14;
+}
+
+message AvatarData {
+  map<uint32, WeaponExtraData> systemWeapons = 1;
+  repeated uint32 systemSkins = 2;
+  AvatarPropsData props = 3;
+  map<uint32, uint32> records = 4;
+  AchievementData achievements = 5;
+  EquippedData equippeds = 6;
+  repeated uint32 texturePkgs = 7;
+  map<uint32, UgcItemData> ugcItems = 8;
+  map<uint32, PromotionPkg> promotionPkgs = 9;
+  map<uint32, SystemArmorExtraData> systemArmors = 10;
+  repeated uint32 activedSystemMoulds = 11;
+  SingleModeData singleData = 12;
+  repeated uint32 customMapBlocks = 13;
+  repeated uint32 systemWeaponSkins = 14;
+  AbyssData abyssData = 15;
+}
+
+message AbyssData {
+  uint32 highLevel = 1;
+}
+
+message WeaponExtraData {
+  .riovox.protocol.common.enum.GradeType grade = 1;
+  uint32 level = 2;
+  repeated uint32 inlayCards = 3;
+  uint32 skinId = 4;
+}
+
+message LoginExtraData {
+  int32 matchRegion = 1;
+  uint64 matchGameId = 2;
+  string token = 3;
+  repeated SlotShowItem slotItems = 4;
+}
+
+message SystemArmorExtraData {
+  repeated ArmorPropertyItem properties = 1;
+  repeated ArmorPropertyItem tempProperties = 2;
+  uint32 maxItemNum = 3;
+}
+
+message AvatarPropsData {
+  uint32 doubleRewardCards = 1;
+  uint32 nickNameCard = 2;
+  map<uint32, WeaponTryCard> weaponTryCards = 3;
+  map<uint32, WeaponCutCard> weaponCutCards = 4;
+  uint32 weaponDebris = 5;
+  uint32 armorDebris = 6;
+  uint32 skinDebris = 7;
+  map<uint32, uint32> weaponEffects = 8;
+  map<uint32, uint32> armorEffects = 9;
+  map<uint32, uint32> armorInlayCards = 10;
+  map<uint32, uint32> weaponInlayCards = 11;
+  uint32 weaponInlayDebris = 12;
+  map<uint32, uint32> weaponSkinDebris = 13;
+  map<uint32, uint32> systemWeaponDebris = 14;
+  map<uint32, uint32> weaponGradeCores = 15;
+  uint32 weaponGradeStones = 16;
+  map<uint32, uint32> weaponComponents = 17;
+}
+
+message WeaponTryCard {
+  uint32 level = 1;
+  uint64 expire = 2;
+}
+
+message WeaponCutCard {
+  float cut = 1;
+  uint64 expire = 2;
+}
+
+message EquippedData {
+  uint32 weaponLimitNum = 1;
+  EquippedList weapons = 2;
+  EquippedList skins = 3;
+  uint32 texturePkgId = 4;
+  EquippedMap armors = 5;
+}
+
+message EquippedList {
+  repeated EquippedItem equippeds = 1;
+}
+
+message EquippedMap {
+  map<int32, EquippedItem> equippeds = 1;
+}
+
+message EquippedItem {
+  uint32 id = 1;
+  bool isSystem = 2;
+}
+
+message AchievementData {
+  map<uint32, ModeAchievementData> modeAchievements = 1;
+  map<uint32, uint32> achievements = 2;
+  map<uint32, uint32> recordGots = 3;
+}
+
+message ModeAchievementData {
+  uint32 totalNum = 1;
+  uint32 winNum = 2;
+  uint32 killedNum = 3;
+  uint32 goldLikeNum = 4;
+  uint32 deathNum = 5;
+  uint32 time = 6;
+}
+
+message UgcItemData_Old {
+  uint32 limit = 1;
+  uint32 nextId = 2;
+  oneof Items {
+    WeaponProperties_Old weapons = 3;
+    SkinProperties skins = 4;
+    MapProperties maps = 5;
+    UserIconProperties userIcons = 6;
+    GuildIconProperties guildIcons = 7;
+    ArmorProperties armors = 8;
+    SuitProperties suits = 9;
+    MapPrefabProperties mapPrefabs = 10;
+    WeaponPrefabProperties weaponPrefabs = 11;
+  }
+}
+
+message WeaponProperties_Old {
+  map<uint32, WeaponProperty_Old> properties = 1;
+}
+
+message WeaponProperty_Old {
+  .riovox.protocol.common.enum.WeaponType type = 1;
+  uint32 resetTime = 2;
+  int32 level = 3;
+  int32 exp = 4;
+  uint32 powerPoint = 5;
+  uint32 fireRatePoint = 6;
+  uint32 accuracyPoint = 7;
+  uint32 clipPoint = 8;
+  uint32 reloadTimePoint = 9;
+  uint32 validRangePoint = 10;
+  uint32 arpPoint = 11;
+  uint32 moveSpeedPoint = 12;
+  int32 aimRate = 13;
+  uint32 attackRangePoint = 14;
+  int32 muzzleFlashEffectId = 37;
+  int32 bulletHoleEffectId = 38;
+  int32 gunbodyEffectId = 39;
+}
+
+message UgcItemData {
+  uint32 limit = 1;
+  uint32 nextId = 2;
+  oneof Items {
+    WeaponProperties weapons = 3;
+    SkinProperties skins = 4;
+    MapProperties maps = 5;
+    UserIconProperties userIcons = 6;
+    GuildIconProperties guildIcons = 7;
+    ArmorProperties armors = 8;
+    SuitProperties suits = 9;
+    MapPrefabProperties mapPrefabs = 10;
+    WeaponPrefabProperties weaponPrefabs = 11;
+  }
+}
+
+message WeaponProperties {
+  map<uint32, WeaponProperty> properties = 1;
+}
+
+message WeaponProperty {
+  .riovox.protocol.common.enum.WeaponType type = 1;
+  uint32 resetTime = 2;
+  uint32 powerPoint = 3;
+  uint32 fireRatePoint = 4;
+  uint32 accuracyPoint = 5;
+  uint32 clipPoint = 6;
+  uint32 reloadTimePoint = 7;
+  uint32 validRangePoint = 8;
+  uint32 arpPoint = 9;
+  uint32 moveSpeedPoint = 10;
+  int32 aimRate = 11;
+  uint32 attackRangePoint = 12;
+  int32 muzzleFlashEffectId = 13;
+  int32 bulletHoleEffectId = 14;
+  int32 gunbodyEffectId = 15;
+  WeaponExtraData extraData = 16;
+}
+
+message SkinProperties {
+  map<uint32, SkinProperty> properties = 1;
+}
+
+message SkinProperty {
+  int32 level = 1;
+}
+
+message MapProperties {
+  map<uint32, MapProperty> properties = 1;
+}
+
+message MapProperty {
+}
+
+message UserIconProperties {
+  map<uint32, UserIconProperty> properties = 1;
+}
+
+message UserIconProperty {
+}
+
+message GuildIconProperties {
+  map<uint32, GuildIconProperty> properties = 1;
+}
+
+message GuildIconProperty {
+}
+
+message ArmorProperties {
+  map<uint32, ArmorProperty> properties = 1;
+}
+
+message ArmorProperty {
+  int32 level = 1;
+  .riovox.protocol.common.enum.ArmorType type = 2;
+  repeated ArmorPropertyItem properties = 3;
+  repeated ArmorPropertyItem tempProperties = 4;
+  uint32 maxItemNum = 5;
+}
+
+message SuitProperties {
+  map<uint32, SuitProperty> properties = 1;
+}
+
+message SuitProperty {
+}
+
+message SuitItem {
+  uint64 shareId = 1;
+  .riovox.protocol.common.enum.UserFileType type = 2;
+  uint32 subType = 3;
+}
+
+message SuitConfig {
+  repeated SuitItem items = 1;
+}
+
+message PromotionPkg {
+  .riovox.protocol.common.enum.PromotionType type = 1;
+  string productId = 2;
+  RewardList rewardList = 3;
+  uint64 expire = 4;
+}
+
+message SingleModeData {
+  int32 highestScore = 1;
+  int32 totalPoint = 2;
+  int32 passDifficulty = 3;
+  SingleModeRecord record = 4;
+}
+
+message SingleModeRecord {
+  int32 level = 1;
+  int32 difficulty = 2;
+  int32 point = 3;
+  int32 respawnLimit = 4;
+  int32 bloodPakNum = 5;
+  int32 bulletPakNum = 6;
+  int32 exp = 7;
+}
+
+message FriendList {
+  repeated uint64 friendIds = 1;
+  repeated uint64 blackIds = 2;
+}
+
+message TaskProps {
+  enum TaskStyle {
+    Order = 0;
+    OneOf = 1;
+  }
+  uint32 id = 1;
+  .riovox.protocol.common.enum.TaskType type = 2;
+  TaskProps.TaskStyle style = 3;
+  uint32 randomType = 4;
+  string name = 5;
+  repeated TaskLevel levels = 6;
+  string detail = 7;
+  string processTitle = 8;
+}
+
+message TaskLevel {
+  uint32 goal = 1;
+  repeated RewardList rewardLists = 2;
+  string detail = 3;
+  string processTitle = 4;
+}
+
+message AllTasks {
+  map<uint32, TaskProps> tasks = 1;
+}
+
+message ArmorConfig {
+  string name = 1;
+  string authorName = 2;
+  repeated Colorf colors = 3;
+  string editorVersion = 4;
+  string detail = 5;
+}
+
+message Colorf {
+  int32 r = 1;
+  int32 g = 2;
+  int32 b = 3;
+  int32 a = 4;
+}
+
+message UGCArmorFile {
+  ArmorConfig config = 1;
+  bytes model = 2;
+  bytes preview = 3;
+}
+
+message WeaponConfig {
+  string nameDisplay = 1;
+  Vector3f weaponLocalPosition = 2;
+  Vector3f weaponLocalEulerAngel = 3;
+  Vector3f weaponLocalScale = 4;
+  int32 crosshairType = 5;
+  int32 springType = 6;
+  repeated Colorf paletteColors = 7;
+  int32 editorStep = 8;
+  string handModelPath = 9;
+  Vector3f weaponRemotePosition = 10;
+  Vector3f weaponRemoteEulerAngel = 11;
+  Vector3f firePointPositionOffset = 12;
+  int32 muzzleFlashType = 13;
+  string muzzleFlashPath = 14;
+  string errorAngleCurveType = 15;
+  int32 clipType = 16;
+  string takeInClipName = 17;
+  string reloadClipName = 18;
+  string shootClipName = 19;
+  string takeInAnimationName = 20;
+  string reloadAnimationName = 21;
+  string shootAnimationName = 22;
+  int32 fireMethodType = 23;
+  string bulletType = 24;
+  string description = 25;
+  string authorName = 26;
+  uint64 authorId = 27;
+  string editorVersion = 28;
+  Vector3f transformConfigValue = 29;
+  bool isDual = 30;
+  Vector3f axisConfigValue = 31;
+  Vector3f particleEffectPositionOffset = 32;
+  uint32 takeInAnimationEffectId = 33;
+  uint32 shootAnimationEffectId = 34;
+  uint32 reloadAnimationEffectId = 35;
+  uint32 takeInClipEffectId = 36;
+  uint32 shootClipEffectId = 37;
+  uint32 reloadClipEffectId = 38;
+  Vector3f pivot = 39;
+}
+
+message UGCWeaponFile {
+  WeaponConfig config = 1;
+  bytes model = 2;
+  bytes preview = 3;
+}
+
+message SkinConfig {
+  string name = 1;
+  string authorName = 2;
+  repeated Colorf colors = 3;
+  string editorVersion = 4;
+  string detail = 5;
+}
+
+message UGCSkinFile {
+  SkinConfig config = 1;
+  bytes model = 2;
+  bytes preview = 3;
+}
+
+message MapConfig {
+  string name = 1;
+  string authorName = 2;
+  string description = 3;
+  int32 sizeX = 4;
+  string version = 5;
+  int32 gameMode = 6;
+  int32 weaponType = 7;
+  float lightModelAmbient = 8;
+  int32 timeType = 9;
+  Vector3f playerPosition = 10;
+  bool isFinished = 11;
+  repeated uint32 shortCutIds = 12;
+  map<string, string> teleportDoors = 13;
+  float cloudSeed = 14;
+  int32 cloudType = 15;
+  int32 sizeZ = 16;
+  map<string, string> signInfo = 17;
+  CustomModeConfig customModeConfig = 18;
+  map<string, string> relations = 19;
+  int32 snowType = 20;
+  map<string, string> infoDic = 21;
+}
+
+message CustomModeConfig {
+  enum ObserveType {
+    None = 0;
+    Team = 1;
+    All = 2;
+  }
+  message TeamConfig {
+    enum DeathDropType {
+      None = 0;
+      Part = 1;
+      All = 2;
+    }
+    uint32 playerNum = 1;
+    uint32 hp = 2;
+    int32 respawnNum = 3;
+    bool isShareRespawnNum = 4;
+    uint32 respawnWaitTime = 5;
+    uint32 respawnAddTime = 6;
+    uint32 memberHurt = 7;
+    uint32 score = 8;
+    CustomModeConfig.TeamConfig.DeathDropType type = 9;
+  }
+  message StartCondition {
+    message NeedReady {
+      enum ReadyType {
+        All = 0;
+        MasterClient = 1;
+      }
+      CustomModeConfig.StartCondition.NeedReady.ReadyType readyType = 1;
+    }
+    uint32 minNum = 1;
+    uint32 countdown = 2;
+    oneof Type {
+      CustomModeConfig.StartCondition.NeedReady needReady = 3;
+    }
+  }
+  message JoinLimit {
+    int32 notJoinableMinutes = 1;
+  }
+  message GameLimit {
+    message EquipmentLimit {
+      bool canTakeEquipment = 1;
+      repeated uint32 defaultWeaponIds = 2;
+      repeated uint32 defaultArmorIds = 3;
+      map<uint32, uint32> defaultProps = 4;
+    }
+    oneof Type {
+      CustomModeConfig.GameLimit.EquipmentLimit equipmentLimit = 1;
+    }
+  }
+  message FinishCondition {
+    message ResourceFinish {
+      enum SourceType {
+        None = 0;
+        KillPlayer = 1;
+        KillMonster = 2;
+        CollectResource = 3;
+        OccupyResource = 4;
+      }
+      uint32 goal = 1;
+      repeated CustomModeConfig.FinishCondition.ResourceFinish.SourceType sources = 2;
+    }
+    message TargetKillFinish {
+      message TargetGoal {
+        message PlayerKill {
+          int32 num = 1;
+        }
+        message MonsterKill {
+          int32 num = 1;
+        }
+        message CustomKill {
+          map<uint32, int32> targets = 1;
+        }
+        oneof Type {
+          CustomModeConfig.FinishCondition.TargetKillFinish.TargetGoal.PlayerKill playerKill = 1;
+          CustomModeConfig.FinishCondition.TargetKillFinish.TargetGoal.MonsterKill monsterKill = 2;
+          CustomModeConfig.FinishCondition.TargetKillFinish.TargetGoal.CustomKill customKill = 3;
+        }
+      }
+      map<uint32, CustomModeConfig.FinishCondition.TargetKillFinish.TargetGoal> teamTargets = 1;
+    }
+    message SurvivalFinish {
+      message TeamSurvival {
+        repeated .riovox.protocol.common.enum.Team targetTeams = 1;
+      }
+      message TargetSurvival {
+        message TeamTarget {
+          repeated uint32 targetIds = 1;
+          bool all = 2;
+        }
+        map<uint32, CustomModeConfig.FinishCondition.SurvivalFinish.TargetSurvival.TeamTarget> teamTargets = 1;
+      }
+      oneof Type {
+        CustomModeConfig.FinishCondition.SurvivalFinish.TeamSurvival teamSurvival = 1;
+        CustomModeConfig.FinishCondition.SurvivalFinish.TargetSurvival targetSurvival = 2;
+      }
+    }
+    message RacingFinish {
+      message TeamGoal {
+        uint32 blockId = 1;
+        bool isAll = 2;
+      }
+      map<uint32, CustomModeConfig.FinishCondition.RacingFinish.TeamGoal> teamTargets = 1;
+    }
+    uint32 timeLimit = 1;
+    oneof Type {
+      CustomModeConfig.FinishCondition.ResourceFinish resourceFinish = 2;
+      CustomModeConfig.FinishCondition.TargetKillFinish targetKillFinish = 3;
+      CustomModeConfig.FinishCondition.SurvivalFinish survivalFinish = 4;
+      CustomModeConfig.FinishCondition.RacingFinish racingFinish = 5;
+    }
+  }
+  message NPCInfo {
+    string name = 1;
+    float hp = 2;
+    float attack = 3;
+    float attackFrequency = 4;
+    float attackDistance = 5;
+    float speed = 6;
+    int32 supportSpecialAttribute = 7;
+    float armor = 8;
+    int32 traceType = 9;
+    float patroldis = 10;
+    float perdis = 11;
+    int32 score = 12;
+    repeated int32 targetPriority = 13;
+  }
+  message RuleBlockSet {
+    message NpcGenerationSetA {
+      message NPCGenerationBlock {
+        message GenerationProperty {
+          uint32 genId = 1;
+          bool firstGen = 2;
+          uint32 beginTime = 3;
+          uint32 genTimes = 4;
+          float genTimeSpan = 5;
+          uint32 genNum = 6;
+          uint32 probability = 7;
+        }
+        Vector3f position = 1;
+        repeated CustomModeConfig.RuleBlockSet.NpcGenerationSetA.NPCGenerationBlock.GenerationProperty genProperties = 2;
+      }
+      repeated CustomModeConfig.RuleBlockSet.NpcGenerationSetA.NPCGenerationBlock blocks = 1;
+    }
+    message PropGenerationSetA {
+      message PropGenerationBlock {
+        message GenerationProperty {
+          uint32 genId = 1;
+          bool firstGen = 2;
+          uint32 beginTime = 3;
+          uint32 genTimes = 4;
+          float genTimeSpan = 5;
+          uint32 genNum = 6;
+          uint32 probability = 7;
+        }
+        Vector3f position = 1;
+        repeated CustomModeConfig.RuleBlockSet.PropGenerationSetA.PropGenerationBlock.GenerationProperty genProperties = 2;
+      }
+      repeated CustomModeConfig.RuleBlockSet.PropGenerationSetA.PropGenerationBlock blocks = 1;
+    }
+    message EnergyCornerstoneSet {
+      repeated Vector3f positions = 1;
+      uint32 hp = 2;
+      uint32 armor = 3;
+      uint32 reduceInjuryRatio = 4;
+    }
+    message EnergyTowerSet {
+      repeated Vector3f positions = 1;
+      uint32 genResource = 2;
+      float genTimeSpan = 3;
+      float occupyTime = 4;
+    }
+    message EnergyStoneSet {
+      repeated Vector3f positions = 1;
+      bool firstGen = 2;
+      float genTimeSpan = 3;
+      uint32 genResource = 4;
+    }
+    message SentinelTower {
+      repeated Vector3f positions = 1;
+      uint32 hp = 2;
+      uint32 armor = 3;
+      uint32 reduceInjuryRatio = 4;
+    }
+    oneof Type {
+      CustomModeConfig.RuleBlockSet.NpcGenerationSetA npcGeneration = 1;
+      CustomModeConfig.RuleBlockSet.PropGenerationSetA propGeneration = 2;
+      CustomModeConfig.RuleBlockSet.EnergyCornerstoneSet energyConrnerstone = 3;
+      CustomModeConfig.RuleBlockSet.EnergyTowerSet energyTower = 4;
+      CustomModeConfig.RuleBlockSet.EnergyStoneSet energyStone = 5;
+      CustomModeConfig.RuleBlockSet.SentinelTower sentinelTower = 6;
+    }
+  }
+  map<uint32, CustomModeConfig.TeamConfig> teamConfigs = 1;
+  CustomModeConfig.StartCondition startCondition = 2;
+  CustomModeConfig.JoinLimit joinLimit = 3;
+  CustomModeConfig.GameLimit gameLimit = 4;
+  CustomModeConfig.FinishCondition finishCondition = 5;
+  map<uint32, CustomModeConfig.NPCInfo> npcs = 6;
+  map<uint32, CustomModeConfig.RuleBlockSet> ruleBlocks = 7;
+  int64 extraRules = 8;
+  CustomModeConfig.ObserveType observeType = 9;
+}
+
+message UGCMapFile {
+  MapConfig config = 1;
+  bytes model = 2;
+  bytes preview = 3;
+}
+
+message UGCSuitFile {
+  SuitConfig config = 1;
+  bytes model = 2;
+  bytes preview = 3;
+}
+
+message MapPrefabProperties {
+  map<uint32, MapPrefabProperty> properties = 1;
+}
+
+message MapPrefabProperty {
+}
+
+message MapPrefabConfig {
+  string name = 1;
+  string authorName = 2;
+  string description = 3;
+  int32 sizeX = 4;
+  int32 sizeZ = 5;
+  string version = 6;
+  Vector3f playerPosition = 7;
+  bool isFinished = 8;
+  repeated uint32 shortCutIds = 9;
+}
+
+message UGCMapPrefabFile {
+  MapPrefabConfig config = 1;
+  bytes model = 2;
+  bytes preview = 3;
+}
+
+message WeaponPrefabProperties {
+  map<uint32, WeaponPrefabProperty> properties = 1;
+}
+
+message WeaponPrefabProperty {
+}
+
+message WeaponPrefabConfig {
+}
+
+message UGCWeaponPrefabFile {
+  WeaponPrefabConfig config = 1;
+  bytes model = 2;
+  bytes preview = 3;
+}
+
+message LoginReq {
+  string token = 1;
+  string gameVersion = 2;
+  uint64 regTime = 3;
+  .riovox.protocol.common.enum.Platform platform = 4;
+}
+
+message MessageItem {
+  oneof Item {
+    MI_Text text = 1;
+    MI_Image image = 2;
+    MI_Linker linker = 3;
+  }
+}
+
+message MI_Text {
+  string content = 1;
+}
+
+message MI_Image {
+  string md5 = 1;
+  string url = 2;
+  float width = 3;
+  float height = 4;
+}
+
+message MI_Linker {
+  string name = 1;
+  string url = 2;
+}
+
+message MessageContent {
+  string title = 1;
+  string header = 2;
+  repeated MessageItem body = 3;
+}
+
+message MessageDetail {
+  uint64 id = 1;
+  bool hasRead = 2;
+  int32 createTime = 3;
+  int32 expiryTime = 4;
+  RewardList attachments = 5;
+  MessageContent content = 6;
+}
+
+message MessageResult {
+  uint64 id = 1;
+  RewardList attachments = 2;
+}
+
+message Xmas2017 {
+  uint32 candy = 1;
+  uint32 loginDays = 2;
+  uint32 loginRewardGot = 3;
+  uint32 dailyWatchAdsTimes = 4;
+  uint64 lastLoginTime = 5;
+  uint32 luckyLv2 = 6;
+  uint32 luckyLv3 = 7;
+}
+
+message LocalCacheFile {
+  string fileName = 1;
+  int64 lastAccessTime = 2;
+}
+
+message LocalCacheFiles {
+  repeated LocalCacheFile files = 1;
+}
+
+message ServerMaintainNotice {
+  uint32 startTime = 1;
+  uint32 durationMins = 2;
+}
+
+message PlayerAttribute {
+  int32 bulletsPerClip = 1;
+  int32 clips = 2;
+  int32 bulletsLeft = 3;
+  float reloadTime = 4;
+  float fireRate = 5;
+  float machineGunNoAimErrorAngle = 6;
+  float machineGunAimErrorAngle = 7;
+  int32 power = 8;
+  float explosionRange = 9;
+  float shootRange = 10;
+  float validRange = 11;
+  float attackRange = 12;
+  float arp = 13;
+  float moveSpeed = 14;
+  string weaponName = 15;
+  int32 weaponLv = 16;
+  .riovox.protocol.common.enum.WeaponType weaponType = 17;
+  string bulletType = 18;
+  float totalPoint = 19;
+  bool isSystem = 20;
+}
+
+message GameData {
+  int32 blood = 1;
+  int32 armor = 2;
+  int32 killedNum = 3;
+  int32 killNumNoDie = 4;
+  int32 headshotNum = 5;
+  float weaponMoveSpeed = 6;
+  repeated PlayerAttribute playerAttributes = 7;
+  int32 deadNum = 8;
+  int32 maxPlayerNum = 9;
+  float gravity = 10;
+  float gameTime = 11;
+  float timeScale = 12;
+}
+
+message AvatarInfo {
+  uint64 id = 1;
+  string name = 2;
+  int32 level = 3;
+  int32 iconId = 4;
+  string iconMD5 = 5;
+  string introduction = 6;
+  uint64 lastLoginTime = 7;
+  int32 vipLevel = 8;
+}
+
+message AvatarState {
+  .riovox.protocol.common.enum.AvatarState state = 1;
+  int32 stateExtra = 2;
+  string photonVersion = 3;
+  int32 photonRegion = 4;
+  string photonRoomName = 5;
+  bool isIgnoreInvite = 6;
+  bool isMatch = 7;
+}
+
+message AvatarShareData {
+  AvatarInfo info = 1;
+  AvatarState state = 2;
+}
+
+message BattleLevel {
+  uint32 level = 1;
+  int32 score = 2;
+  uint32 highestLevel = 3;
+  float winRate = 4;
+  float kd = 5;
+  uint32 win = 6;
+  uint32 lose = 7;
+  uint32 tie = 8;
+  uint32 kill = 9;
+  uint32 death = 10;
+  uint32 assist = 11;
+  uint32 time = 12;
+}
+
+message AvatarBattleLevelInfo {
+  AvatarInfo info = 1;
+  BattleLevel battleLevel = 2;
+  uint64 guildId = 3;
+  string guildName = 4;
+  int32 guildLevel = 5;
+  int32 guildIconId = 6;
+  string guildIconMd5 = 7;
+}
+
+message AvatarAbyssInfo {
+  message AbyssData {
+    int32 level = 1;
+    int32 lastTime = 2;
+    int32 damageOutput = 3;
+    uint64 createTime = 4;
+  }
+  AvatarInfo info = 1;
+  AvatarAbyssInfo.AbyssData abyssData = 2;
+  uint64 guildId = 3;
+  string guildName = 4;
+  int32 guildLevel = 5;
+  int32 guildIconId = 6;
+  string guildIconMd5 = 7;
+}
+
+message AvatarGuildInfo {
+  AvatarInfo info = 1;
+  uint64 guildId = 2;
+  string guildName = 3;
+  int32 guildLevel = 4;
+  int32 guildIconId = 5;
+  string guildIconMd5 = 6;
+}
+
+message AvatarAllData {
+  AvatarInfo info = 1;
+  AvatarData data = 2;
+  BattleLevel battleLevel = 3;
+  uint64 guildId = 4;
+  string guildName = 5;
+  int32 guildLevel = 6;
+  int32 guildIconId = 7;
+  string guildIconMd5 = 8;
+  string secret = 9;
+}
+
+message ServerNotifyList {
+  repeated ServerNotify list = 1;
+}
+
+message ServerNotify {
+  oneof Notify {
+    MailNotify mail = 1;
+    FriendNotify friend = 2;
+    AvatarNotify avatar = 3;
+    ConfigNotify config = 4;
+    GuildNotify guild = 5;
+  }
+}
+
+message MailNotify {
+  enum MailType {
+    UNKNOWN = 0;
+    OFFICIAL = 1;
+  }
+  MailNotify.MailType type = 1;
+  int32 alterCount = 2;
+  uint64 senderId = 3;
+}
+
+message FriendNotify {
+  uint64 notifyId = 1;
+  oneof Type {
+    FriendAddedNotify friendAdded = 2;
+    FriendDeletedNotify friendDeleted = 3;
+    FriendReqAddedNotify friendReqAdded = 4;
+    FriendReqDeletedNotify friendReqDeleted = 5;
+    FriendMessageNotify friendMessage = 6;
+  }
+}
+
+message FriendAddedNotify {
+  uint64 friendId = 1;
+}
+
+message FriendDeletedNotify {
+  uint64 friendId = 1;
+}
+
+message FriendReqAddedNotify {
+  uint64 friendId = 1;
+  string reqInfo = 2;
+}
+
+message FriendReqDeletedNotify {
+  uint64 friendId = 1;
+  .riovox.protocol.common.enum.FriendReqType reqType = 2;
+}
+
+message FriendMessageNotify {
+  uint64 friendId = 1;
+  oneof Type {
+    FriendChatMsg chat = 2;
+    FriendCustomMsg custom = 3;
+  }
+}
+
+message FriendChatMsg {
+  string message = 1;
+  uint64 msgId = 2;
+  uint64 createTime = 3;
+}
+
+message FriendCustomMsg {
+  string content = 1;
+}
+
+message AvatarNotify {
+  oneof Type {
+    AvatarInfoChangedNotify avatarInfoChanged = 1;
+    AvatarStateChangedNotify avatarStateChanged = 2;
+  }
+}
+
+message AvatarInfoChangedNotify {
+  uint64 avatarId = 1;
+}
+
+message AvatarStateChangedNotify {
+  uint64 avatarId = 1;
+}
+
+message ConfigNotify {
+  oneof Type {
+    RemoveConfig removeConfig = 1;
+    IAPPromotion iapPromotion = 2;
+    ServerMaintain serverMaintain = 3;
+    LimitedPurchase limitedPurchase = 4;
+    HomePageIAP homePageIap = 5;
+    ElectionInfo electionInfo = 6;
+    BattleSeason battleSeason = 7;
+    RechargeEncourage rechargeEncourage = 8;
+    ShareEncourage shareEncourage = 9;
+    LobbyMatch lobbyMatch = 10;
+    ItemsTag itemsTag = 11;
+    ServerSwitches serverSwitches = 12;
+  }
+}
+
+message RemoveConfig {
+  string configKey = 1;
+}
+
+message IAPPromotion {
+  uint32 startTime = 1;
+  uint32 endTime = 2;
+  uint32 promotionRate = 3;
+  map<string, IAPPromotionItem> promotionItems = 4;
+}
+
+message IAPPromotionItem {
+  uint32 promotionRate = 1;
+  uint32 showPriority = 2;
+  uint32 limitCount = 3;
+  uint32 degradedPromotionRate = 4;
+  uint32 purchasedCount = 5;
+}
+
+message ServerMaintain {
+  uint32 startTime = 1;
+  uint32 durationMins = 2;
+}
+
+message AutoDecreaser {
+  uint32 startDecreaseTime = 1;
+  uint32 decreaseFixer = 2;
+  uint32 autoDecreaseRate = 3;
+}
+
+message LimitedPurchase {
+  uint32 marketId = 1;
+  uint32 itemIndex = 2;
+  Reward reward = 3;
+  uint32 totalCount = 4;
+  uint32 hasSoldCount = 5;
+  AutoDecreaser decreaser = 6;
+  .riovox.protocol.common.enum.PropsType propsType = 7;
+  uint32 originalPrice = 8;
+  uint32 currentPrice = 9;
+  bool hasPurchased = 10;
+}
+
+message HomePageIAP {
+  enum PackageType {
+    None = 0;
+    TJYH = 1;
+    CZHL = 2;
+    CZXG = 3;
+  }
+  message Text {
+    string title = 1;
+    string description = 2;
+  }
+  HomePageIAP.PackageType type = 1;
+  uint32 marketId = 2;
+  uint32 index = 3;
+  uint32 subIndex = 4;
+  uint32 startTime = 5;
+  uint32 endTime = 6;
+  uint32 lifeSeconds = 7;
+  uint32 cutPercentage = 8;
+  RewardList rewards = 9;
+  repeated int32 flags = 10;
+  string productCode = 11;
+  uint32 totalCount = 12;
+  map<uint32, HomePageIAP.Text> texts = 13;
+  uint32 generatedTime = 14;
+  bool hasPurchased = 15;
+  uint32 hasSoldCount = 16;
+}
+
+message ElectionInfo {
+  uint32 id = 1;
+  .riovox.protocol.common.enum.ElectionType type = 2;
+  repeated .riovox.protocol.common.enum.UserFileType fileTypes = 3;
+  int32 validTime = 4;
+  int32 openTime = 5;
+  int32 firstPickTime = 6;
+  int32 officialFilterTime = 7;
+  int32 secondPickTime = 8;
+  int32 bulletinTime = 9;
+  int32 closeTime = 10;
+}
+
+message BattleSeason {
+  uint32 index = 1;
+  uint32 startTime = 2;
+  uint32 endTime = 3;
+  uint32 gapSeconds = 4;
+  map<uint32, RewardList> rewards = 5;
+  uint32 playerNum = 6;
+  uint32 escapeSec = 7;
+  uint32 cancelGapSec = 8;
+  repeated uint32 cancelSec = 9;
+  map<int32, int64> weeklyOpenTime = 10;
+}
+
+message MarketItem {
+  uint32 index = 1;
+  uint32 target = 2;
+  Reward reward = 3;
+  bool hasReceived = 4;
+}
+
+message RechargeEncourageDescription {
+  .riovox.protocol.common.enum.CountryCode countryCode = 1;
+  string title = 2;
+  string subTitle = 3;
+}
+
+message RechargeEncourage {
+  uint32 marketId = 1;
+  uint32 startTime = 2;
+  uint32 endTime = 3;
+  repeated RechargeEncourageDescription descriptions = 4;
+  repeated MarketItem items = 5;
+  uint32 completedAmount = 6;
+}
+
+message ShareEncourage {
+  uint32 marketId = 1;
+  uint32 startTime = 2;
+  uint32 endTime = 3;
+  repeated MarketItem items = 4;
+  uint32 completedAmount = 5;
+}
+
+message LobbyMatch {
+  repeated uint32 levels = 1;
+}
+
+message ItemsTag {
+  enum TagType {
+    Empty = 0;
+    New = 1;
+    Hot = 2;
+  }
+  message ItemIds {
+    repeated uint32 itemIds = 1;
+  }
+  ItemsTag.TagType type = 1;
+  map<uint32, ItemsTag.ItemIds> items = 2;
+}
+
+message ServerSwitches {
+  bool isMapCustomModeClosed = 1;
+  bool isMapCustomModeNotSharable = 2;
+  string backGroundMusicKey = 3;
+  string homePageParticleEffectKey = 4;
+}
+
+message GuildNotify {
+  uint64 guildId = 2;
+  oneof Type {
+    GuildChatNotify chat = 1;
+    GuildReqAddedNotify guildReqAdded = 3;
+    GuildReqDeletedNotify guildReqDeleted = 4;
+    GuildPositionChangedNotify guildPositionChanged = 5;
+    GuildMemberJoinedNotify guildMemberJoined = 6;
+    GuildMemberQuittedNotify guildMemberQuitted = 7;
+    GuildBaseInfoChangedNotify guildBaseInfoChanged = 8;
+    GuildDeclarationChangedNotify guildDeclarationChanged = 9;
+    GuildBulletinChangedNotify guildBulletinChanged = 10;
+    GuildIconChangedNotify guildIconChanged = 11;
+  }
+}
+
+message GuildChatNotify {
+  uint64 avatarId = 1;
+  string message = 2;
+  uint64 createTime = 3;
+}
+
+message GuildReqAddedNotify {
+  uint64 avatarId = 1;
+}
+
+message GuildReqDeletedNotify {
+  uint64 avatarId = 1;
+}
+
+message GuildPositionChangedNotify {
+  uint64 avatarId = 1;
+  .riovox.protocol.common.enum.GuildMemberType type = 2;
+}
+
+message GuildMemberJoinedNotify {
+  uint64 avatarId = 1;
+}
+
+message GuildMemberQuittedNotify {
+  uint64 avatarId = 1;
+}
+
+message GuildBaseInfoChangedNotify {
+  int32 level = 1;
+  int32 atp = 2;
+  int32 coins = 3;
+  .riovox.protocol.common.enum.GuildStateType state = 4;
+  uint64 last = 5;
+  uint64 extraId = 6;
+  uint64 extraId2 = 7;
+}
+
+message GuildDeclarationChangedNotify {
+  string declaration = 1;
+}
+
+message GuildBulletinChangedNotify {
+  string bulletin = 1;
+}
+
+message GuildIconChangedNotify {
+  int32 iconId = 1;
+  string iconMD5 = 2;
+}
+
+message GuildData {
+  uint64 id = 1;
+  string name = 2;
+  int32 level = 3;
+  int32 avatarNum = 4;
+  string declaration = 5;
+  int32 iconId = 6;
+  string iconMd5 = 7;
+  string bulletin = 8;
+  uint64 regTime = 9;
+  int32 activityPoint = 10;
+  int32 coins = 11;
+  string captain = 12;
+  int32 joinLvLimit = 13;
+  bool autoJoinEnabled = 14;
+  int32 autoJoinLvLimit = 15;
+  .riovox.protocol.common.enum.GuildStateType state = 16;
+  uint64 last = 17;
+  uint64 extraId = 18;
+  uint64 extraId2 = 19;
+}
+
+message TaskInfo {
+  uint32 taskId = 1;
+  uint32 level = 2;
+  int32 curNum = 3;
+  int32 gettedIndex = 5;
+}
+
+message TaskList {
+  repeated TaskInfo list = 1;
+}
+
+message MarketAdsReward {
+  repeated RewardList homeAds = 1;
+  uint32 homeAdsTimes = 2;
+}
+
+message DailyContent {
+  uint64 createTime = 1;
+  TaskList tasks = 2;
+  MarketAdsReward adsReward = 3;
+  map<uint32, int32> dailyLimit = 4;
+}
+
+message Xmas2018Specials {
+  uint32 candy = 1;
+  repeated uint32 slotedItems = 2;
+  int32 iceSpecialEndTime = 3;
+  int32 lastFreeSlotDay = 4;
+}
+
+message SlotShowItem {
+  .riovox.protocol.common.enum.SlotRstType type = 1;
+  uint32 itemId = 2;
+}
+
+message SpringFestival2019 {
+  uint32 lastFreeSlotDay = 1;
+  repeated uint32 slotedItems = 2;
+}
+
+message Easter2019Specials {
+  uint32 eggs = 1;
+  repeated uint32 slotedItems = 2;
+  int32 vipEndTime = 3;
+  int32 lastFreeSlotDay = 4;
+}
+
+message PriorityReward {
+  repeated Reward rewards = 1;
+}
+
+message PriorityPurchase {
+  message ByIAP {
+    string productName = 1;
+  }
+  message ByProps {
+    .riovox.protocol.common.enum.PropsType propsType = 1;
+    uint32 costCount = 2;
+  }
+  oneof PurchaseType {
+    PriorityPurchase.ByIAP iap = 1;
+    PriorityPurchase.ByProps props = 2;
+  }
+  repeated PriorityReward rewards = 3;
+  uint32 showCount = 4;
+}
+
+message NewbieGiftPack {
+  message NewbieReward {
+    PriorityReward reward = 1;
+    bool hasReceived = 2;
+  }
+  message NewbiePurchase {
+    PriorityPurchase purchase = 1;
+    uint32 expiryTime = 2;
+    bool hasReceived = 3;
+  }
+  repeated NewbieGiftPack.NewbieReward rewards = 1;
+  .riovox.protocol.common.enum.UnlockContent unlockContent = 2;
+  repeated NewbieGiftPack.NewbiePurchase purchases = 3;
+}
+
+message NewbieGiftPacks {
+  map<int32, NewbieGiftPack> packs = 1;
+}

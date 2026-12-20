@@ -1,0 +1,35 @@
+home_event = "easter_2019"
+
+[sakura_festival_2019]
+enabled = true
+start = 0
+end = 4102444800
+
+buy_all_gems = 600
+
+[sakura_festival_2019.offers.1]
+price_gems = 300
+items = [
+    {type=16, itemId=133, num=1},
+    {type=16, itemId=134, num=1},
+    {type=16, itemId=135, num=1},
+    {type=16, itemId=136, num=1},
+    {type=16, itemId=137, num=1},
+    {type=5, itemId=56, num=1},
+]
+
+[sakura_festival_2019.offers.2]
+price_gems = 230
+items = [{type=4, itemId=138, num=1, level=1, grade=5}]
+
+[sakura_festival_2019.offers.3]
+price_gems = 160
+items = [{type=23, itemId=14, num=1}]
+
+[sakura_festival_2019.offers.4]
+price_gems = 30
+items = [{type=21, itemId=31, num=1}]
+
+[sakura_festival_2019.offers.5]
+price_gems = 30
+items = [{type=21, itemId=147, num=1}]

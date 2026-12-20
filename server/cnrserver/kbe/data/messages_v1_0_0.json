@@ -1,0 +1,660 @@
+{
+ "_comment": "KBEngine v1.0.0 message tables, taken from upstream tag v1.0.0 and hand-checked. The client hard-codes only the hello and import message ids; it learns every other id at login, so those can be changed here.",
+ "loginapp": [
+  {
+   "id": 2,
+   "name": "Loginapp_reqCreateAccount",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 3,
+   "name": "Loginapp_login",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 4,
+   "name": "Loginapp_hello",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 5,
+   "name": "Loginapp_importClientMessages",
+   "length": 0,
+   "args_type": 0,
+   "args": []
+  },
+  {
+   "id": 6,
+   "name": "Loginapp_reqCreateMailAccount",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 7,
+   "name": "Loginapp_importServerErrorsDescr",
+   "length": 0,
+   "args_type": 0,
+   "args": []
+  },
+  {
+   "id": 10,
+   "name": "Loginapp_onClientActiveTick",
+   "length": 0,
+   "args_type": 0,
+   "args": []
+  },
+  {
+   "id": 11,
+   "name": "Loginapp_reqAccountResetPassword",
+   "length": -1,
+   "args_type": 0,
+   "args": [
+    "std::string"
+   ]
+  }
+ ],
+ "baseapp": [
+  {
+   "id": 27,
+   "name": "Baseapp_onUpdateDataFromClient",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 28,
+   "name": "Baseapp_onUpdateDataFromClientForControlledEntity",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 50,
+   "name": "Baseapp_reqAccountBindEmail",
+   "length": -1,
+   "args_type": 0,
+   "args": [
+    "ENTITY_ID",
+    "std::string",
+    "std::string"
+   ]
+  },
+  {
+   "id": 53,
+   "name": "Baseapp_reqAccountNewPassword",
+   "length": -1,
+   "args_type": 0,
+   "args": [
+    "ENTITY_ID",
+    "std::string",
+    "std::string"
+   ]
+  },
+  {
+   "id": 57,
+   "name": "Base_forwardEntityMessageToCellappFromClient",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 200,
+   "name": "Baseapp_hello",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 202,
+   "name": "Baseapp_loginBaseapp",
+   "length": -1,
+   "args_type": 0,
+   "args": [
+    "std::string",
+    "std::string"
+   ]
+  },
+  {
+   "id": 204,
+   "name": "Baseapp_reloginBaseapp",
+   "length": -1,
+   "args_type": 0,
+   "args": [
+    "std::string",
+    "std::string",
+    "uint64",
+    "ENTITY_ID"
+   ]
+  },
+  {
+   "id": 205,
+   "name": "Baseapp_onRemoteCallCellMethodFromClient",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 206,
+   "name": "Baseapp_onClientActiveTick",
+   "length": 0,
+   "args_type": 0,
+   "args": []
+  },
+  {
+   "id": 207,
+   "name": "Baseapp_importClientMessages",
+   "length": 0,
+   "args_type": 0,
+   "args": []
+  },
+  {
+   "id": 208,
+   "name": "Baseapp_importClientEntityDef",
+   "length": 0,
+   "args_type": 0,
+   "args": []
+  },
+  {
+   "id": 301,
+   "name": "Base_onRemoteMethodCall",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  }
+ ],
+ "client": [
+  {
+   "id": 7,
+   "name": "Client_onReloginBaseappFailed",
+   "length": 2,
+   "args_type": 0,
+   "args": [
+    "SERVER_ERROR_CODE"
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Client_onEntityLeaveWorldOptimized",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 9,
+   "name": "Client_onRemoteMethodCallOptimized",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 10,
+   "name": "Client_onUpdatePropertysOptimized",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 11,
+   "name": "Client_onSetEntityPosAndDir",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 12,
+   "name": "Client_onUpdateBasePos",
+   "length": 12,
+   "args_type": 0,
+   "args": [
+    "float",
+    "float",
+    "float"
+   ]
+  },
+  {
+   "id": 13,
+   "name": "Client_onUpdateBaseDir",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 14,
+   "name": "Client_onUpdateBasePosXZ",
+   "length": 8,
+   "args_type": 0,
+   "args": [
+    "float",
+    "float"
+   ]
+  },
+  {
+   "id": 15,
+   "name": "Client_onUpdateData",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 16,
+   "name": "Client_onUpdateData_ypr",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 17,
+   "name": "Client_onUpdateData_yp",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 18,
+   "name": "Client_onUpdateData_yr",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 19,
+   "name": "Client_onUpdateData_pr",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 20,
+   "name": "Client_onUpdateData_y",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 21,
+   "name": "Client_onUpdateData_p",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 22,
+   "name": "Client_onUpdateData_r",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 23,
+   "name": "Client_onUpdateData_xz",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 24,
+   "name": "Client_onUpdateData_xz_ypr",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 25,
+   "name": "Client_onUpdateData_xz_yp",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 26,
+   "name": "Client_onUpdateData_xz_yr",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 27,
+   "name": "Client_onUpdateData_xz_pr",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 28,
+   "name": "Client_onUpdateData_xz_y",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 29,
+   "name": "Client_onUpdateData_xz_p",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 30,
+   "name": "Client_onUpdateData_xz_r",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 31,
+   "name": "Client_onUpdateData_xyz",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 32,
+   "name": "Client_onUpdateData_xyz_ypr",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 33,
+   "name": "Client_onUpdateData_xyz_yp",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 34,
+   "name": "Client_onUpdateData_xyz_yr",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 35,
+   "name": "Client_onUpdateData_xyz_pr",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 36,
+   "name": "Client_onUpdateData_xyz_y",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 37,
+   "name": "Client_onUpdateData_xyz_p",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 38,
+   "name": "Client_onUpdateData_xyz_r",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 39,
+   "name": "Client_onImportServerErrorsDescr",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 40,
+   "name": "Client_initSpaceData",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 41,
+   "name": "Client_setSpaceData",
+   "length": -1,
+   "args_type": 0,
+   "args": [
+    "SPACE_ID",
+    "std::string",
+    "std::string"
+   ]
+  },
+  {
+   "id": 42,
+   "name": "Client_delSpaceData",
+   "length": -1,
+   "args_type": 0,
+   "args": [
+    "SPACE_ID",
+    "std::string"
+   ]
+  },
+  {
+   "id": 43,
+   "name": "Client_onReqAccountResetPasswordCB",
+   "length": 2,
+   "args_type": 0,
+   "args": [
+    "SERVER_ERROR_CODE"
+   ]
+  },
+  {
+   "id": 44,
+   "name": "Client_onReqAccountBindEmailCB",
+   "length": 2,
+   "args_type": 0,
+   "args": [
+    "SERVER_ERROR_CODE"
+   ]
+  },
+  {
+   "id": 45,
+   "name": "Client_onReqAccountNewPasswordCB",
+   "length": 2,
+   "args_type": 0,
+   "args": [
+    "SERVER_ERROR_CODE"
+   ]
+  },
+  {
+   "id": 46,
+   "name": "Client_onReloginBaseappSuccessfully",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 47,
+   "name": "Client_onAppActiveTickCB",
+   "length": 0,
+   "args_type": 0,
+   "args": []
+  },
+  {
+   "id": 501,
+   "name": "Client_onCreateAccountResult",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 502,
+   "name": "Client_onLoginSuccessfully",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 503,
+   "name": "Client_onLoginFailed",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 504,
+   "name": "Client_onCreatedProxies",
+   "length": -1,
+   "args_type": 0,
+   "args": [
+    "uint64",
+    "ENTITY_ID",
+    "std::string"
+   ]
+  },
+  {
+   "id": 505,
+   "name": "Client_onLoginBaseappFailed",
+   "length": 2,
+   "args_type": 0,
+   "args": [
+    "SERVER_ERROR_CODE"
+   ]
+  },
+  {
+   "id": 506,
+   "name": "Client_onRemoteMethodCall",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 507,
+   "name": "Client_onEntityEnterWorld",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 508,
+   "name": "Client_onEntityLeaveWorld",
+   "length": 4,
+   "args_type": 0,
+   "args": [
+    "ENTITY_ID"
+   ]
+  },
+  {
+   "id": 509,
+   "name": "Client_onEntityEnterSpace",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 510,
+   "name": "Client_onEntityLeaveSpace",
+   "length": 4,
+   "args_type": 0,
+   "args": [
+    "ENTITY_ID"
+   ]
+  },
+  {
+   "id": 511,
+   "name": "Client_onUpdatePropertys",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 512,
+   "name": "Client_onEntityDestroyed",
+   "length": 4,
+   "args_type": 0,
+   "args": [
+    "ENTITY_ID"
+   ]
+  },
+  {
+   "id": 514,
+   "name": "Client_onStreamDataStarted",
+   "length": -1,
+   "args_type": 0,
+   "args": [
+    "int16",
+    "uint32",
+    "std::string"
+   ]
+  },
+  {
+   "id": 515,
+   "name": "Client_onStreamDataRecv",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 516,
+   "name": "Client_onStreamDataCompleted",
+   "length": 2,
+   "args_type": 0,
+   "args": [
+    "int16"
+   ]
+  },
+  {
+   "id": 517,
+   "name": "Client_onKicked",
+   "length": 2,
+   "args_type": 0,
+   "args": [
+    "SERVER_ERROR_CODE"
+   ]
+  },
+  {
+   "id": 518,
+   "name": "Client_onImportClientMessages",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 519,
+   "name": "Client_onImportClientEntityDef",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 521,
+   "name": "Client_onHelloCB",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 522,
+   "name": "Client_onScriptVersionNotMatch",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 523,
+   "name": "Client_onVersionNotMatch",
+   "length": -1,
+   "args_type": -1,
+   "args": []
+  },
+  {
+   "id": 524,
+   "name": "Client_onControlEntity",
+   "length": 5,
+   "args_type": 0,
+   "args": [
+    "ENTITY_ID",
+    "int8"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+[[newbie]]
+level = 3
+unlock = 0
+rewards = [[{ type = 1, num = 500 }], [{ type = 3, num = 1 }]]
+[[newbie]]
+level = 5
+unlock = 4
+rewards = [[{ type = 1, num = 1000 }], [{ type = 2, num = 10 }]]
+[[newbie]]
+level = 10
+unlock = 0
+rewards = [[{ type = 1, num = 2000 }], [{ type = 3, num = 2 }]]
+[[newbie]]
+level = 15
+unlock = 0
+rewards = [[{ type = 2, num = 20 }], [{ type = 8, num = 3 }]]
+[[newbie]]
+level = 20
+unlock = 0
+rewards = [[{ type = 1, num = 5000 }], [{ type = 3, num = 3 }]]
+
+# Settings > Follow: the Facebook and Twitter buttons each pay this once per player. The panel shows 200 coins.
+[follow]
+reward = [{ type = 1, num = 200 }]
+
+[ugc]
+default_limit = 10
+step = 10
+max_limit = 100
+expand_coins = [500, 1000, 1500, 2000]
+unlock_gems = { 1 = 75, 3 = 75, 9 = 50 }
+free_prefab_copies = 99
+
+[map_block]
+cost_gems = 20
+prices = { 78 = { coins = 100 }, 357 = { gems = 3 }, 4101 = { gems = 3 }, 4102 = { gems = 3 }, 4103 = { gems = 3 }, 4104 = { coins = 100 }, 4106 = { gems = 3 }, 4107 = { coins = 100 }, 4108 = { coins = 100 }, 4109 = { gems = 5 }, 4111 = { gems = 10 }, 4112 = { gems = 10 }, 4114 = { gems = 10 }, 4118 = { coins = 100 }, 4119 = { coins = 100 }, 4120 = { coins = 100 }, 16388 = { gems = 15 } }

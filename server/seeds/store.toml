@@ -1,0 +1,11 @@
+# Each offer needs a unique itemIndex. Stock is shared across players.
+
+[[limited]]
+itemIndex = 1
+marketId = 1
+propsType = 1
+originalPrice = 5000 # FR-F2 table price
+currentPrice = 2500
+totalCount = 1000
+perPlayer = 1
+reward = { type = 4, itemId = 25, num = 1 } # FR-F2

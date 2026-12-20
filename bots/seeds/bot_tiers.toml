@@ -1,0 +1,293 @@
+default_tier = "normal"
+default_mix = { easy = 2, normal = 4, hard = 3, elite = 1 }
+
+exclude_weapons = [50, 54, 57, 127, 134]
+exclude_flags = ["PVELimited"]
+armor_seed = "armor.toml"
+
+[[fallback_weapons]]
+id = 3
+name = "AK47"
+type = 5
+grade = 2
+max_grade = 5
+lv = { power = 23, fire_rate = 100, accuracy = 68, clip = 40, range = 48, reload = 44, arp = 77, move = 215 }
+[[fallback_weapons]]
+id = 10
+name = "MP5KA5"
+type = 7
+grade = 2
+max_grade = 5
+lv = { power = 18, fire_rate = 120, accuracy = 112, clip = 50, range = 20, reload = 44, arp = 43, move = 240 }
+[[fallback_weapons]]
+id = 9
+name = "GLOCK21"
+type = 2
+grade = 1
+lv = { power = 20, fire_rate = 66, accuracy = 108, clip = 20, range = 21, reload = 60, arp = 50, move = 240 }
+[[fallback_weapons]]
+id = 1
+name = "BallisticKnife"
+type = 1
+grade = 1
+lv = { power = 30, fire_rate = 36, accuracy = 0, clip = 10, range = 0, reload = 60, arp = 100, move = 250 }
+[[fallback_weapons]]
+id = 139
+name = "AsuraBlade"
+type = 1
+grade = 5
+level = 7
+lv = { power = 62, fire_rate = 40, accuracy = 0, clip = 10, range = 0, reload = 60, arp = 106, move = 250 }
+
+[tiers.easy]
+level = [1, 15]
+skins = [1, 2, 3, 4, 5, 6, 7, 8, 48, 49, 50, 51, 52]
+max_weapons = 3
+weapon_level = [1, 2]
+weapon_skin_chance = 0.0
+[[tiers.easy.weapons]]
+types = [5, 7]
+grades = [1, 2]
+count = 1
+ids = [3, 4, 10, 11, 26, 33, 81]
+[[tiers.easy.weapons]]
+types = [2]
+grades = [1, 2]
+count = 1
+[[tiers.easy.weapons]]
+types = [1]
+grades = [1, 2]
+count = 1
+[tiers.easy.cards]
+fill_chance = 0.25
+grades = [1, 2]
+[tiers.easy.armor]
+pieces = [0, 1]
+lines = [1, 1]
+roll = [0.0, 0.4]
+sets = ["Cop", "Robber"]
+card_chance = 0.0
+[tiers.easy.skill]
+accuracy = 0.2
+reaction_seconds = 1.0
+turn_degrees_per_second = 250.0
+aim_seconds = 1.5
+burst = [2, 5]
+burst_pause = [0.5, 1.2]
+headshot_chance = 0.05
+tactics = 0.1
+hunt_chance = 0.4
+memory_seconds = 4.0
+
+[tiers.normal]
+level = [15, 40]
+skins = [9, 10, 11, 12, 14, 16, 18, 21, 25, 31, 36, 38, 48, 49, 50, 51, 52, 53]
+max_weapons = 4
+weapon_level = [2, 5]
+weapon_skin_chance = 0.3
+[[tiers.normal.weapons]]
+types = [5, 7]
+grades = [2, 3, 4]
+grade = [2, 4]
+count = 1
+[[tiers.normal.weapons]]
+types = [3, 4, 6, 5, 7]
+grades = [2, 3]
+count = 1
+[[tiers.normal.weapons]]
+types = [2]
+grades = [2, 3]
+count = 1
+[[tiers.normal.weapons]]
+types = [1]
+grades = [2, 3, 4]
+count = 1
+[tiers.normal.cards]
+fill_chance = 0.6
+grades = [2, 3]
+[tiers.normal.armor]
+pieces = [2, 3]
+lines = [1, 2]
+roll = [0.2, 0.7]
+sets = ["Cop", "Robber", "Punk", "Assault", "Basketball", "Musical"]
+card_chance = 0.1
+[tiers.normal.skill]
+travel_hops = 0.02
+accuracy = 0.35
+reaction_seconds = 0.6
+turn_degrees_per_second = 400.0
+aim_seconds = 1.0
+burst = [3, 7]
+burst_pause = [0.3, 0.8]
+headshot_chance = 0.1
+tactics = 0.35
+hunt_chance = 0.6
+memory_seconds = 6.0
+
+[tiers.hard]
+level = [40, 70]
+skins = [13, 17, 19, 20, 30, 32, 40, 44, 47, 53, 54, 55]
+max_weapons = 4
+weapon_level = [4, 7]
+weapon_skin_chance = 0.6
+prefer_property_skins = true
+[[tiers.hard.weapons]]
+types = [5]
+grade = [4, 5]
+count = 1
+limited = true
+top = 20
+role = "close"
+cards = [24, 31, 6]
+[[tiers.hard.weapons]]
+types = [7]
+grade = [4, 5]
+count = 1
+limited = true
+top = 15
+role = "indoor"
+cards = [24, 31, 6]
+[[tiers.hard.weapons]]
+types = [5, 7, 3]
+grade = [4, 5]
+count = 1
+limited = true
+top = 30
+role = "long"
+cards = [23, 31, 6]
+[[tiers.hard.weapons]]
+types = [1]
+grades = [4, 5]
+count = 1
+limited = true
+role = "melee"
+cards = [7, 26, 6]
+[tiers.hard.cards]
+fill_chance = 0.9
+grades = [4, 5]
+priority = { "5" = [23, 31, 26, 6], "7" = [31, 23, 26, 6], "3" = [25, 6, 23], "1" = [7, 26, 6], default = [6, 26, 31] }
+[tiers.hard.armor]
+pieces = [4, 5]
+lines = [2, 3]
+roll = [0.6, 1.0]
+prefer_types = [5, 7]
+prefer_weight = 4.0
+sets = ["Samurai", "Angel", "Asura", "Nunn", "Assault"]
+card_chance = 0.5
+[tiers.hard.skill]
+travel_hops = 0.04
+strafe_jumps = 0.1
+roam_melee = true
+accuracy = 0.55
+reaction_seconds = 0.3
+turn_degrees_per_second = 600.0
+aim_seconds = 0.6
+burst = [4, 9]
+burst_pause = [0.2, 0.5]
+headshot_chance = 0.2
+tactics = 0.7
+hunt_chance = 0.8
+memory_seconds = 9.0
+
+[tiers.elite]
+level = [70, 100]
+skins = [19, 20, 30, 44, 47, 53, 54, 55, 56]
+max_weapons = 5
+weapon_level = [99, 99]
+weapon_skin_chance = 1.0
+prefer_property_skins = true
+[[tiers.elite.weapons]]
+types = [5]
+grade = [5, 5]
+count = 1
+limited = true
+ids = [104, 55, 132, 15, 23, 138]
+role = "close"
+cards = [24, 31, 26]
+[[tiers.elite.weapons]]
+types = [5]
+grade = [5, 5]
+count = 1
+limited = true
+ids = [104, 55, 132, 15, 23, 138]
+role = "long"
+cards = [23, 31, 26]
+[[tiers.elite.weapons]]
+types = [7]
+grade = [5, 5]
+count = 1
+limited = true
+ids = [135, 40, 33, 108]
+role = "indoor"
+cards = [24, 31, 26]
+[[tiers.elite.weapons]]
+types = [7]
+grade = [5, 5]
+count = 1
+limited = true
+ids = [135, 40, 33, 108]
+cards = [31, 23, 26]
+[[tiers.elite.weapons]]
+types = [1]
+grades = [5]
+grade = [5, 5]
+count = 1
+limited = true
+ids = [139, 103]
+role = "melee"
+cards = [7, 26]
+[tiers.elite.cards]
+fill_chance = 1.0
+grades = [5]
+priority = { "5" = [23, 31, 26], "7" = [31, 23, 26], "1" = [7, 26], default = [26, 31, 23] }
+[tiers.elite.armor]
+pieces = [5, 5]
+lines = [3, 3]
+roll = [1.0, 1.0]
+prefer_types = [5, 7]
+prefer_weight = 10.0
+sets = ["Asura", "Angel", "Samurai"]
+card_chance = 1.0
+[tiers.elite.armor.plan]
+"1" = [[6, 5], [6, 7], [6, 0]]
+"2" = [[0, 0], [6, 5], [6, 7]]
+"3" = [[3, 5], [3, 7], [5, 5]]
+"4" = [[2, 5], [2, 7], [5, 7]]
+"5" = [[0, 0], [8, 5], [8, 7]]
+[tiers.elite.skill]
+travel_hops = 0.05
+strafe_jumps = 0.25
+roam_melee = true
+accuracy = 0.75
+reaction_seconds = 0.15
+turn_degrees_per_second = 900.0
+aim_seconds = 0.3
+burst = [6, 12]
+burst_pause = [0.1, 0.3]
+headshot_chance = 0.35
+tactics = 1.0
+hunt_chance = 0.95
+memory_seconds = 12.0
+
+[tiers.pro]
+base = "elite"
+[tiers.pro.skill]
+strafe_jumps = 0.0
+strafe_jump_chance = 0.3
+view_distance = 70.0
+fire_range = 65.0
+pro = true
+roam_melee = true
+accuracy = 0.95
+reaction_seconds = 0.15
+turn_degrees_per_second = 1440.0
+aim_seconds = 0.15
+aim_error_degrees = 0.25
+lead_latency = 0.05
+burst = [3, 30]
+burst_pause = [0.0, 0.0]
+headshot_chance = 0.0
+tactics = 1.0
+hunt_chance = 1.0
+memory_seconds = 20.0
+retreat_hp = 0.45

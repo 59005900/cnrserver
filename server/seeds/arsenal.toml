@@ -1,0 +1,63 @@
+custom_max_grade = 5
+custom_max_level = 5
+custom_activation_vip_rate = 0.9
+custom_upgrade_card_currency = "weaponDebris"
+
+[custom_activation]
+1 = { 2 = 90, 17 = 750 }
+2 = { 1 = 5000, 2 = 60, 17 = 500 }
+3 = { 2 = 120, 17 = 1000 }
+3_high_zoom = { 2 = 150, 17 = 1250 }
+4 = { 1 = 5000, 2 = 60, 17 = 500 }
+5 = { 1 = 7500, 2 = 90, 17 = 750 }
+6 = { 1 = 7500, 2 = 90, 17 = 750 }
+7 = { 1 = 6250, 2 = 75, 17 = 625 }
+
+[grade_costs.3]
+stones = 1000
+[grade_costs.4]
+stones = 1000
+core_grade = 4
+cores = 100
+[grade_costs.5]
+stones = 2000
+core_grade = 5
+cores = 100
+
+[component_rates.5]
+stones = 300
+core_a = 30
+core_s = 15
+[component_rates.4]
+stones = 120
+core_a = 12
+core_s = 6
+
+[custom_upgrade.1]
+coins = 0
+gems = 45
+card = 375
+[custom_upgrade.2]
+coins = 2500
+gems = 30
+card = 250
+[custom_upgrade.3]
+coins = 0
+gems = 60
+card = 500
+[custom_upgrade.4]
+coins = 3750
+gems = 45
+card = 375
+[custom_upgrade.5]
+coins = 5000
+gems = 60
+card = 500
+[custom_upgrade.6]
+coins = 5000
+gems = 60
+card = 500
+[custom_upgrade.7]
+coins = 5000
+gems = 60
+card = 500

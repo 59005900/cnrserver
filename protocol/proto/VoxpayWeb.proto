@@ -1,0 +1,95 @@
+// Reconstructed from the FileDescriptorProto embedded in Cops N Robbers 8.2.0.
+syntax = "proto3";
+
+package voxpay_web_proto;
+
+enum Platform {
+  UNKNOWN = 0;
+  ALIPAY = 1;
+  APPLEPAY = 2;
+  AMAZONPAY = 3;
+  GOOGLEPLAY = 4;
+  WxPay = 5;
+}
+
+message WebRequest {
+  string token = 1;
+  Platform platform = 2;
+  oneof SubRequest {
+    GenerateOrderRequest generateOrder = 3;
+    UploadReceiptRequest uploadReceipt = 4;
+    GetIAPCountRequest getIapCount = 5;
+    UploadIsIAPAvatarRequest uploadIsIapAvatar = 6;
+  }
+}
+
+message WebResponse {
+  enum ErrorCode {
+    SUCCESS = 0;
+    INTERNAL_ERROR = 1;
+    NETWORK_ERROR = 2;
+    PARAMETER_ERROR = 3;
+    SERVER_ERROR = 4;
+    TOKEN_INVALID = 5;
+    PLATFORM_INVALID = 6;
+  }
+  WebResponse.ErrorCode errorCode = 1;
+  oneof SubResponse {
+    GenerateOrderResponse generateOrder = 2;
+    UploadReceiptResponse uploadReceipt = 3;
+    GetIAPCountResponse getIapCount = 4;
+    UploadIsIAPAvatarResponse uploadIsIapAvatar = 5;
+  }
+}
+
+message GenerateOrderRequest {
+  string product = 1;
+  string currency = 2;
+  string developerInfo = 3;
+}
+
+message GenerateOrderResponse {
+  string payArgument = 1;
+}
+
+message UploadReceiptRequest {
+  string transactionId = 1;
+  string receipt = 2;
+  string developerInfo = 3;
+}
+
+message UploadReceiptResponse {
+  enum ErrorCode {
+    SUCCESS = 0;
+    INVALID_RECEIPT = 1;
+    DUPLICATED_RECEIPT = 2;
+    EXPIRED_RECEIPT = 3;
+    TRANSACTION_NOT_FOUND = 4;
+  }
+  UploadReceiptResponse.ErrorCode errorCode = 1;
+}
+
+message GetIAPCountRequest {
+}
+
+message GetIAPCountResponse {
+  uint32 count = 1;
+  bool hasFirstRecharged = 2;
+}
+
+message UploadIsIAPAvatarRequest {
+}
+
+message UploadIsIAPAvatarResponse {
+}
+
+message LocalSavedReceipt {
+  Platform platform = 1;
+  string transactionId = 2;
+  string receipt = 3;
+  string developerInfo = 4;
+}
+
+message LocalSavedReceipts {
+  repeated LocalSavedReceipt receipts = 1;
+}

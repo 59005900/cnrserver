@@ -1,0 +1,45 @@
+from __future__ import annotations
+
+FULL = (-0.5, 0.5)
+NONE = None
+LOWER_HALF = (-0.5, 0.0)
+UPPER_HALF = (0.0, 0.5)
+CARPET = (-0.5, -0.4375)
+SNOW = (-0.5, -0.375)
+
+
+def _ids(*spec) -> frozenset[int]:
+    out = set()
+    for s in spec:
+        if isinstance(s, tuple):
+            out.update(range(s[0], s[1] + 1))
+        else:
+            out.add(s)
+    return frozenset(out)
+
+
+PASSABLE = _ids(0x6, (0x8, 0xb), (0x1e, 0x20), (0x25, 0x26), 0x28, 0x37, 0x3b, 0x4d, 0x53, (0x68, 0x6a), 0x73,
+                (0x8d, 0x8f), 0xaf, 0x106, 0x126, 0x206, 0x226, 0x306, 0x406, 0x506, (0x1005, 0x1008),
+                (0x100a, 0x1015), (0x1019, 0x101b), 0x101f, (0x102a, 0x102b), 0x111f, 0x1b28, 0x1e28,
+                (0x4002, 0x4003), (0x4005, 0x4007), 0x4010)
+SLABS = _ids(0x2c, 0x7e, 0x97, 0x12c, 0x17e, 0x22c, 0x27e, 0x32c, 0x37e, 0x42c, 0x47e, 0x52c, 0x57e, 0x62c, 0x72c,
+             (0x1001, 0x1003), 0x101d, 0x1026, *[(sub << 8) | 0x01 for sub in range(0x11, 0x20)],
+             *[(sub << 8) | 0x1d for sub in range(0x11, 0x20)])
+STAIRS = _ids(0x35, 0x43, 0x6d, 0x72, 0x80, (0x86, 0x87), 0x9c, (0xa3, 0xa4),
+              *[(sub << 8) | 0x1c for sub in range(0x10, 0x18)])
+CARPETS = _ids(*[(sub << 8) | 0xab for sub in range(0x10)], (0x1016, 0x1018))
+SNOWS = _ids(0x4e)
+
+
+def span(block: int, direction: int) -> tuple[float, float] | None:
+    if block in PASSABLE:
+        return NONE
+    if block in SLABS:
+        return UPPER_HALF if direction == 3 else LOWER_HALF if direction == 7 else NONE
+    if block in STAIRS:
+        return UPPER_HALF if direction >= 4 else LOWER_HALF
+    if block in CARPETS:
+        return CARPET
+    if block in SNOWS:
+        return SNOW
+    return FULL

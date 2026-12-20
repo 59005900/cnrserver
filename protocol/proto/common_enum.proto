@@ -1,0 +1,371 @@
+// Reconstructed from the FileDescriptorProto embedded in Cops N Robbers 8.2.0.
+syntax = "proto3";
+
+package riovox.protocol.common.enum;
+
+enum CountryCode {
+  CC_UnKnow = 0;
+  US = 1;
+  CN = 2;
+  JP = 3;
+  GE = 4;
+  FR = 5;
+  RU = 6;
+  KR = 7;
+}
+
+enum Platform {
+  P_UnKnow = 0;
+  iOS = 1;
+  GooglePlay = 2;
+  Amazon = 3;
+  TapTap = 4;
+  _4399 = 5;
+}
+
+enum IdentityProvider {
+  Visitor = 0;
+  Riovox = 1;
+}
+
+enum Protocol {
+  Proto_Empty = 0;
+  Http = 1;
+  Https = 2;
+  Tcp = 3;
+  Udp = 4;
+}
+
+enum StateCode {
+  SC_Empty = 0;
+  Success = 1;
+  Param_Error = 2;
+  UserName_Password_Error = 3;
+  Server_Error = 4;
+  Account_Lock = 5;
+  GameVersion_Old = 6;
+  Network_Error = 7;
+  UserName_Exist = 8;
+  Account_NotExist = 9;
+  Email_AlreadyBind = 10;
+  Email_Used = 11;
+  IdentityCode_Wrong_Format = 12;
+  UGC_Init_Error = 13;
+  EmailInvalid = 14;
+  RequestDuplicated = 15;
+  No_Service_Available = 16;
+  Account_Deleting = 17;
+  Device_Lock = 18;
+}
+
+enum ServerGroupState {
+  Normal = 0;
+  Maintain = 1;
+}
+
+enum PropsType {
+  PT_Empty = 0;
+  Coin = 1;
+  Gem = 2;
+  GiftBox = 3;
+  Weapon = 4;
+  Skin = 5;
+  WeaponTryCard = 6;
+  WeaponCutCard = 7;
+  DoubleRewardCard = 8;
+  NickNameCard = 9;
+  GuildCoin = 10;
+  GuildFund = 11;
+  Exp = 12;
+  TaskATP = 13;
+  GuildATP = 14;
+  TexturePkg = 15;
+  Armor = 16;
+  WeaponDebris = 17;
+  ArmorDebris = 18;
+  SkinDebris = 19;
+  CustomMapBlock = 20;
+  WeaponEffect = 21;
+  ArmorEffect = 22;
+  ArmorInlayCard = 23;
+  XmasCandy = 24;
+  WeaponMould = 25;
+  WeaponSkinDebris = 26;
+  WeaponInlayDebris = 27;
+  WeaponGradeStone = 28;
+  SystemWeaponDebris = 29;
+  WeaponInlayCard = 30;
+  WeaponSkin = 31;
+  WeaponGradeCore = 32;
+  WeaponComponent = 33;
+  EasterEgg = 34;
+  VipDay = 35;
+}
+
+enum WeaponType {
+  All = 0;
+  Melee = 1;
+  Pistol = 2;
+  Sniper = 3;
+  ShotGun = 4;
+  Rifle = 5;
+  Machine = 6;
+  SubMachine = 7;
+  Throw = 8;
+  Bazooka = 9;
+  Magic = 10;
+  RailGun = 11;
+  Bow = 12;
+  NoneType = 30;
+}
+
+enum GameMode {
+  AllMode = 0;
+  Stronghold = 1;
+  KillingCompetition = 2;
+  PersonalKillingCompetition = 3;
+  Peace = 4;
+  Ghost = 5;
+  Single = 6;
+  HideNSeek = 7;
+  Survival = 8;
+  MatchBattle = 9;
+  Parkour = 10;
+  Custom = 11;
+  Abyss = 12;
+}
+
+enum GameRatingTag {
+  Nil = 0;
+  S = 1;
+  A = 2;
+  B = 3;
+  C = 4;
+  D = 5;
+  E = 6;
+  F = 7;
+}
+
+enum Sex {
+  UnKnow = 0;
+  Male = 1;
+  Female = 2;
+}
+
+enum CustomAction {
+  RookieGuideFinished = 0;
+  WatchAdsForGem = 1;
+  WatchAdsForDoubleRewardCard = 2;
+  FollowTW = 3;
+  FollowFB = 4;
+  FaceBookShare = 5;
+  EveryPlayShare = 6;
+  Lv10Finished = 7;
+  HideNSeekItemSelected = 8;
+  CustomGemCost = 9;
+  CustomCoinCost = 10;
+}
+
+enum ArmorType {
+  AllArmor = 0;
+  Helmet = 1;
+  Breastplate = 2;
+  Leggings = 3;
+  Boot = 4;
+  Cape = 5;
+}
+
+enum PropertyType {
+  Defense = 0;
+  ReloadTime = 1;
+  Accuracy = 2;
+  FireRate = 3;
+  ValidRangeOrAttackRange = 4;
+  Clip = 5;
+  Power = 6;
+  Move = 7;
+  Arp = 8;
+  ExplosionRange = 9;
+  Special_1 = 10;
+  Special_2 = 11;
+  Property_Empty = 12;
+  Assaukt = 13;
+  Alchemy = 14;
+  Adsorption = 15;
+  MoveLoad = 16;
+  PrecisionShoot = 17;
+  AcceleratedShoot = 18;
+  Penetration = 19;
+  MustKill = 20;
+  Extreme = 21;
+  Agile = 22;
+  LongStrike = 23;
+  ShortStrike = 24;
+  Rage = 25;
+  BalancedCombat = 26;
+  DrinkBlood = 27;
+  WeakStrike = 28;
+  HardcoverAmmunition = 29;
+  Berserker = 30;
+  Batter = 31;
+  HeroicBlow = 32;
+  CrackShot = 33;
+  Dying = 34;
+  Biochemical = 35;
+}
+
+enum SpecialKillType {
+  HumanKillHuman = 0;
+  HumanKillGhost = 1;
+  GhostKillHuman = 2;
+  GhostKillGhost = 3;
+}
+
+enum PromotionType {
+  RookieFirstTaskPromotion = 0;
+  RookieAllTaskPromotion = 1;
+  Lv10PromotionCoin = 2;
+  Lv10PromotionGem = 3;
+}
+
+enum SingleModeAction {
+  BuyBloodPak = 0;
+  BuyBulletPak = 1;
+  LevelFinished = 2;
+  KillEnemy = 3;
+  PickCoin = 4;
+  PickBloodPak = 5;
+  PickBulletPak = 6;
+  Respawn = 7;
+  UseBloodPak = 8;
+  UseBulletPak = 9;
+  GameOver = 10;
+}
+
+enum TaskType {
+  Online = 0;
+  Daily = 1;
+  DailyATP = 2;
+  Rookie = 3;
+  VIP = 4;
+  EventVIP = 5;
+}
+
+enum AvatarState {
+  Offline = 0;
+  Idle = 1;
+  InGame = 2;
+  Edit = 3;
+}
+
+enum ElectionType {
+  ET_Empty = 0;
+  Easter = 1;
+  Cold = 2;
+  Anniversary = 3;
+  Halloween = 4;
+  ThanksGiving = 5;
+  Christmas = 6;
+}
+
+enum FriendReqType {
+  Sent = 0;
+  Received = 1;
+}
+
+enum UserFileType {
+  UserFile_Unknown = 0;
+  UserFile_Weapon = 1;
+  UserFile_Skin = 2;
+  UserFile_Map = 3;
+  UserFile_WeaponModel = 4;
+  UserFile_UserIcon = 5;
+  UserFile_GuildIcon = 6;
+  UserFile_Armor = 7;
+  UserFile_Suit = 8;
+  UserFile_MapPrefab = 9;
+  UserFile_WeaponPrefab = 10;
+}
+
+enum GuildMemberType {
+  Guild_Captain = 0;
+  Guild_ViceCaptain = 1;
+  Guild_Member = 9;
+}
+
+enum GuildLogType {
+  Guild_Create = 0;
+  Guild_Join = 1;
+  Guild_Quit = 2;
+  Guild_Appoint = 3;
+  Guild_LevelUp = 4;
+  Guild_Disband = 5;
+  Guild_Impeach = 6;
+}
+
+enum GuildMemberLogType {
+  Guild_ATPChange = 0;
+}
+
+enum GuildQuitType {
+  Guild_Quit_Normal = 0;
+  Guild_Quit_Kick = 1;
+  Guild_Quit_Disband = 2;
+}
+
+enum GuildStateType {
+  Guild_State_Normal = 0;
+  Guild_State_Impeach = 1;
+  Guild_State_Impeach_CoolDown = 2;
+  Guild_State_WaitForDisband = 3;
+}
+
+enum GradeType {
+  Grade_Empty = 0;
+  Grade_D = 1;
+  Grade_C = 2;
+  Grade_B = 3;
+  Grade_A = 4;
+  Grade_S = 5;
+  Grade_SS = 6;
+}
+
+enum UnLockType {
+  UnLock_Empty = 0;
+  UnLock_Level = 1;
+  UnLock_Weapon_Level = 2;
+}
+
+enum SlotRstType {
+  SlotRstType_Empty = 0;
+  SlotRstType_Weapon = 1;
+  SlotRstType_Activity = 2;
+  SlotRstType_Debris = 3;
+  SlotRstType_WeaponEffect = 4;
+  SlotRstType_Coin = 5;
+  SlotRstType_Grade = 6;
+  SlotRstType_Armor = 7;
+  SlotRstType_ArmorInlayCard = 8;
+  SlotRstType_Gem = 9;
+}
+
+enum Team {
+  Team_None = 0;
+  Team_Free = 1;
+  Team_A = 2;
+  Team_B = 3;
+  Team_C = 4;
+  Team_D = 5;
+}
+
+enum UnlockContent {
+  UnlockContent_Empty = 0;
+  UnlockContent_CustomSkin = 1;
+  UnlockContent_CustomArmor = 2;
+  UnlockContent_CustomWeapon = 3;
+  UnlockContent_Guild = 4;
+  UnlockContent_DeathMatch = 5;
+  UnlockContent_Stronghold = 6;
+  UnlockContent_Ghost = 7;
+  UnlockContent_HideAndSeek = 8;
+}

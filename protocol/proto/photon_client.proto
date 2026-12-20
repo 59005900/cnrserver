@@ -1,0 +1,270 @@
+// Reconstructed from the FileDescriptorProto embedded in Cops N Robbers 8.2.0.
+syntax = "proto3";
+
+package riovox.protocol.photon.client;
+
+import "common_enum.proto";
+import "common_client.proto";
+
+message WeaponSyncData {
+  .riovox.protocol.common.client.UGCWeaponFile file = 1;
+  int32 requestPlayerId = 2;
+  int32 ownerId = 3;
+  int32 weaponIndex = 4;
+  bool isRequest = 5;
+}
+
+message PhotonWeaponSyncData {
+  message WeaponSyncItem {
+    uint32 id = 1;
+    int32 level = 2;
+    bool isSystem = 3;
+    .riovox.protocol.common.client.WeaponProperty property = 4;
+    string md5 = 5;
+  }
+  repeated PhotonWeaponSyncData.WeaponSyncItem items = 1;
+}
+
+message PhotonArmorSyncData {
+  bytes model = 1;
+  ArmorSyncData data = 2;
+}
+
+message PhotonSkinSyncData {
+  uint32 id = 1;
+  bool isSystem = 2;
+  bytes data = 3;
+}
+
+message ArmorSyncData {
+  repeated .riovox.protocol.common.client.ArmorPropertyItem properties = 1;
+  .riovox.protocol.common.client.EquippedMap equippeds = 2;
+  map<uint32, uint32> customEffectIds = 3;
+  map<int32, bool> armorHides = 4;
+}
+
+message SurvivalSceneProps {
+  map<int32, SurvivalGoodPkg> props = 1;
+}
+
+message SurvivalGoodPkg {
+  enum GoodType {
+    Single = 0;
+    AirDrop = 1;
+    DeathDrop = 2;
+  }
+  SurvivalGoodPkg.GoodType type = 1;
+  map<int32, SurvivalGood> goods = 2;
+  .riovox.protocol.common.client.Vector3f postion = 3;
+}
+
+message SurvivalGood {
+  uint32 id = 1;
+  uint32 num = 2;
+  repeated SurvivalGood attachGoods = 3;
+}
+
+message AllSurvivalItems {
+  map<uint32, SurvivalItem> items = 1;
+}
+
+message SurvivalItem {
+  enum ItemType {
+    Empty = 0;
+    Weapon = 1;
+    Armor = 2;
+    Drug = 3;
+    Ammunition = 4;
+    Bag = 5;
+  }
+  uint32 id = 1;
+  SurvivalItem.ItemType itemType = 2;
+  uint32 itemId = 3;
+  float weight = 4;
+}
+
+message AllSurvivalDrugs {
+  map<uint32, SurvivalDrug> items = 1;
+}
+
+message SurvivalDrug {
+  enum RecoveryType {
+    Empty = 0;
+    HP = 1;
+    Energy = 2;
+  }
+  uint32 id = 1;
+  string name = 2;
+  string nameDisplay = 3;
+  SurvivalDrug.RecoveryType recoveryType = 4;
+  float recoveryBeginNum = 5;
+  float recoveryLastNum = 6;
+  float recoveryLastTime = 7;
+  float useTime = 8;
+}
+
+message AllSurvivalAmmunitions {
+  map<uint32, SurvivalAmmunition> items = 1;
+}
+
+message SurvivalAmmunition {
+  uint32 id = 1;
+  string name = 2;
+  string nameDisplay = 3;
+  .riovox.protocol.common.enum.WeaponType weaponType = 4;
+}
+
+message AllSurvivalBags {
+  map<uint32, SurvivalBag> items = 1;
+}
+
+message SurvivalBag {
+  uint32 id = 1;
+  string name = 2;
+  string nameDisplay = 3;
+  float weight = 4;
+}
+
+message BattleKillRecord {
+  message DamageSource {
+    uint64 sourceId = 1;
+    int32 damage = 2;
+    bool isAssist = 3;
+  }
+  uint64 killerId = 1;
+  uint64 KilledId = 2;
+  bool isHeadShot = 3;
+  repeated BattleKillRecord.DamageSource damages = 4;
+}
+
+message BattlePlayerRecord {
+  enum PlayerState {
+    Normal = 0;
+    Escape = 1;
+  }
+  uint32 kill = 1;
+  uint32 death = 2;
+  uint32 assist = 3;
+  uint32 damage = 4;
+  uint32 hurt = 5;
+  uint32 headShot = 6;
+  int32 team = 7;
+  uint32 comboKill = 8;
+  BattlePlayerRecord.PlayerState state = 9;
+  uint32 time = 10;
+}
+
+message BattlePlayerReward {
+  .riovox.protocol.common.enum.GameRatingTag rating = 1;
+  int32 ratingScore = 2;
+  int32 coins = 3;
+  int32 exp = 4;
+  uint32 rank = 5;
+  int32 score = 6;
+  uint32 oldRank = 7;
+  int32 oldScore = 8;
+  int32 scoreChanged = 9;
+}
+
+message PhotonBattleResult {
+  message PlayerStatistics {
+    BattlePlayerRecord record = 1;
+    BattlePlayerReward reward = 2;
+    .riovox.protocol.common.client.AvatarInfo info = 3;
+  }
+  map<uint64, PhotonBattleResult.PlayerStatistics> playerStatistics = 1;
+  uint32 lastTime = 2;
+  map<int32, int32> scores = 4;
+  map<int32, int32> normalWinScores = 5;
+  uint32 seasonIndex = 6;
+}
+
+message MatchBattlePlayerMap {
+  map<uint64, int32> players = 1;
+}
+
+message AllCustomModeItems {
+  map<uint32, CustomModeItem> items = 1;
+}
+
+message CustomModeItem {
+  enum ItemType {
+    Empty = 0;
+    Weapon = 1;
+    Armor = 2;
+    Drug = 3;
+  }
+  uint32 id = 1;
+  CustomModeItem.ItemType itemType = 2;
+  uint32 itemId = 3;
+}
+
+message AllCustomModeDrugs {
+  map<uint32, CustomModeDrug> items = 1;
+}
+
+message CustomModeDrug {
+  enum RecoveryType {
+    Empty = 0;
+    HP = 1;
+    Ammunition = 2;
+    Speed = 3;
+    Power = 4;
+    Stealth = 5;
+    Invincible = 6;
+    Weightless = 7;
+    Energy = 8;
+  }
+  uint32 id = 1;
+  string name = 2;
+  string nameDisplay = 3;
+  CustomModeDrug.RecoveryType recoveryType = 4;
+  float recoveryBeginNum = 5;
+  float recoveryLastNum = 6;
+  float recoveryLastTime = 7;
+  float useTime = 8;
+  string detail = 9;
+}
+
+message CustomModeBagItem {
+  message InternalItem {
+    uint32 itemId = 1;
+  }
+  message ExternalItem {
+    enum ExternalType {
+      None = 0;
+      Weapon = 1;
+      Armor = 2;
+    }
+    CustomModeBagItem.ExternalItem.ExternalType type = 1;
+    bool isSystem = 2;
+    uint32 itemId = 3;
+  }
+  oneof Type {
+    CustomModeBagItem.InternalItem internal = 1;
+    CustomModeBagItem.ExternalItem external = 2;
+  }
+  uint32 num = 3;
+  int32 extra1 = 4;
+  int32 extra2 = 5;
+}
+
+message CustomModePlayerBag {
+  map<int32, CustomModeBagItem> items = 1;
+  repeated int32 shortcut = 2;
+  repeated int32 equipped = 3;
+}
+
+message CustomModePlayerDrugBuff {
+  message BuffInfo {
+    uint32 drugId = 1;
+    uint32 expire = 2;
+    uint32 lastNum = 3;
+  }
+  map<uint32, CustomModePlayerDrugBuff.BuffInfo> buff = 1;
+}
+
+message PhotonPlayerJoinData {
+  repeated CustomModeBagItem weapons = 1;
+  map<int32, CustomModeBagItem> armors = 2;
+}

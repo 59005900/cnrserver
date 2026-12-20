@@ -1,0 +1,7 @@
+// Reconstructed from the FileDescriptorProto embedded in Cops N Robbers 8.2.0.
+syntax = "proto3";
+
+message TheMsg {
+  string name = 1;
+  int32 num = 2;
+}

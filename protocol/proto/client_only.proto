@@ -1,0 +1,60 @@
+// Reconstructed from the FileDescriptorProto embedded in Cops N Robbers 8.2.0.
+syntax = "proto3";
+
+package riovox.protocol.client;
+
+import "common_enum.proto";
+import "social_client.proto";
+
+message AvatarState {
+  .riovox.protocol.common.enum.GameMode gameMode = 1;
+  int32 photonRegion = 2;
+  string photonVersion = 3;
+  string roomName = 4;
+  bool isIgnoreInvite = 5;
+}
+
+message WeaponShootClipInfo {
+  uint32 id = 1;
+  string noteName = 2;
+  .riovox.protocol.common.enum.WeaponType weaponType = 3;
+  string name = 4;
+  string nameDisplay = 5;
+  string subNameDisplay = 6;
+}
+
+message AllWeaponShootClips {
+  map<uint32, WeaponShootClipInfo> allClips = 1;
+}
+
+message UserLocalCache {
+  repeated uint64 recentlyPlayerIds = 1;
+  repeated uint64 recentlyChatFriendIds = 2;
+  map<uint64, ChatMessageSet> friendChatSets = 3;
+}
+
+message ChatMessageSet {
+  repeated .riovox.protocol.social.client.FriendMessage msgs = 1;
+}
+
+message OnlineCustomMsg {
+  message InviteGameMsg {
+    string fromName = 1;
+    bool isCustomMap = 2;
+    string map = 3;
+    .riovox.protocol.common.enum.GameMode gameMode = 4;
+    string roomName = 5;
+    int32 photonRegion = 6;
+    bool isMatch = 7;
+    int32 difficult = 8;
+    int32 avatarLvLimit = 9;
+    int32 difficultLimit = 10;
+    .riovox.protocol.common.enum.GradeType weaponGradeLimit = 11;
+  }
+  message RefuseInviteMsg {
+  }
+  oneof Type {
+    OnlineCustomMsg.InviteGameMsg inviteGameMsg = 1;
+    OnlineCustomMsg.RefuseInviteMsg refuseInviteMsg = 2;
+  }
+}

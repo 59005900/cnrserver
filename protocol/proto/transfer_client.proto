@@ -1,0 +1,125 @@
+// Reconstructed from the FileDescriptorProto embedded in Cops N Robbers 8.2.0.
+syntax = "proto3";
+
+package riovox.protocol.transfer.client;
+
+import "common_enum.proto";
+import "common_client.proto";
+
+enum TransferResult {
+  SUCCESS = 0;
+  SERVER_ERROR = 1;
+  DATA_INVALID = 2;
+  ACCOUNT_INVALID = 3;
+}
+
+message WebRequest {
+  SubRequest request = 1;
+}
+
+message WebResponse {
+  enum ErrorCode {
+    SUCCESS = 0;
+    NETWORK_ERROR = 1;
+    PARAMETER_ERROR = 2;
+    SERVER_ERROR = 3;
+  }
+  WebResponse.ErrorCode errorCode = 1;
+  SubResponse response = 2;
+}
+
+message SubRequest {
+  oneof Request {
+    BeginTransferRequest beginTransfer = 1;
+    TransferFileRequest transferFile = 2;
+    EndTransferRequest endTransfer = 3;
+  }
+}
+
+message SubResponse {
+  oneof Response {
+    BeginTransferResponse beginTransfer = 1;
+    TransferFileResponse transferFile = 2;
+    EndTransferResponse endTransfer = 3;
+  }
+}
+
+message BeginTransferRequest {
+  string deviceId = 1;
+  .riovox.protocol.common.enum.IdentityProvider idp = 2;
+  string accountName = 3;
+  string password = 4;
+  uint32 countryCode = 5;
+  string name = 6;
+  int32 level = 7;
+  int32 iconId = 8;
+  string icon = 9;
+  int32 coins = 10;
+  int32 gems = 11;
+  int32 giftBoxes = 12;
+  int32 guildCoin = 13;
+  int32 exp = 14;
+  int32 rookieTaskStep = 15;
+  .riovox.protocol.common.client.AvatarData avatarData = 16;
+  string awsCognitoId = 17;
+}
+
+message BeginTransferResponse {
+  enum ErrorCode {
+    SUCCESS = 0;
+    HAS_INITED = 1;
+    DATA_INVALID = 2;
+    ACCOUNT_INVALID = 3;
+  }
+  BeginTransferResponse.ErrorCode errorCode = 1;
+  string token = 2;
+  .riovox.protocol.common.enum.UserFileType type = 3;
+  uint32 fileIndex = 4;
+}
+
+message UserTransferInfo {
+  uint64 userId = 1;
+  string secret = 2;
+  .riovox.protocol.common.enum.IdentityProvider idp = 3;
+  string accountName = 4;
+  string password = 5;
+  string awsCognitoId = 6;
+}
+
+message UserFileEntity {
+  .riovox.protocol.common.enum.UserFileType type = 1;
+  uint32 fileIndex = 2;
+  bool isDownloaded = 3;
+  uint64 shareId = 4;
+  uint32 shareVersion = 5;
+  bytes fileData = 6;
+  string fileMd5 = 7;
+}
+
+message TransferFileRequest {
+  string token = 1;
+  repeated UserFileEntity entities = 2;
+}
+
+message TransferFileResponse {
+  enum ErrorCode {
+    SUCCESS = 0;
+    INVALID_TOKEN = 1;
+  }
+  TransferFileResponse.ErrorCode errorCode = 1;
+}
+
+message EndTransferRequest {
+  string token = 1;
+}
+
+message EndTransferResponse {
+  enum ErrorCode {
+    SUCCESS = 0;
+    INVALID_TOKEN = 1;
+  }
+  EndTransferResponse.ErrorCode errorCode = 1;
+  .riovox.protocol.common.enum.IdentityProvider idp = 2;
+  string accountName = 3;
+  string password = 4;
+}

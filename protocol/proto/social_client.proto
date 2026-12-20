@@ -1,0 +1,608 @@
+// Reconstructed from the FileDescriptorProto embedded in Cops N Robbers 8.2.0.
+syntax = "proto3";
+
+package riovox.protocol.social.client;
+
+import "common_enum.proto";
+import "common_client.proto";
+import "photon_client.proto";
+
+message FriendReqInfo {
+  uint64 id = 1;
+  .riovox.protocol.common.client.AvatarInfo avatarInfo = 2;
+  string reqInfo = 3;
+  uint64 createTime = 4;
+}
+
+message FriendMessage {
+  uint64 id = 1;
+  uint64 fromId = 2;
+  uint64 toId = 3;
+  string message = 4;
+  uint64 createTime = 5;
+  bool isRead = 6;
+}
+
+message GuildReqInfo {
+  uint64 id = 1;
+  .riovox.protocol.common.client.AvatarInfo avatarInfo = 2;
+  string reqInfo = 3;
+  uint64 createTime = 4;
+}
+
+message GuildLog {
+  uint64 id = 1;
+  .riovox.protocol.common.enum.GuildLogType type = 2;
+  string targetName = 3;
+  int32 extraInfo = 4;
+  uint64 createTime = 5;
+  string operatorName = 6;
+}
+
+message GuildImpeachInfo {
+  uint64 id = 1;
+  uint64 guildId = 2;
+  uint64 beginTime = 3;
+  uint64 endTime = 4;
+  uint64 expireTime = 5;
+  uint64 captainId = 6;
+  uint64 initiatorId = 7;
+  GuildImpeacgExtraInfo extraInfo = 8;
+  repeated GuildImpeachVoteInfo votes = 9;
+}
+
+message GuildImpeacgExtraInfo {
+  repeated uint64 memberIds = 1;
+}
+
+message GuildImpeachVoteInfo {
+  uint64 id = 1;
+  uint64 voterId = 2;
+  bool isSupport = 3;
+}
+
+message GuildMemberInfo {
+  .riovox.protocol.common.client.AvatarShareData shareData = 1;
+  .riovox.protocol.common.enum.GuildMemberType type = 2;
+  int32 activity = 3;
+  int32 recentlyActivity = 4;
+}
+
+message FriendSubRequest {
+  oneof Request {
+    GetFriendListRequest getFriendList = 1;
+    GetFriendReqListRequest getFriendReqList = 2;
+    AddFriendReqRequest addFriendReq = 3;
+    AgreeFriendReqRequest agreeFriendReq = 4;
+    RemoveFriendReqRequest removeFriendReq = 5;
+    DeleteFriendRequest deleteFriend = 6;
+    GetFriendRecommendListRequest getFriendRecommendList = 7;
+    GetFriendUnReadMessageCountRequest getUnReadMsgCount = 8;
+    GetFriendMessagesRequest getMsgs = 9;
+    SetFriendMessageReadedRequest setMsgReaded = 10;
+    GetFriendReqCountRequest getFriendReqCount = 11;
+  }
+}
+
+message FriendSubResponse {
+  oneof Response {
+    GetFriendListResponse getFriendList = 1;
+    GetFriendReqListResponse getFriendReqList = 2;
+    AddFriendReqResponse addFriendReq = 3;
+    AgreeFriendReqResponse agreeFriendReq = 4;
+    RemoveFriendReqResponse removeFriendReq = 5;
+    DeleteFriendResponse deleteFriend = 6;
+    GetFriendRecommendListResponse getFriendRecommendList = 7;
+    GetFriendUnReadMessageCountResponse getUnReadMsgCount = 8;
+    GetFriendMessagesResponse getMsgs = 9;
+    SetFriendMessageReadedResponse setMsgReaded = 10;
+    GetFriendReqCountResponse getFriendReqCount = 11;
+  }
+}
+
+message AvatarSubRequest {
+  oneof Request {
+    GetAvatarsShareDataRequest getAvatarsShareData = 1;
+    GetAvatarsStateRequest getAvatarsState = 2;
+  }
+}
+
+message AvatarSubResponse {
+  oneof Response {
+    GetAvatarsShareDataResponse getAvatarsShareData = 1;
+    GetAvatarsStateResponse getAvatarsState = 2;
+  }
+}
+
+message PublicSubRequest {
+  oneof Request {
+    GetAvatarsShareDataRequest getAvatarsShareData = 1;
+    GetAvatarsStateRequest getAvatarsState = 2;
+    GetGuildInfosRequest getGuildInfos = 3;
+    GetGuildRankListRequest getGuildRankList = 4;
+    GetBattleResultRequest getBattleResult = 5;
+    GetAvatarsBattleLevelRequest getAvatarsBattleLevel = 6;
+    GetBattleLevelRankListRequest getBattleLevelRankList = 7;
+    GetAvatarBattleRankRequest getAvatarBattleRank = 8;
+    GetAvatarsAllDataRequest getAvatarsAllData = 9;
+    GetAvatarLastCompetitionListRequest getAvatarLastCompetitionList = 10;
+    GetAbyssRankListRequest getAbyssRankList = 11;
+    GetAvatarAbyssRankRequest getAvatarAbyssRank = 12;
+    GetAvatarLevelRankListRequest getAvatarLevelRankList = 13;
+    GetAvatarLevelRankRequest getAvatarLevelRank = 14;
+  }
+}
+
+message PublicSubResponse {
+  oneof Response {
+    GetAvatarsShareDataResponse getAvatarsShareData = 1;
+    GetAvatarsStateResponse getAvatarsState = 2;
+    GetGuildInfosResponse getGuildInfos = 3;
+    GetGuildRankListResponse getGuildRankList = 4;
+    GetBattleResultResponse getBattleResult = 5;
+    GetAvatarsBattleLevelResponse getAvatarsBattleLevel = 6;
+    GetBattleLevelRankListResponse getBattleLevelRankList = 7;
+    GetAvatarBattleRankResponse getAvatarBattleRank = 8;
+    GetAvatarsAllDataResponse getAvatarsAllData = 9;
+    GetAvatarLastCompetitionListResponse getAvatarLastCompetitionList = 10;
+    GetAbyssRankListResponse getAbyssRankList = 11;
+    GetAvatarAbyssRankResponse getAvatarAbyssRank = 12;
+    GetAvatarLevelRankListResponse getAvatarLevelRankList = 13;
+    GetAvatarLevelRankResponse getAvatarLevelRank = 14;
+  }
+}
+
+message GuildSubRequest {
+  oneof Request {
+    GetGuildReqListRequest getGuildReqList = 1;
+    AddGuildReqRequest addGuildReq = 2;
+    AgreeGuildReqRequest agreeGuildReq = 3;
+    RemoveGuildReqRequest removeGuildReq = 4;
+    SetGuildJoinLimitRequest setGuildJoinLimit = 5;
+    GetGuildLogListRequest getGuildLogList = 6;
+    GetGuildRecommendListRequest getGuildRecommendList = 7;
+    GetGuildJoinLimitRequest getGuildJoinLimit = 8;
+    InitiateGuildImpeachRequest initiateGuildImpeach = 9;
+    GetGuildImpeachInfoRequest getGuildImpeachInfo = 10;
+    VoteGuildImpeachRequest voteGuildImpeach = 11;
+    GetGuildMembersInfoRequest getGuildMembersInfo = 12;
+  }
+}
+
+message GuildSubResponse {
+  oneof Response {
+    GetGuildReqListResponse getGuildReqList = 1;
+    AddGuildReqResponse addGuildReq = 2;
+    AgreeGuildReqResponse agreeGuildReq = 3;
+    RemoveGuildReqResponse removeGuildReq = 4;
+    SetGuildJoinLimitResponse setGuildJoinLimit = 5;
+    GetGuildLogListResponse getGuildLogList = 6;
+    GetGuildRecommendListResponse getGuildRecommendList = 7;
+    GetGuildJoinLimitResponse getGuildJoinLimit = 8;
+    InitiateGuildImpeachResponse initiateGuildImpeach = 9;
+    GetGuildImpeachInfoResponse getGuildImpeachInfo = 10;
+    VoteGuildImpeachResponse voteGuildImpeach = 11;
+    GetGuildMembersInfoResponse getGuildMembersInfo = 12;
+  }
+}
+
+message GetFriendListRequest {
+}
+
+message GetFriendListResponse {
+  repeated .riovox.protocol.common.client.AvatarShareData avatars = 1;
+}
+
+message GetFriendReqListRequest {
+  .riovox.protocol.common.enum.FriendReqType type = 1;
+  uint64 beginId = 2;
+  int32 count = 3;
+}
+
+message GetFriendReqListResponse {
+  repeated FriendReqInfo reqs = 1;
+  uint64 nextId = 2;
+}
+
+message AddFriendReqRequest {
+  uint64 toId = 1;
+  string reqInfo = 2;
+}
+
+message AddFriendReqResponse {
+  enum ErrorCode {
+    Empty = 0;
+    Success = 1;
+    Invaild = 2;
+    FriendFull = 3;
+  }
+  AddFriendReqResponse.ErrorCode code = 1;
+}
+
+message AgreeFriendReqRequest {
+  uint64 fromId = 1;
+}
+
+message AgreeFriendReqResponse {
+  enum ErrorCode {
+    Empty = 0;
+    Success = 1;
+    Expire = 2;
+    Invaild = 3;
+    TargetFriendFull = 4;
+    SelfFriendFull = 5;
+    AlreadyFriend = 6;
+  }
+  AgreeFriendReqResponse.ErrorCode code = 1;
+  uint64 fromId = 2;
+}
+
+message DeleteFriendRequest {
+  uint64 friendId = 1;
+}
+
+message DeleteFriendResponse {
+  enum ErrorCode {
+    Empty = 0;
+    Success = 1;
+    Invaild = 2;
+    FriendNotExist = 3;
+  }
+  DeleteFriendResponse.ErrorCode code = 1;
+  uint64 friendId = 2;
+}
+
+message RemoveFriendReqRequest {
+  .riovox.protocol.common.enum.FriendReqType reqType = 1;
+  uint64 avatarId = 2;
+}
+
+message RemoveFriendReqResponse {
+  enum ErrorCode {
+    Empty = 0;
+    Success = 1;
+    Expire = 2;
+    Invaild = 3;
+  }
+  RemoveFriendReqResponse.ErrorCode code = 1;
+  uint64 avatarId = 2;
+}
+
+message GetFriendRecommendListRequest {
+  int32 count = 1;
+}
+
+message GetFriendRecommendListResponse {
+  repeated .riovox.protocol.common.client.AvatarShareData avatars = 1;
+}
+
+message GetFriendUnReadMessageCountRequest {
+}
+
+message GetFriendUnReadMessageCountResponse {
+  map<uint64, int32> unReadCount = 1;
+}
+
+message GetFriendMessagesRequest {
+  uint64 avatarId = 1;
+  uint64 beginId = 2;
+  int32 count = 3;
+}
+
+message GetFriendMessagesResponse {
+  repeated FriendMessage msgs = 1;
+  uint64 nextId = 2;
+}
+
+message SetFriendMessageReadedRequest {
+  uint64 avatarId = 1;
+  uint64 readedMaxMsgId = 2;
+}
+
+message GetFriendReqCountRequest {
+}
+
+message GetFriendReqCountResponse {
+  int32 count = 1;
+}
+
+message SetFriendMessageReadedResponse {
+}
+
+message GetAvatarsShareDataRequest {
+  repeated uint64 avatarIds = 1;
+  bool needState = 2;
+}
+
+message GetAvatarsShareDataResponse {
+  repeated .riovox.protocol.common.client.AvatarShareData avatars = 1;
+}
+
+message GetAvatarsStateRequest {
+  repeated uint64 avatarIds = 1;
+}
+
+message GetAvatarsStateResponse {
+  map<uint64, .riovox.protocol.common.client.AvatarState> states = 1;
+}
+
+message GetGuildReqListRequest {
+  uint64 beginId = 1;
+  int32 count = 2;
+}
+
+message GetGuildReqListResponse {
+  repeated GuildReqInfo reqs = 1;
+  uint64 nextId = 2;
+}
+
+message AddGuildReqRequest {
+  uint64 guildId = 1;
+  string reqInfo = 2;
+}
+
+message AddGuildReqResponse {
+  enum ErrorCode {
+    Empty = 0;
+    Success = 1;
+    Invaild = 2;
+    GuildLimit = 3;
+    InGuild = 4;
+    Punishment = 5;
+    GuildFull = 6;
+    GuildReqFull = 7;
+  }
+  AddGuildReqResponse.ErrorCode code = 1;
+}
+
+message AgreeGuildReqRequest {
+  uint64 avatarId = 1;
+}
+
+message AgreeGuildReqResponse {
+  enum ErrorCode {
+    Empty = 0;
+    Success = 1;
+    Invaild = 2;
+    Expire = 3;
+    InGuild = 4;
+    Punishment = 5;
+    NoPermissions = 6;
+    GuildFull = 7;
+  }
+  AgreeGuildReqResponse.ErrorCode code = 1;
+}
+
+message RemoveGuildReqRequest {
+  uint64 avatarId = 1;
+}
+
+message RemoveGuildReqResponse {
+  enum ErrorCode {
+    Empty = 0;
+    Success = 1;
+    Invaild = 2;
+    NoPermissions = 3;
+  }
+  RemoveGuildReqResponse.ErrorCode code = 1;
+  uint64 avatarId = 2;
+}
+
+message SetGuildJoinLimitRequest {
+  int32 joinLvLimit = 1;
+  bool autoJoinEnable = 2;
+  int32 autoJoinLvLimit = 3;
+}
+
+message SetGuildJoinLimitResponse {
+  enum ErrorCode {
+    Empty = 0;
+    Success = 1;
+    Invild = 2;
+    NoPermissions = 3;
+  }
+  SetGuildJoinLimitResponse.ErrorCode code = 1;
+}
+
+message GetGuildLogListRequest {
+  uint64 beginId = 1;
+  int32 count = 2;
+}
+
+message GetGuildLogListResponse {
+  repeated GuildLog logs = 1;
+  uint64 nextId = 2;
+}
+
+message GetGuildInfosRequest {
+  repeated uint64 guildIds = 1;
+  repeated string guildNames = 2;
+}
+
+message GetGuildInfosResponse {
+  repeated .riovox.protocol.common.client.GuildData guilds = 1;
+}
+
+message GetGuildRecommendListRequest {
+  int32 count = 1;
+}
+
+message GetGuildRecommendListResponse {
+  repeated .riovox.protocol.common.client.GuildData guilds = 1;
+}
+
+message GetGuildRankListRequest {
+  int32 beginRank = 1;
+  int32 count = 2;
+  uint64 extarId = 3;
+}
+
+message GetGuildRankListResponse {
+  repeated .riovox.protocol.common.client.GuildData guilds = 1;
+  int64 extraRank = 2;
+}
+
+message GetBattleResultRequest {
+  uint64 battleId = 1;
+}
+
+message GetBattleResultResponse {
+  uint64 battleId = 1;
+  uint32 seasonIndex = 2;
+  uint64 createTime = 3;
+  .riovox.protocol.photon.client.PhotonBattleResult result = 4;
+}
+
+message GetAvatarsBattleLevelRequest {
+  repeated uint64 avatarIds = 1;
+  uint32 seasonIndex = 2;
+}
+
+message GetAvatarsBattleLevelResponse {
+  map<uint64, .riovox.protocol.common.client.BattleLevel> avatarsBattleLevel = 1;
+  uint32 seasonIndex = 2;
+}
+
+message GetBattleLevelRankListRequest {
+  uint32 seasonIndex = 1;
+  uint32 beginIndex = 2;
+  int32 count = 3;
+  uint64 extraId = 4;
+}
+
+message GetBattleLevelRankListResponse {
+  repeated .riovox.protocol.common.client.AvatarBattleLevelInfo rankInfos = 1;
+  uint32 seasonIndex = 2;
+  uint64 nextRefreshTime = 3;
+  uint32 nextIndex = 4;
+  uint32 extraRank = 5;
+}
+
+message GetAvatarBattleRankRequest {
+  uint32 seasonIndex = 1;
+  repeated uint64 avatarIds = 2;
+}
+
+message GetAvatarBattleRankResponse {
+  repeated .riovox.protocol.common.client.AvatarBattleLevelInfo rankInfos = 1;
+  uint32 seasonIndex = 2;
+}
+
+message GetAvatarsAllDataRequest {
+  repeated uint64 avatarIds = 1;
+  uint32 seasonIndex = 2;
+}
+
+message GetAvatarsAllDataResponse {
+  map<uint64, .riovox.protocol.common.client.AvatarAllData> avatars = 1;
+  uint32 seasonIndex = 2;
+}
+
+message GetAvatarLastCompetitionListRequest {
+  uint64 avatarId = 1;
+  .riovox.protocol.common.enum.GameMode mode = 2;
+  uint32 count = 3;
+}
+
+message GetAvatarLastCompetitionListResponse {
+  repeated .riovox.protocol.common.client.CompetitionRecord records = 1;
+}
+
+message GetAbyssRankListRequest {
+  uint32 beginIndex = 1;
+  int32 count = 2;
+  uint64 extraId = 3;
+}
+
+message GetAbyssRankListResponse {
+  repeated .riovox.protocol.common.client.AvatarAbyssInfo rankInfos = 1;
+  uint64 nextRefreshTime = 2;
+  uint32 nextIndex = 3;
+  uint32 extraRank = 4;
+}
+
+message GetAvatarAbyssRankRequest {
+  repeated uint64 avatarIds = 1;
+}
+
+message GetAvatarAbyssRankResponse {
+  repeated .riovox.protocol.common.client.AvatarAbyssInfo rankInfos = 1;
+}
+
+message GetAvatarLevelRankListRequest {
+  uint32 beginIndex = 1;
+  int32 count = 2;
+  uint64 extraId = 3;
+}
+
+message GetAvatarLevelRankListResponse {
+  repeated .riovox.protocol.common.client.AvatarGuildInfo rankInfos = 1;
+  uint64 nextRefreshTime = 2;
+  uint32 nextIndex = 3;
+  uint32 extraRank = 4;
+}
+
+message GetAvatarLevelRankRequest {
+  repeated uint64 avatarIds = 1;
+}
+
+message GetAvatarLevelRankResponse {
+  repeated .riovox.protocol.common.client.AvatarGuildInfo rankInfos = 1;
+}
+
+message GetGuildJoinLimitRequest {
+}
+
+message GetGuildJoinLimitResponse {
+  int32 joinLvLimit = 1;
+  bool autoJoinEnable = 2;
+  int32 autoJoinLvLimit = 3;
+}
+
+message InitiateGuildImpeachRequest {
+}
+
+message InitiateGuildImpeachResponse {
+  enum ErrorCode {
+    Empty = 0;
+    Success = 1;
+    Invaild = 2;
+    CoolDown = 3;
+    NoPermissions = 4;
+    NotSatisfied = 5;
+  }
+  InitiateGuildImpeachResponse.ErrorCode code = 1;
+}
+
+message GetGuildImpeachInfoRequest {
+  uint64 impeachId = 1;
+}
+
+message GetGuildImpeachInfoResponse {
+  GuildImpeachInfo info = 1;
+}
+
+message VoteGuildImpeachRequest {
+  uint64 impeachId = 1;
+  bool isSupport = 2;
+}
+
+message VoteGuildImpeachResponse {
+  enum ErrorCode {
+    Empty = 0;
+    Success = 1;
+    Invaild = 2;
+    Unique = 3;
+    NoPermissions = 4;
+    Expire = 5;
+  }
+  VoteGuildImpeachResponse.ErrorCode code = 1;
+}
+
+message GetGuildMembersInfoRequest {
+  repeated uint64 memberIds = 1;
+}
+
+message GetGuildMembersInfoResponse {
+  repeated GuildMemberInfo members = 1;
+}

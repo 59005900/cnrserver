@@ -1,0 +1,12 @@
+// Reconstructed from the FileDescriptorProto embedded in Cops N Robbers 8.2.0.
+syntax = "proto3";
+
+package client.data;
+
+message UnHandleFile {
+  map<int32, UInt32List> unHandleFiles = 1;
+}
+
+message UInt32List {
+  repeated uint32 values = 1;
+}

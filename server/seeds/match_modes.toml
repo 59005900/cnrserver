@@ -1,0 +1,58 @@
+[single]
+blood_pak_coins = 100
+bullet_pak_coins = 100
+respawn_gems = 5
+respawn_limit = 5
+daily_point_limit = 1000
+exp_to_avatar = true
+coins_per_point = 1
+giftbox = [{type=1, num=500}]
+
+[slots]
+items = [{type=1, num=100}, {type=1, num=200}, {type=2, num=1}, {type=28, num=1}]
+
+[abyss]
+time_limit = 600.0
+countdown_seconds = 3.0
+first_wave_seconds = 5.0
+next_round_seconds = 8.0
+result_delay = 2.0
+tick_seconds = 0.2
+time_sync_seconds = 1.0
+corpse_seconds = 2.0
+spawn_interval = 0.6
+all_dead_seconds = 25.0
+final_respawn_seconds = 15.0
+max_alive = 14
+rounds = 3
+rounds_per_10_floors = 1
+wave_size = 6
+wave_size_per_floor = 0.3
+wave_size_per_player = 3
+types = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+types_unlocked_start = 6
+types_per_floor = 0.5
+attribute_chance = 0.15
+attributes = [1,2,3,5]
+supplies_per_round = 2
+drop_chance = 0.12
+supply_num = 1
+kill_score = 10
+monster = {hp=300, attack=6, attack_freq=0.8, speed=3.5, armor=0, attack_distance=2.2}
+growth = {hp=0.12, attack=0.08, speed=0.01, armor=0.5}
+guard = {hp_scale=6.0, attack_scale=2.0, size=2, type=19}
+player = {hp=100.0, lives=3}
+
+[survival]
+center = [512.0, 512.0]
+radius = 300.0
+gather_seconds = 12.0
+countdown_seconds = 10.0
+fly_seconds = 60.0
+wait_seconds = 25.0
+shrink_seconds = 20.0
+final_seconds = 30.0
+tick_seconds = 1.0
+scales = [1.0, 0.6, 0.4, 0.3, 0.2, 0.1, 0.05]
+loot_spacing = 32
+items = [1,2,3,4,5,6,7,8,9,10,11,12,13,101,102,103,104,105,106,201,202,203,301,302,303,304,305,401,402,403]

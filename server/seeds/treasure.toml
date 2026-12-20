@@ -1,0 +1,32 @@
+[wheel]
+rates = { weapon = 2, armor = 6, activity = 25, debris = 10, grade = 15, weapon_effect = 1, armor_inlay_card = 1, gem = 15, coin = 25 }
+layout = ["weapon", "activity", "gem", "weapon", "debris", "grade", "weapon", "coin", "armor", "weapon", "weapon_effect", "armor_inlay_card"]
+weapon_grades = ["C", "B", "A", "S"]
+coins = [100, 150, 200, 250, 300, 400, 500]
+gems = [2, 3, 5, 10]
+grade_stones = [1, 2, 3]
+debris = [5, 10, 15]
+weapon_effects = [1]
+weapon_effect_ids = [225, 206, 203]
+armor_inlay_cards = [1]
+duplicate_weapon_coins = 500
+duplicate_armor_debris = 20
+extra_weapons = ["M4Xmas17", "AK47Xmas17", "Snowball", "M134Xmas17", "G36KXmas17", "AUGXmas17", "CandyPistol",
+                 "CandyHammer", "CandyM17", "SantaGun17", "ChristmasSniper", "GingerbreadBomb", "GingerbreadKnife",
+                 "LuckyElf", "G36KGingerbread", "AUGGingerbread", "DualUZIGingerbread"]
+exclude_weapons = ["RailgunGX6"]
+
+[wheel.fallback]
+weapon = { C = "coin", B = "debris", A = "grade", S = "gem" }
+armor = "debris"
+
+[wheel.activity]
+weights = { trial = 1, discount = 1, double_reward = 1, nickname = 1 }
+duration_seconds = 86400
+discount_multiplier = 0.5
+
+[skin_chest]
+cost_gift_boxes = 3
+rates_1 = { S = 1.0, A = 2.0, B = 5.5, C = 17.0 }
+rates_2 = { S = 1.0, A = 2.0, B = 5.5, C = 17.0 }
+duplicate_debris = { C = 100, B = 200, A = 500, S = 1000 }

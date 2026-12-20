@@ -1,0 +1,27 @@
+enabled = true
+id = 1
+theme = "Easter"
+file_types = [1, 3, 8]
+minimum_level = 4
+finalists = 10
+
+# Unix seconds, or "auto" for the first server start with this contest ID.
+start = "auto"
+
+# Seconds relative to start. Voting includes both endpoints.
+[times]
+valid_time = -777600
+open_time = 0
+first_pick_time = 0
+official_filter_time = 1123199
+second_pick_time = 1382400
+bulletin_time = 1900799
+close_time = 2159999
+
+[prizes]
+vip_days = [90, 60, 30]
+podium_weapon = 132
+finalist_weapon = 133
+commemorative_weapon = 134
+commemorative_limit = 50
+participation_boxes = 1

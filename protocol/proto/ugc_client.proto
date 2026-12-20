@@ -1,0 +1,809 @@
+// Reconstructed from the FileDescriptorProto embedded in Cops N Robbers 8.2.0.
+syntax = "proto3";
+
+package riovox.protocol.ugc.client;
+
+import "common_enum.proto";
+import "common_client.proto";
+
+enum UserFollowType {
+  UserFollow_Unknown = 0;
+  UserFollow_Content = 1;
+  UserFollow_Author = 2;
+}
+
+enum CopyOption {
+  COPY_FILE = 0;
+  COPY_MODEL = 1;
+  COPY_ACTIVATE = 2;
+}
+
+enum PayOption {
+  PAY_UNKNOWN = 0;
+  PAY_COINS = 1;
+  PAY_GEMS = 2;
+  PAY_DEBRIS = 3;
+  PAY_FREES = 4;
+}
+
+enum RankType {
+  Rank_Unknown = 0;
+  Rank_Hot = 1;
+  Rank_Rating = 2;
+  Rank_New = 3;
+  Rank_Election = 4;
+  Rank_Download = 5;
+  Rank_PlayerRecommendation = 6;
+  Rank_OfficialRecommendation = 7;
+  Rank_HistoryReserved = 8;
+}
+
+enum UserRankType {
+  UserRank_Unknown = 0;
+  UserRank_Follow = 1;
+  UserRank_RewardScore = 2;
+}
+
+enum JoinElectionErrorCode {
+  SUCCESS = 0;
+  NOT_EXISTS = 1;
+  NOT_OWNED = 2;
+  NOT_SHARING = 3;
+  NOT_IN_ELECTION = 4;
+  TYPE_NOT_IN_ELECTION = 5;
+  TOO_OLD_FILE = 6;
+  JOIN_WINDOW_CLOSED = 7;
+  ALREADY_IN = 8;
+  TYPE_COUNT_LIMITED = 9;
+}
+
+message LocalUserFile {
+  map<uint32, UserFileData> files = 1;
+}
+
+message LocalUserFollow {
+  map<uint64, UserFollowData> follows = 1;
+}
+
+message WebRequest {
+  string token = 1;
+  SubRequest request = 2;
+}
+
+message WebResponse {
+  enum ErrorCode {
+    SUCCESS = 0;
+    INTERNAL_ERROR = 1;
+    NETWORK_ERROR = 2;
+    PARAMETER_ERROR = 3;
+    SERVER_ERROR = 4;
+    TOKEN_INVALID = 5;
+    SERVICE_INVALID = 6;
+    OPERATION_IGNORED = 7;
+  }
+  WebResponse.ErrorCode errorCode = 1;
+  SubResponse response = 2;
+}
+
+message SubRequest {
+  oneof Request {
+    GetUserFileRequest getUserFile = 1;
+    AddUserFileRequest addUserFile = 2;
+    ModUserFileRequest modUserFile = 3;
+    DelUserFileRequest delUserFile = 4;
+    SuspectUserFileRequest suspectUserFile = 5;
+    GetUserFollowRequest getUserFollow = 6;
+    AddUserFollowRequest addUserFollow = 7;
+    DelUserFollowRequest delUserFollow = 8;
+    AddOrUpdateShareFileRequest addOrUpdateShareFile = 9;
+    CancelShareFileRequest cancelShareFile = 10;
+    CopyShareFileRequest copyShareFile = 11;
+    GetShareFileVersionInfoRequest getShareFileVersionInfo = 12;
+    GetShareFileRequest getShareFile = 13;
+    SearchShareFileRequest searchShareFile = 14;
+    RateShareFileRequest rateShareFile = 15;
+    ViewShareFileRequest viewShareFile = 16;
+    GetShareFileRankRequest getShareFileRank = 17;
+    GetUserFollowRankRequest getUserFollowRank = 18;
+    GetUserInfoByIdsRequest getUserInfoByIds = 19;
+    SearchUserInfoRequest searchUserInfo = 20;
+    GetShadowFileRequest getShadowFile = 21;
+    AddShadowFileRequest addShadowFile = 22;
+    CopyShadowFileRequest copyShadowFile = 23;
+    ComplaintRequest complaint = 24;
+    SetUserIconRequest setUserIcon = 25;
+    SetGuildIconRequest setGuildIcon = 26;
+    ConfessRequest confess = 27;
+    JoinElectionRequest joinElection = 28;
+    QuitElectionRequest quitElection = 29;
+    GetElectionLikesRequest getElectionLikes = 30;
+    LikeElectionItemRequest likeElectionItem = 31;
+    UnlikeElectionItemRequest unlikeElectionItem = 32;
+    BatchDownloadShareFilesRequest batchDownloadShareFiles = 33;
+    MakeSuitRequest makeSuit = 34;
+    DropSuitRequest dropSuit = 35;
+    BuySuitRequest buySuit = 36;
+    GetRewardScoreRequest getRewardScore = 37;
+    TakeRewardRequest takeReward = 38;
+    HintLoginRequest hintLogin = 39;
+    GetFreePrefabsRequest getFreePrefabs = 40;
+    WatchAdsForFreePrefabRequest watchAdsForFreePrefab = 41;
+    GetUserRankRequest getUserRank = 42;
+    GetElectionLikeListRequest getElectionLikeList = 43;
+  }
+}
+
+message SubResponse {
+  oneof Response {
+    GetUserFileResponse getUserFile = 1;
+    AddUserFileResponse addUserFile = 2;
+    ModUserFileResponse modUserFile = 3;
+    DelUserFileResponse delUserFile = 4;
+    SuspectUserFileResponse suspectUserFile = 5;
+    GetUserFollowResponse getUserFollow = 6;
+    AddUserFollowResponse addUserFollow = 7;
+    DelUserFollowResponse delUserFollow = 8;
+    AddOrUpdateShareFileResponse addOrUpdateShareFile = 9;
+    CancelShareFileResponse cancelShareFile = 10;
+    CopyShareFileResponse copyShareFile = 11;
+    GetShareFileVersionInfoResponse getShareFileVersionInfo = 12;
+    GetShareFileResponse getShareFile = 13;
+    SearchShareFileResponse searchShareFile = 14;
+    RateShareFileResponse rateShareFile = 15;
+    ViewShareFileResponse viewShareFile = 16;
+    GetShareFileRankResponse getShareFileRank = 17;
+    GetUserFollowRankResponse getUserFollowRank = 18;
+    GetUserInfoByIdsResponse getUserInfoByIds = 19;
+    SearchUserInfoResponse searchUserInfo = 20;
+    GetShadowFileResponse getShadowFile = 21;
+    AddShadowFileResponse addShadowFile = 22;
+    CopyShadowFileResponse copyShadowFile = 23;
+    ComplaintResponse complaint = 24;
+    SetUserIconResponse setUserIcon = 25;
+    SetGuildIconResponse setGuildIcon = 26;
+    ConfessResponse confess = 27;
+    JoinElectionResponse joinElection = 28;
+    QuitElectionResponse quitElection = 29;
+    GetElectionLikesResponse getElectionLikes = 30;
+    LikeElectionItemResponse likeElectionItem = 31;
+    UnlikeElectionItemResponse unlikeElectionItem = 32;
+    BatchDownloadShareFilesResponse batchDownloadShareFiles = 33;
+    MakeSuitResponse makeSuit = 34;
+    DropSuitResponse dropSuit = 35;
+    BuySuitResponse buySuit = 36;
+    GetRewardScoreResponse getRewardScore = 37;
+    TakeRewardResponse takeReward = 38;
+    HintLoginResponse hintLogin = 39;
+    GetFreePrefabsResponse getFreePrefabs = 40;
+    WatchAdsForFreePrefabResponse watchAdsForFreePrefab = 41;
+    GetUserRankResponse getUserRank = 42;
+    GetElectionLikeListResponse getElectionLikeList = 43;
+  }
+}
+
+message UserFileData {
+  .riovox.protocol.common.enum.UserFileType type = 1;
+  uint32 index = 2;
+  uint64 creatorId = 3;
+  string md5 = 4;
+  int32 createTime = 5;
+  int32 updateTime = 6;
+  bool isDownloaded = 7;
+  uint64 shareId = 8;
+  uint32 shareVersion = 9;
+  bool isShareUpdatable = 10;
+  string description = 11;
+  uint32 electionId = 12;
+  uint64 suitId = 14;
+  string name = 15;
+}
+
+message GetUserFileRequest {
+  bool isFindAll = 1;
+  .riovox.protocol.common.enum.UserFileType type = 2;
+  uint32 fileIndex = 3;
+  int32 count = 4;
+}
+
+message GetUserFileResponse {
+  bool hasMore = 1;
+  repeated UserFileData files = 2;
+}
+
+message AddUserFileRequest {
+  .riovox.protocol.common.enum.UserFileType type = 1;
+  bytes content = 2;
+  bytes initProperty = 3;
+  uint32 index = 4;
+}
+
+message AddUserFileResponse {
+  enum ErrorCode {
+    SUCCESS = 0;
+    AVATAR_OFFLINE = 1;
+    QUANTITY_LIMITED = 2;
+    INVALID_TYPE = 3;
+    RESOURCE_NOT_ENOUGH = 4;
+    INVALID_PROPERTY = 5;
+    INVALID_EXPECTED_INDEX = 6;
+  }
+  AddUserFileResponse.ErrorCode errorCode = 1;
+  UserFileData file = 2;
+  bytes property = 3;
+}
+
+message ModUserFileRequest {
+  .riovox.protocol.common.enum.UserFileType type = 1;
+  uint32 index = 2;
+  bytes content = 3;
+}
+
+message ModUserFileResponse {
+  bool isSuccess = 1;
+  string md5 = 2;
+  int32 updateTime = 3;
+}
+
+message DelUserFileRequest {
+  .riovox.protocol.common.enum.UserFileType type = 1;
+  uint32 index = 2;
+  bytes screenShot = 3;
+}
+
+message DelUserFileResponse {
+  bool isSuccess = 1;
+  bool isSuitDropped = 2;
+}
+
+message SuspectUserFileRequest {
+  .riovox.protocol.common.enum.UserFileType type = 1;
+  uint32 index = 2;
+}
+
+message SuspectUserFileResponse {
+  bool isNotExists = 1;
+}
+
+message UserFollowData {
+  UserFollowType type = 1;
+  uint64 followId = 2;
+  uint32 subType = 3;
+}
+
+message GetUserFollowRequest {
+  bool isFindAll = 1;
+  UserFollowType type = 2;
+  uint64 followId = 3;
+  int32 count = 4;
+}
+
+message GetUserFollowResponse {
+  bool hasMore = 1;
+  repeated UserFollowData follows = 2;
+}
+
+message AddUserFollowRequest {
+  UserFollowType type = 1;
+  uint64 followId = 2;
+}
+
+message AddUserFollowResponse {
+  enum ErrorCode {
+    SUCCESS = 0;
+    NOT_PERMITTED = 1;
+    TARGET_NOT_EXIST = 2;
+  }
+  AddUserFollowResponse.ErrorCode errorCode = 1;
+  UserFollowData follow = 2;
+}
+
+message DelUserFollowRequest {
+  UserFollowType type = 1;
+  uint64 followId = 2;
+}
+
+message DelUserFollowResponse {
+  bool isSuccess = 1;
+}
+
+message AddOrUpdateShareFileRequest {
+  .riovox.protocol.common.enum.UserFileType type = 1;
+  uint32 index = 2;
+  string name = 3;
+  string editVersion = 4;
+  string detail = 5;
+  string versionInfo = 6;
+  bool isShareMould = 7;
+  bytes screenShot = 8;
+}
+
+message AddOrUpdateShareFileResponse {
+  enum ErrorCode {
+    SUCCESS = 0;
+    NOT_PERMITTED = 1;
+    FILE_NOT_EXIST = 2;
+    FILE_INVALID = 3;
+  }
+  AddOrUpdateShareFileResponse.ErrorCode errorCode = 1;
+  uint64 shareId = 2;
+  uint32 versionId = 3;
+}
+
+message CancelShareFileRequest {
+  .riovox.protocol.common.enum.UserFileType type = 1;
+  uint32 index = 2;
+  bytes screenShot = 3;
+}
+
+message CancelShareFileResponse {
+  enum ErrorCode {
+    SUCCESS = 0;
+    FILE_NOT_EXIST = 1;
+    FILE_NOT_SHARING = 2;
+    NOT_PERMITTED = 3;
+  }
+  CancelShareFileResponse.ErrorCode errorCode = 1;
+  bool isSuitDropped = 2;
+}
+
+message CopyShareFileRequest {
+  uint64 shareId = 1;
+  CopyOption copyOption = 2;
+  PayOption payOption = 3;
+}
+
+message CopyShareFileResponse {
+  enum ErrorCode {
+    SUCCESS = 0;
+    TARGET_FILE_INVALID = 1;
+    RESOURCE_NOT_ENOUGH = 2;
+    OPERATION_INVALID = 3;
+    AVATAR_OFFLINE = 4;
+    QUANTITY_LIMITED = 5;
+    INVALID_TYPE = 6;
+  }
+  CopyShareFileResponse.ErrorCode errorCode = 1;
+  UserFileData file = 2;
+  bytes property = 3;
+}
+
+message ShareFileVersionInfoData {
+  uint32 version = 1;
+  string info = 2;
+  int32 createTime = 3;
+}
+
+message GetShareFileVersionInfoRequest {
+  uint64 shareId = 1;
+  bool isIncreasing = 2;
+  uint32 cursorId = 3;
+  int32 count = 4;
+}
+
+message GetShareFileVersionInfoResponse {
+  bool hasMore = 1;
+  repeated ShareFileVersionInfoData versionInfos = 2;
+}
+
+message ShareFileData {
+  uint64 id = 1;
+  UserInfoData creator = 2;
+  int32 createTime = 3;
+  int32 updateTime = 4;
+  string name = 5;
+  .riovox.protocol.common.enum.UserFileType type = 6;
+  int32 subType = 7;
+  bool isShareMould = 8;
+  uint32 version = 9;
+  string editVersion = 10;
+  int32 size = 11;
+  string detail = 12;
+  string previewMd5 = 13;
+  uint32 downloads = 15;
+  uint32 reviews = 16;
+  int32 score = 17;
+  float avgScore = 18;
+  uint32 views = 19;
+  uint32 lastViews = 20;
+  uint32 currentViews = 21;
+  bytes property = 22;
+  bytes config = 23;
+  uint32 electionId = 24;
+  uint32 electionLikeCount = 25;
+  uint64 suitId = 26;
+  uint32 hotScore = 27;
+}
+
+message GetShareFileRequest {
+  repeated uint64 shareIds = 1;
+}
+
+message GetShareFileResponse {
+  repeated ShareFileData files = 1;
+}
+
+message SearchShareFileRequest {
+  .riovox.protocol.common.enum.UserFileType type = 1;
+  int32 subType = 2;
+  string keyword = 3;
+  uint64 userId = 4;
+  uint64 cursorId = 5;
+  int32 count = 6;
+}
+
+message SearchShareFileResponse {
+  uint64 nextCursorId = 1;
+  repeated ShareFileData files = 2;
+}
+
+message RateShareFileRequest {
+  uint64 shareId = 1;
+  int32 score = 2;
+}
+
+message RateShareFileResponse {
+  bool isSuccess = 1;
+}
+
+message ViewShareFileRequest {
+  repeated uint64 shareIds = 1;
+}
+
+message ViewShareFileResponse {
+  bool isSuccess = 1;
+}
+
+message BatchDownloadShareFilesRequest {
+  repeated uint64 shareIds = 1;
+}
+
+message BatchDownloadShareFilesResponse {
+  map<uint64, bytes> files = 1;
+}
+
+message GetShareFileRankRequest {
+  .riovox.protocol.common.enum.UserFileType userfile = 1;
+  RankType rank = 2;
+  int32 subType = 3;
+  int32 cursorId = 4;
+  int32 count = 5;
+  repeated uint64 magicNumbers = 6;
+}
+
+message GetShareFileRankResponse {
+  int32 nextCursorId = 1;
+  repeated ShareFileData files = 2;
+  repeated uint64 nextMagicNumbers = 3;
+}
+
+message UserInfoData {
+  uint32 follows = 7;
+  .riovox.protocol.common.client.AvatarInfo details = 9;
+  map<uint32, uint32> ranks = 10;
+  map<uint32, uint32> scores = 11;
+  uint32 rewardScore = 12;
+}
+
+message GetUserFollowRankRequest {
+  int32 cursorId = 1;
+  int32 count = 2;
+}
+
+message GetUserFollowRankResponse {
+  repeated UserInfoData infos = 1;
+}
+
+message GetUserRankRequest {
+  UserRankType rankType = 1;
+  int32 cursorId = 2;
+  int32 count = 3;
+}
+
+message GetUserRankResponse {
+  repeated UserInfoData infos = 1;
+  int32 nextCursorId = 2;
+}
+
+message GetUserInfoByIdsRequest {
+  repeated uint64 userIds = 1;
+}
+
+message GetUserInfoByIdsResponse {
+  repeated UserInfoData infos = 1;
+}
+
+message SearchUserInfoRequest {
+  string keyword = 1;
+  int32 cursorId = 2;
+  int32 count = 3;
+}
+
+message SearchUserInfoResponse {
+  bool hasMore = 1;
+  repeated UserInfoData infos = 2;
+}
+
+message ShadowFileData {
+  uint64 id = 1;
+  .riovox.protocol.common.enum.UserFileType type = 2;
+  uint64 creatorId = 3;
+  int32 createTime = 4;
+  uint64 ownerId = 5;
+  uint64 shareId = 6;
+  uint32 shareVersion = 7;
+  string previewMd5 = 8;
+  bytes property = 9;
+}
+
+message GetShadowFileRequest {
+  uint64 shadowId = 1;
+}
+
+message GetShadowFileResponse {
+  ShadowFileData file = 1;
+}
+
+message AddShadowFileRequest {
+  .riovox.protocol.common.enum.UserFileType type = 1;
+  uint32 index = 2;
+}
+
+message AddShadowFileResponse {
+  enum ErrorCode {
+    SUCCESS = 0;
+    FILE_NOT_EXIST = 1;
+    FILE_TYPE_LIMITED = 2;
+    FILE_DATA_INVALID = 3;
+  }
+  AddShadowFileResponse.ErrorCode errorCode = 1;
+  uint64 shadowId = 2;
+  bool isDownloadable = 3;
+  string previewMd5 = 4;
+  bytes property = 5;
+  string contentMd5 = 6;
+}
+
+message CopyShadowFileRequest {
+  uint64 shadowId = 1;
+}
+
+message CopyShadowFileResponse {
+  enum ErrorCode {
+    SUCCESS = 0;
+    TARGET_FILE_INVALID = 1;
+    RESOURCE_NOT_ENOUGH = 2;
+    OPERATION_INVALID = 3;
+    AVATAR_OFFLINE = 4;
+    QUANTITY_LIMITED = 5;
+    INVALID_TYPE = 6;
+  }
+  CopyShadowFileResponse.ErrorCode errorCode = 1;
+  UserFileData file = 2;
+  bytes property = 3;
+}
+
+message ComplaintRequest {
+  enum ComplaintType {
+    UNSPECIFIC = 0;
+    VIOLENCE_OR_EROTICISM = 1;
+    IMPROPER_CONTENT = 2;
+    USING_ILLEGAL_TOOLS = 3;
+    USING_ILLEGAL_WEAPON = 4;
+    UNCIVILIZED_SPEECH = 5;
+    UNEXPECTED_STATE = 6;
+    OTHER_REASON = 7;
+  }
+  ComplaintRequest.ComplaintType type = 1;
+  uint64 targetId = 2;
+  string description = 3;
+}
+
+message ComplaintResponse {
+  bool isSuccess = 1;
+  uint64 complaintId = 2;
+}
+
+message ConfessRequest {
+  uint64 id = 1;
+  bytes detail = 2;
+}
+
+message ConfessResponse {
+  bool isSuccess = 1;
+}
+
+message SetUserIconRequest {
+  int32 iconId = 1;
+}
+
+message SetUserIconResponse {
+  bool isSuccess = 1;
+}
+
+message SetGuildIconRequest {
+  uint64 guildId = 1;
+  int32 iconId = 2;
+}
+
+message SetGuildIconResponse {
+  bool isSuccess = 1;
+}
+
+message JoinElectionRequest {
+  .riovox.protocol.common.enum.UserFileType type = 1;
+  uint32 index = 2;
+}
+
+message JoinElectionResponse {
+  JoinElectionErrorCode errorCode = 1;
+  uint32 electionId = 2;
+}
+
+message QuitElectionRequest {
+  .riovox.protocol.common.enum.UserFileType type = 1;
+  uint32 index = 2;
+}
+
+message QuitElectionResponse {
+  bool isSuccess = 1;
+}
+
+message GetElectionLikesRequest {
+  uint64 shareId = 1;
+}
+
+message GetElectionLikesResponse {
+  enum ErrorCode {
+    SUCCESS = 0;
+    NOT_IN_ELECTION = 1;
+    QUITTED_ITEM = 2;
+  }
+  GetElectionLikesResponse.ErrorCode errorCode = 1;
+  uint32 likeCount = 2;
+  bool isLiked = 3;
+}
+
+message GetElectionLikeListRequest {
+  .riovox.protocol.common.enum.UserFileType type = 1;
+  uint64 cursor = 2;
+  int32 count = 3;
+}
+
+message GetElectionLikeListResponse {
+  int32 serverDate = 1;
+  bool hasMoreData = 2;
+  uint64 nextCursor = 3;
+  repeated ShareFileData files = 4;
+}
+
+message LikeElectionItemRequest {
+  uint64 shareId = 1;
+}
+
+message LikeElectionItemResponse {
+  enum ErrorCode {
+    SUCCESS = 0;
+    NOT_IN_ELECTION = 1;
+    QUITTED_ITEM = 2;
+    DUPLICATE_OPERATION = 3;
+    NOT_IN_VOTING = 4;
+    PLAYER_LEVEL_TOO_LOW = 5;
+  }
+  LikeElectionItemResponse.ErrorCode errorCode = 1;
+  UserFollowData follow = 2;
+}
+
+message UnlikeElectionItemRequest {
+  uint64 shareId = 1;
+}
+
+message UnlikeElectionItemResponse {
+  enum ErrorCode {
+    SUCCESS = 0;
+    NOT_IN_ELECTION = 1;
+    QUITTED_ITEM = 2;
+    DUPLICATE_OPERATION = 3;
+    NOT_IN_VOTING = 4;
+  }
+  UnlikeElectionItemResponse.ErrorCode errorCode = 1;
+}
+
+message MakeSuitRequest {
+  uint32 index = 1;
+  repeated uint64 shareIds = 2;
+  bytes preview = 3;
+  string name = 4;
+  string editVersion = 5;
+  string detail = 6;
+  string versionInfo = 7;
+}
+
+message MakeSuitResponse {
+  bool isSuccess = 1;
+  UserFileData file = 2;
+  .riovox.protocol.common.client.SuitProperty property = 3;
+}
+
+message DropSuitRequest {
+  uint32 index = 1;
+}
+
+message DropSuitResponse {
+  bool isSuccess = 1;
+}
+
+message BuySuitRequest {
+  uint64 suitId = 1;
+  PayOption payOption = 2;
+  CopyOption copyOption = 3;
+  repeated uint64 itemIds = 4;
+}
+
+message BuySuitResponse {
+  enum ErrorCode {
+    SUCCESS = 0;
+    TARGET_FILE_INVALID = 1;
+    RESOURCE_NOT_ENOUGH = 2;
+    OTHER_ERRORS = 3;
+  }
+  message BuySuitItem {
+    UserFileData file = 1;
+    bytes property = 2;
+  }
+  BuySuitResponse.ErrorCode errorCode = 1;
+  map<uint64, BuySuitResponse.BuySuitItem> items = 2;
+}
+
+message RewardScoreItem {
+  .riovox.protocol.common.enum.UserFileType type = 1;
+  uint32 currentScore = 2;
+  uint32 targetScore = 3;
+  .riovox.protocol.common.client.RewardList rewards = 4;
+}
+
+message GetRewardScoreRequest {
+  .riovox.protocol.common.enum.UserFileType type = 1;
+}
+
+message GetRewardScoreResponse {
+  repeated RewardScoreItem items = 1;
+}
+
+message TakeRewardRequest {
+  .riovox.protocol.common.enum.UserFileType type = 1;
+}
+
+message TakeRewardResponse {
+  bool isSuccess = 1;
+  RewardScoreItem item = 2;
+}
+
+message HintLoginRequest {
+}
+
+message HintLoginResponse {
+}
+
+message GetFreePrefabsRequest {
+  .riovox.protocol.common.enum.UserFileType type = 1;
+}
+
+message FreePrefabInfo {
+  .riovox.protocol.common.enum.UserFileType type = 1;
+  uint32 updateTime = 2;
+  uint32 freeCount = 3;
+  uint32 watchAdsCount = 4;
+}
+
+message GetFreePrefabsResponse {
+  repeated FreePrefabInfo infos = 1;
+}
+
+message WatchAdsForFreePrefabRequest {
+  .riovox.protocol.common.enum.UserFileType type = 1;
+}
+
+message WatchAdsForFreePrefabResponse {
+  bool isSuccess = 1;
+  FreePrefabInfo info = 2;
+}

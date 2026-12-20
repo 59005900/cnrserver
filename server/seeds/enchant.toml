@@ -1,0 +1,34 @@
+exchange_debris = 1000
+
+[chest_odds]
+5 = 2
+4 = 6
+3 = 45
+2 = 35
+1 = 12
+
+[decompose_debris]
+1 = 10
+2 = 20
+3 = 50
+4 = 150
+5 = 400
+6 = 1000
+
+[[chest_draws]]
+kind = 1
+count = 1
+balance = "coins"
+cost = 1000
+
+[[chest_draws]]
+kind = 3
+count = 1
+balance = "giftBoxes"
+cost = 3
+
+[[chest_draws]]
+kind = 3
+count = 10
+balance = "giftBoxes"
+cost = 30

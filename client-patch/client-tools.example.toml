@@ -1,0 +1,4 @@
+# Copy to client-patch/client-tools.toml. Uncomment only paths you need to override.
+# jdk = '`/tools/jdk-17'
+# android_sdk = '`/Android/Sdk'
+# unity_player = '`/tools/AndroidPlayer'

@@ -1,0 +1,74 @@
+{
+  "_comment": "Starting state of a new player. Ids refer to the client's config tables, texturePkgId must be 1 or 4, and saved players get any missing keys from this file at login.",
+  "tutorial": {
+    "try_card_seconds": 86400,
+    "exp": 180
+  },
+  "properties": {
+    "name": "{adjective} {name}",
+    "level": 1,
+    "exp": 0,
+    "coins": 10000,
+    "gems": 500,
+    "giftBoxes": 0,
+    "guildCoin": 0,
+    "iconId": 0,
+    "icon": "",
+    "introduction": "",
+    "subscriptionExpiryTime": 0,
+    "subscriptionLevel": 0
+  },
+  "avatar_data": {
+    "systemSkins": [48, 49],
+    "systemWeapons": {
+      "1": {
+        "grade": "Grade_D",
+        "level": 1
+      },
+      "9": {
+        "grade": "Grade_D",
+        "level": 1
+      },
+      "10": {
+        "grade": "Grade_C",
+        "level": 1
+      }
+    },
+    "props": {},
+    "equippeds": {
+      "weaponLimitNum": 4,
+      "weapons": {
+        "equippeds": [
+          {
+            "id": 10,
+            "isSystem": true
+          },
+          {
+            "id": 9,
+            "isSystem": true
+          },
+          {
+            "id": 1,
+            "isSystem": true
+          }
+        ]
+      },
+      "skins": {
+        "equippeds": [
+          {
+            "id": 48,
+            "isSystem": true
+          }
+        ]
+      },
+      "texturePkgId": 1,
+      "armors": {}
+    },
+    "texturePkgs": [
+      1
+    ],
+    "achievements": {},
+    "singleData": {},
+    "abyssData": {}
+  }
+}

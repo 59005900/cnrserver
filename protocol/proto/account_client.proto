@@ -1,0 +1,131 @@
+// Reconstructed from the FileDescriptorProto embedded in Cops N Robbers 8.2.0.
+syntax = "proto3";
+
+package riovox.protocol.account.client;
+
+import "common_enum.proto";
+import "common_client.proto";
+
+enum ValidateType {
+  Email = 0;
+  Phone = 1;
+}
+
+message LoginReq {
+  .riovox.protocol.common.enum.IdentityProvider idp = 1;
+  string accountName = 2;
+  string password = 3;
+  string token = 4;
+  bool autoCreate = 5;
+  .riovox.protocol.common.enum.CountryCode countryCode = 6;
+  string deviceId = 7;
+  .riovox.protocol.common.enum.Platform platform = 8;
+}
+
+message LoginRes {
+  .riovox.protocol.common.enum.StateCode code = 1;
+  .riovox.protocol.common.client.Account account = 2;
+  string token = 3;
+}
+
+message CreateAccountReq {
+  string accountName = 1;
+  string password = 2;
+  .riovox.protocol.common.enum.CountryCode countryCode = 3;
+  .riovox.protocol.common.enum.Platform platform = 4;
+}
+
+message CreateAccountRes {
+  .riovox.protocol.common.enum.StateCode code = 1;
+  .riovox.protocol.common.client.Account account = 2;
+}
+
+message RebindAccountReq {
+  .riovox.protocol.common.enum.IdentityProvider oldIdp = 1;
+  string oldAccountName = 2;
+  string oldPassword = 3;
+  .riovox.protocol.common.enum.IdentityProvider newIdp = 4;
+  string newAccountName = 5;
+  string newPassword = 6;
+  string token = 7;
+}
+
+message RebindAccountRes {
+  .riovox.protocol.common.enum.StateCode code = 1;
+}
+
+message ResetPasswordReq {
+  .riovox.protocol.common.enum.IdentityProvider idp = 1;
+  string accountName = 2;
+  string oldPassword = 3;
+  string newPassword = 4;
+}
+
+message ResetPasswordRes {
+  .riovox.protocol.common.enum.StateCode code = 1;
+}
+
+message BindValidateReq {
+  ValidateType type = 1;
+  .riovox.protocol.common.enum.IdentityProvider idp = 2;
+  string accountName = 3;
+  string password = 4;
+  string target = 5;
+  .riovox.protocol.common.enum.CountryCode countryCode = 6;
+}
+
+message BindValidateRes {
+  .riovox.protocol.common.enum.StateCode code = 1;
+}
+
+message RetrievePasswordReq {
+  ValidateType type = 1;
+  string emailOrPhone = 2;
+  .riovox.protocol.common.enum.CountryCode countryCode = 3;
+}
+
+message RetrievePasswordRes {
+  .riovox.protocol.common.enum.StateCode code = 1;
+}
+
+message BindIdentityCodeReq {
+  .riovox.protocol.common.enum.CountryCode countryCode = 1;
+  string name = 2;
+  string identityCode = 3;
+  .riovox.protocol.common.enum.IdentityProvider idp = 4;
+  string accountName = 5;
+  string password = 6;
+}
+
+message BindIdentityCodeRes {
+  .riovox.protocol.common.enum.StateCode code = 1;
+}
+
+message IsNameExistReq {
+  string accountName = 1;
+}
+
+message IsNameExistRes {
+  .riovox.protocol.common.enum.StateCode code = 1;
+  bool isExist = 2;
+}
+
+message ReqAccountDataReq {
+  .riovox.protocol.common.enum.IdentityProvider idp = 1;
+  string accountName = 2;
+  string password = 3;
+}
+
+message ReqAccountDataRes {
+  enum Code {
+    Empty = 0;
+    ParamError = 1;
+    AccountNotExist = 2;
+    Success = 3;
+    ServerError = 4;
+    AccountLocked = 5;
+  }
+  ReqAccountDataRes.Code code = 1;
+  string url = 2;
+  uint64 expire = 3;
+}

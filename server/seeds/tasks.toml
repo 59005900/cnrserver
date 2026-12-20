@@ -1,0 +1,48 @@
+[progress]
+2 = "kill"
+3 = "match:team"
+4 = "match:deathmatch"
+5 = "match:stronghold"
+6 = "multi_kill"
+7 = "sniper_kill"
+8 = "pistol_kill"
+9 = "headshot"
+10 = "win:team"
+11 = "win:deathmatch"
+12 = "win:stronghold"
+13 = "share"
+14 = "custom_playtime"
+15 = "kill_system_map"
+18 = "kill_custom_map"
+21 = "win:zombie_single"
+22 = "kill_system_map"
+10001 = "win:zombie_single"
+10002 = "match:team"
+10101 = "friend"
+10102 = "guild_signin"
+10201 = "weapon_upgrade"
+10202 = "armor_reforge"
+10301 = "kill:team"
+10302 = "custom_skin"
+10401 = "sniper_kill"
+10402 = "shotgun_kill"
+10501 = "round:zombie_team"
+10502 = "kill:deathmatch"
+10601 = "story_easy_1"
+10602 = "weapon_grade_b"
+
+[achievements]
+2 = "kill"
+3 = "headshot"
+4 = "goldlike_kill"
+5 = "win:stronghold"
+6 = "win:team"
+7 = "win:deathmatch"
+8 = "story"
+
+[rookie]
+days_per_stage = 1
+
+[daily]
+excluded_ids = [13]
+include_vip = true

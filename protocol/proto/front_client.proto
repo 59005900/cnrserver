@@ -1,0 +1,29 @@
+// Reconstructed from the FileDescriptorProto embedded in Cops N Robbers 8.2.0.
+syntax = "proto3";
+
+package riovox.protocol.front.client;
+
+import "common_enum.proto";
+import "common_client.proto";
+
+message StartCheckReq {
+  string platform = 1;
+  string gameVersion = 2;
+  .riovox.protocol.common.enum.CountryCode countryCode = 3;
+  string lastAgreementVersion = 4;
+}
+
+message StartCheckRes {
+  .riovox.protocol.common.enum.StateCode code = 1;
+  repeated .riovox.protocol.common.client.ServerGroup serverGroup = 2;
+  string platformConfig = 3;
+  Agreement agreement = 4;
+}
+
+message Agreement {
+  string title = 1;
+  string content = 2;
+  string privacyUrl = 3;
+  string useAgreementUrl = 4;
+  string version = 5;
+}

@@ -1,0 +1,17 @@
+index = 3
+start_time = 1546300800
+end_time = 2147483647
+weekdays = [1, 2, 3, 4, 5, 6, 7]
+open_second = 0
+close_second = 86399
+
+[rewards.3]
+3 = [{type=4, itemId=139, num=1}]
+4 = [
+    {type=16, itemId=138, num=1},
+    {type=16, itemId=139, num=1},
+    {type=16, itemId=140, num=1},
+    {type=16, itemId=141, num=1},
+]
+5 = [{type=16, itemId=142, num=1}]
+6 = [{type=4, itemId=140, num=1}]

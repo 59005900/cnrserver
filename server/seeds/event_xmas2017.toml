@@ -1,0 +1,140 @@
+[event]
+enabled = false
+start = 0
+end = 4102444800
+
+[free_spins]
+per_day = 3
+pity_stars = 5
+
+[battle]
+per_match = 0
+per_coin = 1.0
+
+[[machine]]
+lv = 1
+candy = 200
+epic_rate = 4
+epic = [
+    {type = 4, itemId = 71, num = 1, level = 1},
+    {type = 4, itemId = 58, num = 1, level = 1},
+    {type = 4, itemId = 59, num = 1, level = 1},
+    {type = 16, itemId = 51, num = 1},
+    {type = 16, itemId = 44, num = 1},
+    {type = 16, itemId = 52, num = 1},
+    {type = 16, itemId = 54, num = 1},
+    {type = 16, itemId = 45, num = 1},
+    {type = 16, itemId = 55, num = 1},
+    {type = 16, itemId = 41, num = 1},
+    {type = 16, itemId = 42, num = 1},
+    {type = 16, itemId = 53, num = 1},
+    {type = 4, itemId = 16, num = 1, level = 1},
+    {type = 4, itemId = 17, num = 1, level = 1},
+    {type = 4, itemId = 18, num = 1, level = 1},
+    {type = 4, itemId = 50, num = 1, level = 1},
+]
+pool = [
+    {rate = 30, reward = {type = 1, num = 300}},
+    {rate = 20, reward = {type = 1, num = 800}},
+    {rate = 16, reward = {type = 24, num = 100}},
+    {rate = 10, reward = {type = 2, num = 5}},
+    {rate = 10, reward = {type = 17, num = 10}},
+    {rate = 10, reward = {type = 19, num = 10}},
+]
+
+[[machine]]
+lv = 2
+candy = 1000
+epic_rate = 12
+epic = [
+    {type = 4, itemId = 71, num = 1, level = 1},
+    {type = 16, itemId = 31, num = 1},
+    {type = 16, itemId = 32, num = 1},
+    {type = 16, itemId = 33, num = 1},
+    {type = 16, itemId = 34, num = 1},
+    {type = 16, itemId = 35, num = 1},
+    {type = 16, itemId = 11, num = 1},
+    {type = 16, itemId = 12, num = 1},
+    {type = 16, itemId = 13, num = 1},
+    {type = 16, itemId = 14, num = 1},
+    {type = 16, itemId = 15, num = 1},
+    {type = 16, itemId = 16, num = 1},
+    {type = 16, itemId = 17, num = 1},
+    {type = 16, itemId = 18, num = 1},
+    {type = 16, itemId = 19, num = 1},
+    {type = 16, itemId = 20, num = 1},
+    {type = 4, itemId = 68, num = 1, level = 1},
+    {type = 4, itemId = 69, num = 1, level = 1},
+    {type = 4, itemId = 70, num = 1, level = 1},
+    {type = 16, itemId = 46, num = 1},
+    {type = 16, itemId = 47, num = 1},
+    {type = 16, itemId = 48, num = 1},
+    {type = 16, itemId = 49, num = 1},
+    {type = 16, itemId = 50, num = 1},
+    {type = 16, itemId = 57, num = 1},
+    {type = 4, itemId = 58, num = 1, level = 1},
+    {type = 4, itemId = 59, num = 1, level = 1},
+    {type = 4, itemId = 60, num = 1, level = 1},
+    {type = 4, itemId = 61, num = 1, level = 1},
+    {type = 4, itemId = 62, num = 1, level = 1},
+    {type = 4, itemId = 46, num = 1, level = 1},
+    {type = 4, itemId = 47, num = 1, level = 1},
+    {type = 4, itemId = 48, num = 1, level = 1},
+    {type = 4, itemId = 49, num = 1, level = 1},
+]
+pool = [
+    {rate = 30, reward = {type = 1, num = 2000}},
+    {rate = 16, reward = {type = 24, num = 400}},
+    {rate = 14, reward = {type = 2, num = 20}},
+    {rate = 14, reward = {type = 17, num = 40}},
+    {rate = 14, reward = {type = 18, num = 40}},
+    {rate = 12, reward = {type = 19, num = 40}},
+]
+
+[[machine]]
+lv = 3
+candy = 5000
+epic_rate = 25
+epic = [
+    {type = 16, itemId = 36, num = 1},
+    {type = 16, itemId = 37, num = 1},
+    {type = 16, itemId = 38, num = 1},
+    {type = 16, itemId = 39, num = 1},
+    {type = 16, itemId = 40, num = 1},
+    {type = 4, itemId = 63, num = 1, level = 1},
+    {type = 4, itemId = 64, num = 1, level = 1},
+    {type = 4, itemId = 73, num = 1, level = 1},
+    {type = 16, itemId = 21, num = 1},
+    {type = 16, itemId = 22, num = 1},
+    {type = 16, itemId = 23, num = 1},
+    {type = 16, itemId = 24, num = 1},
+    {type = 16, itemId = 25, num = 1},
+    {type = 4, itemId = 65, num = 1, level = 1},
+    {type = 4, itemId = 66, num = 1, level = 1},
+    {type = 4, itemId = 72, num = 1, level = 1},
+    {type = 16, itemId = 26, num = 1},
+    {type = 16, itemId = 27, num = 1},
+    {type = 16, itemId = 28, num = 1},
+    {type = 16, itemId = 29, num = 1},
+    {type = 16, itemId = 30, num = 1},
+    {type = 4, itemId = 67, num = 1, level = 1},
+]
+pool = [
+    {rate = 30, reward = {type = 1, num = 8000}},
+    {rate = 15, reward = {type = 24, num = 2000}},
+    {rate = 20, reward = {type = 2, num = 80}},
+    {rate = 12, reward = {type = 17, num = 150}},
+    {rate = 12, reward = {type = 18, num = 150}},
+    {rate = 11, reward = {type = 19, num = 150}},
+]
+
+[login]
+days = [
+    [{type = 24, num = 200}],
+    [{type = 24, num = 200}, {type = 1, num = 1000}],
+    [{type = 24, num = 300}],
+    [{type = 24, num = 300}, {type = 2, num = 10}],
+    [{type = 24, num = 500}],
+    [{type = 24, num = 500}, {type = 1, num = 3000}],
+    [{type = 24, num = 1000}, {type = 2, num = 30}],
+]

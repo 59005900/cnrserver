@@ -1,0 +1,50 @@
+// Reconstructed from the FileDescriptorProto embedded in Cops N Robbers 8.2.0.
+syntax = "proto3";
+
+package riovox.protocol.data.client;
+
+message DataPackageValue {
+  oneof Item {
+    string stringValue = 1;
+    int32 int32Value = 2;
+    uint32 uint32Value = 3;
+    int64 int64Value = 4;
+    uint64 uint64Value = 5;
+    float floatValue = 6;
+  }
+}
+
+message DataPackage {
+  string name = 1;
+  map<string, DataPackageValue> items = 2;
+}
+
+message SubRequest {
+  oneof Request {
+    PunchRequest punch = 1;
+    SwitchRequest switch = 2;
+  }
+}
+
+message SubResponse {
+  oneof Response {
+    PunchResponse punch = 1;
+    SwitchResponse switch = 2;
+  }
+}
+
+message PunchRequest {
+  repeated DataPackage packages = 1;
+}
+
+message PunchResponse {
+  bool isSuccess = 1;
+}
+
+message SwitchRequest {
+  string name = 1;
+}
+
+message SwitchResponse {
+  map<string, bool> states = 1;
+}

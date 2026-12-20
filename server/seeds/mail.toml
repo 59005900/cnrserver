@@ -1,0 +1,5 @@
+display_expiry_days = 90
+
+page_max = 50
+
+default_sender = "Server"

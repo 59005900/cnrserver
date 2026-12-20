@@ -1,0 +1,104 @@
+enabled = true
+tick_seconds = 0.15
+fill_after_seconds = 0.0
+
+names = []
+levels = [3, 30]
+skins = [48, 49, 50, 51, 52, 53]
+weapons = [3, 10, 9]
+
+max_hp = 100
+move_points = 215.0
+strafe_speed = 1.0
+view_distance = 45.0
+fire_range = 40.0
+routes_per_tick = 1
+eye_height = 1.7
+jump_height = 2.0
+chest_height = 1.2
+look_ahead = 5.0
+pitch_degrees_per_second = 180.0
+switch_seconds = 0.5
+switch_stickiness = 1.15
+indoor_bonus = 1.25
+
+tiers = true
+difficulty = "random"
+
+[difficulties.easy]
+accuracy = 0.2
+damage_scale = 0.7
+headshot_chance = 0.05
+reaction_seconds = 1.0
+shots_per_second = 4.0
+aim_seconds = 1.5
+turn_degrees_per_second = 250.0
+burst = [2, 5]
+burst_pause = [0.5, 1.2]
+magazine = 30
+reload_seconds = 2.5
+memory_seconds = 4.0
+hunt_chance = 0.4
+tactics = 0.2
+retreat_hp = 0.25
+
+[difficulties.normal]
+accuracy = 0.35
+damage_scale = 1.0
+headshot_chance = 0.1
+reaction_seconds = 0.6
+shots_per_second = 6.0
+aim_seconds = 1.0
+turn_degrees_per_second = 400.0
+burst = [3, 7]
+burst_pause = [0.3, 0.8]
+magazine = 30
+reload_seconds = 2.0
+memory_seconds = 6.0
+hunt_chance = 0.6
+tactics = 0.5
+retreat_hp = 0.35
+
+[difficulties.hard]
+accuracy = 0.55
+damage_scale = 1.2
+headshot_chance = 0.2
+reaction_seconds = 0.3
+shots_per_second = 8.0
+aim_seconds = 0.6
+turn_degrees_per_second = 600.0
+burst = [4, 9]
+burst_pause = [0.2, 0.5]
+magazine = 30
+reload_seconds = 1.6
+memory_seconds = 9.0
+hunt_chance = 0.8
+tactics = 0.8
+retreat_hp = 0.4
+
+[roam]
+interior = 3.0
+choke = 1.5
+cover = 0.5
+high = 1.0
+long_range_high = 3.0
+building_chance = 0.5
+rooms_per_visit = 3
+hold_seconds = [1.5, 4.0]
+search_seconds = 12.0
+spread_penalty = 2.0
+team_radius = 35.0
+
+[weapon_ranges]
+"1" = [1.5, 2.5]
+"2" = [12.0, 30.0]
+"3" = [28.0, 60.0]
+"4" = [5.0, 14.0]
+"5" = [16.0, 65.0]
+"6" = [14.0, 40.0]
+"7" = [10.0, 30.0]
+default = [14.0, 40.0]
+
+[matchbattle]
+enabled = true
+team_size = 4

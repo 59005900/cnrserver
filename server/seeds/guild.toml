@@ -1,0 +1,28 @@
+create_gems = 50
+create_min_level = 2
+join_min_level = 2
+max_level = 5
+upgrade_activity = [2000, 9000, 29000, 89000]
+upgrade_funds = [24000, 110000, 290000, 900000]
+
+[donate]
+coin_cost = 200
+gem_cost = 2
+guild_coin = 200
+activity = 10
+funds = 200
+
+[sign_in]
+guild_coin = 100
+activity = 10
+funds = 50
+
+[supply]
+coin_funds = 1
+gem_funds = 100
+
+[store]
+double_card_daily_limit = 1
+
+[disband]
+delay_seconds = 86400

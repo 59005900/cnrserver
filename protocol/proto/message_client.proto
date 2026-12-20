@@ -1,0 +1,93 @@
+// Reconstructed from the FileDescriptorProto embedded in Cops N Robbers 8.2.0.
+syntax = "proto3";
+
+package riovox.protocol.message.client;
+
+import "common_enum.proto";
+import "common_client.proto";
+
+message SubRequest {
+  oneof Request {
+    GetUnReadMessageCountRequest getUnReadMessageCount = 1;
+    GetMessagesRequest getMessages = 2;
+    ReadMessageRequest readMessage = 3;
+    TakeAllRewardsRequest takeAllRewards = 4;
+    ClearMessagesRequest clearMessages = 5;
+  }
+}
+
+message SubResponse {
+  oneof Response {
+    GetUnReadMessageCountResponse getUnReadMessageCount = 1;
+    GetMessagesResponse getMessages = 2;
+    ReadMessageResponse readMessage = 3;
+    TakeAllRewardsResponse takeAllRewards = 4;
+    ClearMessagesResponse clearMessages = 5;
+  }
+}
+
+message GetUnReadMessageCountRequest {
+}
+
+message GetUnReadMessageCountResponse {
+  int32 count = 1;
+}
+
+message GetMessagesRequest {
+  .riovox.protocol.common.enum.CountryCode countryCode = 1;
+  uint64 cursorId = 2;
+  int32 count = 3;
+}
+
+message GetMessagesResponse {
+  bool hasMoreData = 1;
+  uint64 nextCursorId = 2;
+  repeated .riovox.protocol.common.client.MessageDetail details = 3;
+}
+
+message ReadMessageRequest {
+  uint64 id = 1;
+}
+
+message ReadMessageResponse {
+  enum ErrorCode {
+    SUCCESS = 0;
+    MESSAGE_NOT_EXISTS = 1;
+    OPERATION_DUPLICATED = 2;
+  }
+  ReadMessageResponse.ErrorCode errorCode = 1;
+}
+
+message TakeAllRewardsRequest {
+}
+
+message TakeAllRewardsResponse {
+  repeated .riovox.protocol.common.client.MessageResult results = 1;
+}
+
+message ClearMessagesRequest {
+}
+
+message ClearMessagesResponse {
+  bool isSuccess = 1;
+}
+
+message LocalMessageSet {
+  message LocalMessage {
+    enum State {
+      UNREAD = 0;
+      READ = 1;
+      INVISIBLE = 2;
+    }
+    message ReleaseNote {
+      string version = 1;
+    }
+    LocalMessageSet.LocalMessage.State state = 1;
+    int32 createTime = 2;
+    int32 expiryTime = 3;
+    oneof Type {
+      LocalMessageSet.LocalMessage.ReleaseNote releaseNote = 4;
+    }
+  }
+  map<uint64, LocalMessageSet.LocalMessage> messages = 1;
+}

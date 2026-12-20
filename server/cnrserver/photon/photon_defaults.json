@@ -1,0 +1,49 @@
+{
+  "_comment": "Defaults for the Photon (in-match) server. Copy and pass --config to override any key.",
+
+  "listen_host": "0.0.0.0",
+  "public_host": "127.0.0.1",
+
+  "roles": {
+    "nameserver": {"enabled": true, "tcp": 4533, "udp": 5058},
+    "master":     {"enabled": true, "tcp": 4530, "udp": 5055},
+    "gameserver": {"enabled": true, "tcp": 4531, "udp": 5056}
+  },
+
+  "auth": {
+    "app_ids": [],
+    "app_versions": [],
+    "require_token_on_gameserver": false
+  },
+
+  "nameserver": {
+    "regions": ["eu", "us", "asia", "jp", "au", "usw", "sa", "cae", "cn"]
+  },
+
+  "lobby": {
+    "game_list_update_interval_ms": 1000,
+    "app_stats_interval_ms": 5000,
+    "max_rooms_in_game_list": 500
+  },
+
+  "rooms": {
+    "max_empty_room_ttl_ms": 300000,
+    "max_players_limit": 255,
+    "unknown_plugin": "allow",
+    "send_create_plugin_info": false
+  },
+
+  "plugins": {
+    "MatchBattle": "cnrserver.photon.matchbattle:MatchBattlePlugin",
+    "SurvivalGame": "cnrserver.photon.survival:SurvivalPlugin",
+    "Abyss": "cnrserver.photon.abyss:AbyssPlugin"
+  },
+
+  "operations": {
+    "respond_to_change_groups": false,
+    "respond_to_raise_event": false
+  },
+
+  "tcp": {"max_frame_bytes": 1048576, "idle_timeout_s": 30},
+  "udp": {"mtu": 1200, "disconnect_timeout_s": 10, "max_resends": 10, "tick_s": 0.05}
+}
