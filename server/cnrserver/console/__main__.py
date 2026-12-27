@@ -7,12 +7,13 @@ import asyncio
 import shlex
 import sys
 
-from ..app import DEFAULT_CONFIG, load_config
+from ..app import DEFAULT_CONFIG, configure_modern, load_config
 from . import Console, execute, load_commands
 from .startup import settings
 
 
 def open_offline(raw) -> Console:
+    configure_modern(raw)
     from ..core.storage import SQLiteStorage
     from ..game.context import GameContext, load_seeds
     from ..game.store import AvatarStore

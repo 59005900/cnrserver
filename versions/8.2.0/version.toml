@@ -1,0 +1,22 @@
+[version]
+id = "8.2.0"
+status = "supported"
+profile = "modern"
+
+[data]
+seeds = "server/seeds"
+catalog = "game/8.2.0/obb/assets/ConfigData/config.zip"
+maps = "game/8.2.0/obb/assets/ConfigData/map.zip"
+descriptors = "protocol/descriptors"
+
+[kbe]
+messages = "server/cnrserver/kbe/data/messages_v1_0_0.json"
+errors = "server/cnrserver/kbe/data/server_errors_v1_0_0.json"
+entities = ["protocol/kbe/avatar.json"]
+
+[photon]
+app_id = "48afcb98-1b5d-402b-8b7d-6390326ee4b7"
+app_version = "v8.2.0_MB_1.78"
+
+[client]
+patch_profile = "android-820"

@@ -114,14 +114,13 @@ class BaseApp(BaseService):
         if first:
             await self.registry.fire_prepare(entity)
         self._attach(ch, entity)
-        props = entity.initial_properties_body()
+        early, props = entity.initial_property_updates(self.ctx.config.props_before_proxies)
         proxies = P.build_created_proxies(entity.rnd_uuid, entity.id, entity.type_name)
-        if self.ctx.config.props_before_proxies and props is not None:
-            if len(props) + 4 > CLIENT_BUFFER_MAX:
+        if early is not None:
+            if len(early) + 4 > CLIENT_BUFFER_MAX:
                 log.warning("baseapp: initial property update is %d bytes; the client buffers it in a "
-                            "%d-byte stream and may fail", len(props), CLIENT_BUFFER_MAX)
-            ch.send("Client_onUpdatePropertys", props)
-            props = None
+                            "%d-byte stream and may fail", len(early), CLIENT_BUFFER_MAX)
+            ch.send("Client_onUpdatePropertys", early)
         ch.send("Client_onCreatedProxies", proxies)
         if props is not None:
             ch.send("Client_onUpdatePropertys", props)

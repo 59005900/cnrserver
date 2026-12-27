@@ -48,7 +48,7 @@ KBE (KBEngine) is the lobby server.
 | `strict_versions` | `false` | Reject clients whose engine or script version does not match. |
 | `server_version`, `server_script_version` | Unset | Override the engine and script versions. |
 | `first_entity_id` | `1` | First entity ID given out at runtime. |
-| `props_before_proxies` | `false` | Send properties before creating the client proxy. |
+| `props_before_proxies` | `false` | Send all properties before creating the client proxy. By default only fixed-size numeric Avatar properties go first. |
 | `proxy_entity_type` | `Avatar` | Entity type the client controls. |
 | `message_table`, `entity_defs` | [Bundled definitions](../server/cnrserver/kbe/config.py) | Files that define the KBE messages and entities. |
 
@@ -231,7 +231,7 @@ The HTTP session token connects the HTTP services to KBE. For a guest on a new d
 2. `POST /reqLogin` creates the guest account and a session, and returns the session token. The first account gets ID 100000.
 3. The KBE loginapp receives `Loginapp_login` with the account name `Riovox` and `datas` = `LoginReq{token}`. `SessionAuthenticator` looks up the token with `Storage.resolve_session` and finds the session and the account (`a100000`). It keeps the datas in the grant. It answers with `Client_onLoginSuccessfully` and the baseapp address.
 4. On `loginBaseapp`, the baseapp creates the `Avatar` entity. It runs the entity's `on_prepare` hooks before anything reaches the client. In these hooks, `game/profile.py` loads the player, or creates it from `seeds/new_player.json`. It fills the 13 properties that the player record holds, including `secret`. The optional `modelID` keeps its default.
-5. The baseapp sends `Client_onCreatedProxies` and one property update with all 14 `Avatar` properties. The client never sees default balances, so it does not play the coin and gem sounds at login.
+5. The baseapp sends all numeric properties, including coins, gems, gift boxes, guild coins and progress, before `Client_onCreatedProxies` so the client initializes its balances before reward callbacks become active. The remaining Avatar properties follow immediately.
 6. The `on_created` hook in `game/profile.py` binds the player to the session with `Storage.bind_avatar(token, avatarId, secret)`. It then sends `onConnectInitSuccessNew(avatarId, now, AvatarData, LoginExtraData{token})`. From then on, the client uses `LoginExtraData.token` for every HTTP kit.
 7. `game/events.py` sends the sync for the selected home-slot event.
 8. The client calls the HTTP services. These include the `/Process` data switch, unread friend and message counts, `/GetIAPCount`, and UGC login hints and files.

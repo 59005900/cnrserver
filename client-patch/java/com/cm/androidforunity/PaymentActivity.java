@@ -1,4 +1,4 @@
-﻿package com.cm.androidforunity;
+package com.cm.androidforunity;
 
 import android.app.Activity;
 import org.cnrreforged.StubLog;

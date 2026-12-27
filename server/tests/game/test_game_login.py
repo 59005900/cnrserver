@@ -100,9 +100,13 @@ class GameLogin(unittest.IsolatedAsyncioTestCase):
         c.send("Baseapp_importClientEntityDef")
         c.import_entitydef(await c.expect("Client_onImportClientEntityDef"))
         c.send("Baseapp_loginBaseapp", P.build_login_baseapp(ok["account"], "Riovox"))
-        await c.expect("Client_onCreatedProxies")
-        # One property update carries the saved values, so the client never sees default balances.
         eid, props = c.decode_property_update(await c.expect("Client_onUpdatePropertys"))
+        await c.expect("Client_onCreatedProxies")
+        text_id, strings = c.decode_property_update(await c.expect("Client_onUpdatePropertys"))
+        self.assertEqual(text_id, eid)
+        self.assertEqual(set(strings), {"secret", "name", "icon", "introduction"})
+        self.assertTrue(props.keys().isdisjoint(strings))
+        props.update(strings)
         adjective, first = props["name"].split(" ", 1)
         self.assertIn(adjective, names.ADJECTIVES)
         self.assertIn(first, names.NAMES)
@@ -111,6 +115,14 @@ class GameLogin(unittest.IsolatedAsyncioTestCase):
 
         _, method, args = c.decode_remote_call(await c.expect("Client_onRemoteMethodCall"))
         self.assertEqual(method, "onConnectInitSuccessNew")
+        i = c.arrivals.index("Client_onCreatedProxies")
+        self.assertEqual(c.arrivals[i-1:i+3], [
+            "Client_onUpdatePropertys", "Client_onCreatedProxies",
+            "Client_onUpdatePropertys", "Client_onRemoteMethodCall",
+        ])
+        saved = self.avatars.get(account.id).props
+        for key in ("coins", "gems", "giftBoxes", "guildCoin", "exp", "level"):
+            self.assertEqual(props[key], saved[key])
         avatar_id, now, data, extra = args
         self.assertEqual(avatar_id, account.id)
         self.assertGreater(now, 1_500_000_000)

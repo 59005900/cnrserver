@@ -21,6 +21,7 @@ class KBEConfig:
     strict_versions: bool = False
 
     message_table: Path = DEFAULT_TABLE
+    server_errors: Path | None = None
     entity_defs: list[Path] = field(default_factory=lambda: [DEFS_DIR / "avatar.json"])
     proxy_entity_type: str = "Avatar"
     require_loginapp: bool = True

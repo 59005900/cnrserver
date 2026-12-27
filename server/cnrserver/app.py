@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import importlib
 import logging
 import time
 import tomllib
@@ -9,15 +10,14 @@ from pathlib import Path
 from typing import Any
 
 from . import plugins as addons
+from .versions import DEFAULT_VERSION, VersionDefinition, load_version
 from . import console
 from .console import startup as console_startup
 from .core import bans, logring
 from .core.publichost import PublicHost, is_loopback, lookup
 from .core.storage import SQLiteStorage
-from .game import battle, contest, friends, legion, mail, modes_abyss, profile, register_all, settings
 from .game.context import GameContext, load_seeds
 from .game.store import AvatarStore
-from .http.app import build as build_http
 from .http.config import HttpConfig
 from .kbe.accounts import SessionAuthenticator
 from .kbe.config import KBEConfig
@@ -34,20 +34,43 @@ if not DEFAULT_CONFIG.exists():
 
 log = logging.getLogger("cnrserver")
 
+_MODERN_MODULES = {"battle", "contest", "friends", "legion", "mail", "modes_abyss", "profile", "settings"}
+
+
+def __getattr__(name: str):
+    if name in _MODERN_MODULES:
+        value = importlib.import_module(f".game.{name}", __package__)
+    elif name == "register_all":
+        value = importlib.import_module(".game", __package__).register_all
+    elif name == "build_http":
+        value = importlib.import_module(".http.app", __package__).build
+    else:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    globals()[name] = value
+    return value
+
 
 def _abs(p: str) -> str:
     return p if p == ":memory:" or Path(p).is_absolute() else str(ROOT / p)
 
 
-def load_config(path: str | Path = DEFAULT_CONFIG, public_host: str | None = None) -> dict[str, Any]:
+def load_config(path: str | Path = DEFAULT_CONFIG, public_host: str | None = None,
+                version: str | None = None) -> dict[str, Any]:
     with open(path, "rb") as f:
         raw = tomllib.load(f)
     srv = raw.setdefault("server", {})
     if public_host:
         srv["public_host"] = public_host
     srv.setdefault("public_host", "127.0.0.1")
-    srv["storage"] = _abs(srv.get("storage", "server/data/cnr.sqlite"))
-    srv["seeds"] = _abs(srv.get("seeds", "server/seeds"))
+    definition = load_version(version if version is not None else srv.get("version"))
+    srv["version"] = definition.id
+    default_db = "cnr.sqlite" if definition.id == DEFAULT_VERSION else f"cnr-{definition.id}.sqlite"
+    srv["storage"] = _abs(srv.get("storage", f"server/data/{default_db}"))
+    if definition.profile == "modern":
+        srv["seeds"] = _abs(srv.get("seeds", str(definition.seeds)))
+        game = raw.setdefault("game", {})
+        game.setdefault("catalog_path", str(definition.catalog_path))
+        game["version"] = definition.id
     return raw
 
 
@@ -61,6 +84,10 @@ def kbe_config(raw: dict[str, Any]) -> KBEConfig:
         table["message_table"] = Path(_abs(table["message_table"]))
     if "entity_defs" in table:
         table["entity_defs"] = [Path(_abs(p)) for p in table["entity_defs"]]
+    version = load_version(raw["server"].get("version"))
+    table.setdefault("message_table", version.messages)
+    table.setdefault("entity_defs", list(version.entities))
+    table["server_errors"] = Path(_abs(table["server_errors"])) if "server_errors" in table else version.errors
     table["public_host"] = raw["server"]["public_host"]
     return KBEConfig(**table)
 
@@ -81,6 +108,7 @@ def http_config(raw: dict[str, Any], kbe: KBEConfig, photon: dict) -> HttpConfig
 def load_http_config(path: str | Path = DEFAULT_CONFIG) -> HttpConfig:
     """The HTTP service settings from cnrserver.toml, built the same way as in the combined server."""
     raw = load_config(path)
+    configure_modern(raw)
     raw["server"]["public_host"] = lookup(str(raw["server"]["public_host"]))
     kbe = kbe_config(raw)
     photon = load_photon_config(None, {**raw.get("photon", {}), "public_host": raw["server"]["public_host"]})
@@ -115,7 +143,25 @@ class Running:
             c()
 
 
+def configure_modern(raw: dict) -> VersionDefinition:
+    version = load_version(raw["server"].get("version"))
+    if version.profile != "modern":
+        raise ValueError(f"{version.id} does not provide modern HTTP or console services")
+    from . import proto
+    proto.configure(version.descriptors)
+    return version
+
+
 async def start(raw: dict[str, Any]) -> Running:
+    version = configure_modern(raw)
+    log.info("Game version %s (%s, %s)", version.id, version.profile, version.status)
+    return await _start_modern(raw, version)
+
+
+async def _start_modern(raw: dict, version: VersionDefinition) -> Running:
+    from .game import battle, contest, friends, legion, mail, modes_abyss, profile, register_all, settings
+    from .http.app import build as build_http
+
     srv = raw["server"]
     logring.install()
     public = PublicHost(str(srv["public_host"]))
@@ -157,7 +203,10 @@ async def start(raw: dict[str, Any]) -> Running:
 
     photon_server = PhotonServer(photon)
     photon_server.world.abyss_hub = game.abyss_hub
-    photon_server.world.survival_rules = game.seeds.get("match_modes", {}).get("survival", {})
+    if game.abyss_hub is not None:
+        game.abyss_hub.rules.setdefault("map_zip", str(version.map_zip))
+    photon_server.world.survival_rules = {"map_zip": str(version.map_zip),
+                                          **game.seeds.get("match_modes", {}).get("survival", {})}
     if game.matchmaker:
         photon_server.world.match_hub = game.matchmaker.hub
     loaded, plugin_closers = await addons.load(raw, ROOT, game=game, http=http_ctx, registry=registry,

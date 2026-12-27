@@ -7,7 +7,7 @@ from .server import run
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(prog="cnrserver.photon", description="Photon LoadBalancing relay for CnR 8.2.0")
+    ap = argparse.ArgumentParser(prog="cnrserver.photon", description="Photon LoadBalancing relay")
     ap.add_argument("--config", help="JSON file merged over photon_defaults.json")
     ap.add_argument("--public-host", help="address handed to clients for the game server")
     ap.add_argument("-v", "--verbose", action="count", default=0)

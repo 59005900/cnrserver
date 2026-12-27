@@ -1,8 +1,10 @@
 # Patched client internals
 
-[`client-patch/build_apk.py`](../client-patch/build_apk.py) builds a client for your server from the original Cops N Robbers 8.2.0 APK. This page explains what the builder changes and how it handles calls to missing Android libraries. For build and installation instructions, see [Creating a client](../README.md#creating-a-client) in the server README.
+[`client-patch/build_apk.py`](../client-patch/build_apk.py) builds a client for your server from an original Android release. This page explains what the builder changes and how it handles calls to missing Android libraries. For build and installation instructions, see [Creating a client](../README.md#creating-a-client) in the server README.
 
-## How the APK is built
+The builder reads the selected Version Definition and checks that the release and patch profile have a registered build recipe before invoking Android tools. Omit `--version` for the default 8.2.0 client, or pass `--version 8.2.0` explicitly. The [8.2.0 recipe](../client-patch/profiles/android_820.py) owns the XAPK layout, Unity version, supported ABIs and native library checks. A release that shares the same network protocol needs its own verified recipe registration.
+
+## How the 8.2.0 APK is built
 
 The 8.2.0 APK is protected by a packer called 360 Jiagu (`com.stub.StubApp`). The packer keeps the app's real Java code, `classes.dex`, encrypted inside `assets/libjiagu*.so`. The builder does not decrypt it. Instead, it builds a new APK around the original Unity game from these parts:
 
@@ -32,11 +34,11 @@ Two options change other addresses. `--photon-fallback` replaces `116.62.17.166`
 
 ## Lobby routing patch
 
-The `local_client` function in [`build_apk.py`](../client-patch/build_apk.py) patches `LobbyManager.ConnectToPhotonRegion` in `libil2cpp.so`. The original method sends most regions to Photon Cloud, the public Photon service. The patch makes every region use the Photon address in your server's startCheck response. Global, CN and JP all connect to your server. See [PHOTON.md](PHOTON.md) for the original routing.
+The `local_client` function in [`android_820.py`](../client-patch/profiles/android_820.py) patches `LobbyManager.ConnectToPhotonRegion` in `libil2cpp.so`. The original method sends most regions to Photon Cloud, the public Photon service. The patch makes every region use the Photon address in your server's startCheck response. Global, CN and JP all connect to your server. See [PHOTON.md](PHOTON.md) for the original routing.
 
 ## Unity Analytics patch
 
-Unity 2018.2's `libunity.so` has two built-in Analytics and Connect addresses: `https://config.uca.cloud.unity3d.com` and `https://cdp.cloud.unity3d.com/v1/events`. The builder replaces both with `http://127.0.0.1/`, which points back at the device itself. It does this in `local_unity_client` in [`build_apk.py`](../client-patch/build_apk.py). The new text is padded with zero bytes to the old length, so nothing else in the file moves. The requests then stay on the device and fail without harm, instead of reaching Unity's servers. Only text changes, not code. The builder checks the hash of the original `libunity.so` for each ABI first.
+Unity 2018.2's `libunity.so` has two built-in Analytics and Connect addresses: `https://config.uca.cloud.unity3d.com` and `https://cdp.cloud.unity3d.com/v1/events`. The builder replaces both with `http://127.0.0.1/`, which points back at the device itself. It does this in `local_unity_client` in [`android_820.py`](../client-patch/profiles/android_820.py). The new text is padded with zero bytes to the old length, so nothing else in the file moves. The requests then stay on the device and fail without harm, instead of reaching Unity's servers. Only text changes, not code. The builder checks the hash of the original `libunity.so` for each ABI first.
 
 The client is changed only where it could not reach this server otherwise, or where it would send analytics to Unity. Gameplay and UI stay as shipped. For example, Battle Royale still shows its "Temporary Closure" message, even though the server supports the mode. The builder does not change the source APK, and the patched app does not need root access.
 

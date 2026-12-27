@@ -95,7 +95,7 @@ def layout(v: View, title: str, active: str, body: str, side: bool = True) -> st
 <script src="/static/panel.js" defer></script></head>
 <body data-seq="{v.seq}">
 <header class="top"><span>{PANEL_BRAND}</span><span id="status">{esc(v.line)}</span></header>
-<nav class="bar"><span class="addr">Game Version: <b>8.2.0</b> | Public Host address: <b>{esc(info.get("public_host", ""))}</b></span>
+<nav class="bar"><span class="addr">Game Version: <b>{esc(info.get("version", ""))}</b> | Public Host address: <b>{esc(info.get("public_host", ""))}</b></span>
 <span class="links">{nav} | <form method="post" action="/logout" class="inline">{hidden(v)}<button class="link">lock</button></form></span></nav>
 <div class="wrap">
 {f"""<aside class="side">

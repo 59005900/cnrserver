@@ -5,6 +5,7 @@ import time
 
 from . import CommandError, Console, command
 from ..core import bans, logring
+from ..versions import DEFAULT_VERSION
 
 LEVELS = {"debug": logging.DEBUG, "info": logging.INFO, "warning": logging.WARNING, "warn": logging.WARNING,
           "error": logging.ERROR, "off": logging.CRITICAL + 10, "default": logging.NOTSET, "reset": logging.NOTSET}
@@ -25,7 +26,7 @@ def uptime(seconds: float) -> str:
 def status_info(con: Console) -> dict:
     game, running = con.game, con.running
     lobby, in_rooms = con.lobby_online(), con.room_players()
-    info: dict = {"state": "running" if con.live else "offline", "online": len(lobby | set(in_rooms)),
+    info: dict = {"version": game.config.get("version", DEFAULT_VERSION), "state": "running" if con.live else "offline", "online": len(lobby | set(in_rooms)),
                   "in_lobby": len(lobby), "in_memory": len(game.online)}
     count = getattr(game.avatars, "count", None)
     if count is not None:

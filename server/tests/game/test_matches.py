@@ -13,6 +13,7 @@ from kbe_client import CLIENT_SCRIPT_VERSION, CLIENT_VERSION, FakeClient
 from test_flow import RoomClientMixin
 from test_http_services import post
 from cnrserver import app, proto
+from cnrserver.game import profile
 from cnrserver.game.battle import PHOTON, SOCIAL
 from cnrserver.http.context import RIOVOX_WEB_REQUEST, RIOVOX_WEB_RESPONSE
 from cnrserver.kbe import protocol as kbe
@@ -52,6 +53,10 @@ class Matches(RoomClientMixin, unittest.IsolatedAsyncioTestCase):
             c.close()
         if self.running is not None:
             await self.running.close()
+
+    def test_existing_lobby_match_app_version_remains_allowed(self):
+        self.assertTrue(self.server.world.app_allowed(None, "v8.2.0_MB_1.78"))
+        self.assertTrue(self.server.world.app_allowed(None, "CNRFPS_v8.2.0_LobbyMatch_1.78"))
 
     async def test_public_host_change_reaches_every_advertised_address(self):
         running = self.running
@@ -102,13 +107,13 @@ class Matches(RoomClientMixin, unittest.IsolatedAsyncioTestCase):
         self.assertTrue(self.server.connections.clients)
         self.assertTrue(panel.http._connections.clients)
         saved = []
-        original = app.profile.save
+        original = profile.save
 
         def save(game, player):
             original(game, player)
             saved.append(game.avatars.get(uid).props["coins"])
 
-        with patch.object(app.profile, "save", save):
+        with patch.object(profile, "save", save):
             await asyncio.wait_for(running.close(), 2)
         self.running = None
         self.assertEqual(saved, [123456])
@@ -146,9 +151,13 @@ class Matches(RoomClientMixin, unittest.IsolatedAsyncioTestCase):
         c.send("Baseapp_importClientEntityDef")
         c.import_entitydef(await c.expect("Client_onImportClientEntityDef"))
         c.send("Baseapp_loginBaseapp", kbe.build_login_baseapp(ok["account"], "Riovox"))
-        await c.expect("Client_onCreatedProxies")
-        # One property update carries the saved values, so the client never sees default balances.
         eid, props = c.decode_property_update(await c.expect("Client_onUpdatePropertys"))
+        await c.expect("Client_onCreatedProxies")
+        text_id, strings = c.decode_property_update(await c.expect("Client_onUpdatePropertys"))
+        self.assertEqual(text_id, eid)
+        self.assertEqual(set(strings), {"secret", "name", "icon", "introduction"})
+        self.assertTrue(props.keys().isdisjoint(strings))
+        props.update(strings)
         avatar, *_ = await self.callback(c, "onConnectInitSuccessNew")
         await self.callback(c, "onSyncSakuraFestival2019")
         await self.callback(c, "onSyncSpringFestival2019")

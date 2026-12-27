@@ -28,6 +28,7 @@ class Entity:
         self.rnd_uuid = rnd_uuid
         self.sender = sender
         self.props: dict[str, Any] = {p.name: p.type.default() for p in typedef.properties}
+        self.pre_proxy_properties: tuple[str, ...] = ()
         self.data: dict[str, Any] = {}
         self.client = _ClientCaller(self)
 
@@ -51,10 +52,13 @@ class Entity:
         if self.online:
             self._send("Client_onUpdatePropertys", self.typedef.encode_property_update(self.id, values))
 
-    def initial_properties_body(self) -> bytes | None:
-        if not self.typedef.properties:
-            return None
-        return self.typedef.encode_property_update(self.id, dict(self.props))
+    def initial_property_updates(self, all_before: bool) -> tuple[bytes | None, bytes | None]:
+        remaining = dict(self.props)
+        names = tuple(remaining) if all_before else self.pre_proxy_properties
+        early = {name: remaining.pop(name) for name in names}
+        encode = self.typedef.encode_property_update
+        return (encode(self.id, early) if early else None,
+                encode(self.id, remaining) if remaining else None)
 
     def _send(self, name: str, body: bytes) -> None:
         if self.sender is None:

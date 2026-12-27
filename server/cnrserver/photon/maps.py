@@ -6,15 +6,14 @@ import logging
 import math
 import struct
 from functools import lru_cache
-from pathlib import Path
 from zipfile import ZipFile
 
+from ..versions import load_version
 from . import blockshapes
 
 log = logging.getLogger("photon.maps")
 
-ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_MAP_ZIP = ROOT / "game/8.2.0/obb/assets/ConfigData/map.zip"
+DEFAULT_MAP_ZIP = load_version().map_zip
 PLAYER_RADIUS, PLAYER_HEIGHT, SKIN, STEP = 0.42, 1.2, 0.08, 0.3
 SOLO_BIRTH, TEAM_A_BIRTH, TEAM_B_BIRTH, MONSTER_POINT, SUPPLY_POINT = 0x8003, 0x8001, 0x8002, 0x800E, 0x800F
 

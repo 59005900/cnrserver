@@ -193,6 +193,11 @@ def register(registry, game) -> None:
         entity.data.update(avatar=rec, avatar_id=avatar_id, account_id=rec.account_id, token=token)
 
         props = {k: v for k, v in rec.props.items() if k in entity.typedef.props_by_name}
+        # Send counters before reward callbacks activate.
+        entity.pre_proxy_properties = (
+            "level", "exp", "coins", "gems", "giftBoxes", "guildCoin", "iconId",
+            "subscriptionExpiryTime", "subscriptionLevel", "modelID",
+        )
         entity.set(**props)
 
     @registry.on_created("Avatar")

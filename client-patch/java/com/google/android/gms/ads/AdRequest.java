@@ -1,4 +1,4 @@
-﻿package com.google.android.gms.ads;
+package com.google.android.gms.ads;
 
 import org.cnrreforged.StubLog;
 import java.util.Date;

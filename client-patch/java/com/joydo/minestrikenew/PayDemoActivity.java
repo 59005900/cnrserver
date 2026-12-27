@@ -1,4 +1,4 @@
-﻿package com.joydo.minestrikenew;
+package com.joydo.minestrikenew;
 
 import android.app.Activity;
 import org.cnrreforged.StubLog;

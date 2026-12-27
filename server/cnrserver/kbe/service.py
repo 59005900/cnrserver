@@ -16,7 +16,9 @@ class KBEContext:
         self.config = config
         self.proto = proto or Protocol.load(config.message_table)
         self.defs = defs or EntityDefs.from_files(config.entity_defs)
-        self.server_errors = server_errors if server_errors is not None else P.load_server_errors()
+        if server_errors is None:
+            server_errors = P.load_server_errors(config.server_errors) if config.server_errors else P.load_server_errors()
+        self.server_errors = server_errors
 
         self.loginapp_import = P.build_import_client_messages(self.proto.client, self.proto.loginapp)
         self.baseapp_import = P.build_import_client_messages(self.proto.baseapp)

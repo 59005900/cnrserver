@@ -204,8 +204,9 @@ client                                   loginapp (20013)
  [if not cached] Baseapp_importClientEntityDef
                               <-------- Client_onImportClientEntityDef (see Import Client Entity Def)
  Baseapp_loginBaseapp(STRING account, STRING password)
+                              <-------- Client_onUpdatePropertys(INT32 eid, 10 numeric properties)
                               <-------- Client_onCreatedProxies(UINT64 rndUUID, INT32 eid, STRING "Avatar")
-                              <-------- Client_onUpdatePropertys(INT32 eid, all 14 props incl. secret)
+                              <-------- Client_onUpdatePropertys(INT32 eid, secret, name, icon, introduction)
                               <-------- Client_onRemoteMethodCall(Avatar.onConnectInitSuccessNew(
                                          avatarId, now, AvatarData, LoginExtraData))   = main-menu gate
 ```
@@ -216,7 +217,7 @@ client                                   loginapp (20013)
 - Credentials: the account and password in [Login](#login) are always `"Riovox"`. The credential is `datas`, a protobuf `LoginReq` holding the session token returned by the HTTP `/reqLogin`.
 - Account name: the client replaces its account name with the one returned in [Login Successfully](#login-successfully) and sends that name, with the original password, in [Login Baseapp](#login-baseapp). Because every client logs in as `"Riovox"`, the loginapp must return a per-player name. Reject an unknown token with [Login Failed](#login-failed) code `SERVER_ERR_NAME_PASSWORD` (4) and a banned account with `SERVER_ERR_ACCOUNT_LOCK` (15).
 - Heartbeat: every 15 s the client sends [Loginapp Client Active Tick](#loginapp-client-active-tick) or [Baseapp Client Active Tick](#baseapp-client-active-tick), and the server answers [App Active Tick CB](#app-active-tick-cb). If no answer arrives within the next 15 s, the client closes the connection.
-- Property order: upstream KBE sends the initial property update before [Created Proxies](#created-proxies). The client buffers such an early update in a 5840-byte stream, so one larger than about 5.8 KB makes it throw. Sending the update right after Created Proxies avoids the limit. cnrserver fills the saved values in `on_prepare` hooks before this update, because a second update that raises coins or gems makes the client play its reward sounds. Every property must be set before `onConnectInitSuccessNew`: the client unboxes each one to its exact type, and a missing property reads as null.
+- Property order: upstream KBE sends the initial property update before [Created Proxies](#created-proxies). The client buffers such an early update in a 5840-byte stream, so one larger than about 5.8 KB makes it throw. By default cnrserver sends all fixed-size numeric Avatar properties in that buffer, before the client enables reward callbacks. It sends all remaining properties immediately after Created Proxies to avoid the buffer limit. Every property must be set before `onConnectInitSuccessNew`: the client unboxes each one to its exact type, and a missing property reads as null.
 
 ### Client-side cache
 

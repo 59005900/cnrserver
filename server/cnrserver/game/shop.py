@@ -5,10 +5,10 @@ from google.protobuf.message import DecodeError
 
 from ..proto import message
 from . import profile
-from .context import ROOT
+from ..versions import load_version
 
 log = logging.getLogger(__name__)
-DEFAULT_CONFIG = ROOT / "game/8.2.0/obb/assets/ConfigData/config.zip"
+DEFAULT_CONFIG = load_version().catalog_path
 COMMON = "riovox.protocol.common.client."
 OK, PARAM_ERROR, SERVER_ERROR = 200, 201, 202
 INVALID, ALREADY_OWNED, CUT_CARD_NOT_EXIST = -1, -2, -6

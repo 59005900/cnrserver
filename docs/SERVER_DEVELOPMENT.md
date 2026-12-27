@@ -2,6 +2,13 @@
 
 The server runs HTTP, KBEngine and Photon in one process. This guide covers adding game request handlers, running tests and writing plugins. See the [server README](../README.md) for setup and the [server reference](SERVER.md) for configuration, seed data and the login sequence.
 
+## Version definitions
+
+Run `python -m cnrserver --list-versions` from the server directory to see installed definitions.
+The CLI option `--version 8.2.0` overrides `[server].version`. Both default to 8.2.0 when omitted.
+
+The [8.2.0 definition](../versions/8.2.0/version.toml) selects the modern profile and supplies paths relative to the repository root. Explicit server settings override the seed, catalogue and KBE defaults. Keep one definition per process. The Photon application version in the definition identifies the build. The existing `[photon.auth].app_versions` setting controls admission so both MatchBattle and LobbyMatch still work by default.
+
 ## Adding a game handler
 
 Find the request under [Serverbound](../protocol/kbe/README.md#serverbound) in protocol/kbe/README.md. The table gives the name the client sends and the type of each argument. Look under [Clientbound](../protocol/kbe/README.md#clientbound) for the callback that returns the result. Protobuf messages arrive as `bytes`.
@@ -46,6 +53,8 @@ python -m unittest discover -s server/tests/photon -p "test_*.py"
 ## Plugins
 
 Plugins add features such as bots to the original 8.2.0 game. They run in the server process through `cnrserver/plugins.py`. You can start the server and run its tests without installing any plugins.
+
+Declare supported versions with `server_versions = ["8.2.0"]` in `plugin.toml` inside a package or in `example.plugin.toml` beside a single module named `example.py`. The loader skips incompatible plugins before importing them. Plugins without a manifest default to 8.2.0 only. Read the selected version from `host.version`.
 
 You set up plugins in the `[plugins]` table:
 

@@ -1,9 +1,10 @@
 # Copy to cnrserver.toml in this directory before editing local settings.
 
 [server]
+version = "8.2.0"
 public_host = "127.0.0.1"
 storage = "server/data/cnr.sqlite"
-seeds = "server/seeds"
+# seeds = "server/seeds"  # optional override of the version default
 require_session = true
 
 [kbe]
